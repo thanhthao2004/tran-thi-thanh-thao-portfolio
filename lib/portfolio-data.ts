@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: "Tran Thi Thanh Thao",
-  title: "Data Engineer · Data Analyst · Business Analyst",
-  tagline: "Building intelligent data systems that turn raw information into strategic decisions.",
+  title: "Technical Business Analyst · Data Engineer · Data Analyst",
+  tagline: "Open to new opportunities as a Technical Business Analyst — I translate complex requirements into solutions that teams can actually deliver.",
   email: "thaotran.analyst@gmail.com",
   phone: "+84 812 794 270",
   linkedin: "https://www.linkedin.com/in/tran-thi-thanh-thao-98b4812a8/",
@@ -10,34 +10,35 @@ export const personalInfo = {
 }
 
 export const about = {
-  headline: "Turning raw data into decisions that move businesses forward.",
+  headline: "Available now — I'm a Technical Business Analyst who turns ambiguous requirements into specifications engineering teams can actually build.",
   story: [
     {
       icon: "graduation",
-      title: "Final-year @ IUH",
-      text: "Information Systems student, GPA 3.2/4.0, building a multi-tenant data lakehouse as my thesis project.",
+      title: "Proven BA experience at TMA Solutions",
+      text: "Authored BRDs, SRS and BPMN models for enterprise AI automation and a healthcare SaaS platform serving the EU market. Zero critical requirement misses in the first release — delivered within a cross-functional Agile team.",
     },
     {
       icon: "code",
-      title: "Data pipelines & insights",
-      text: "From CDC ingestion -> ETL -> BI dashboards",
+      title: "Where business meets technology",
+      text: "From requirements elicitation and BPMN process modelling to acceptance criteria and Role-Based Access Control — I connect the dots between what stakeholders need and what systems can deliver.",
     },
     {
       icon: "people",
-      title: "Mentor & community builder",
-      text: "Used to teach as Python mentor role at IUH AI Club; data analytics instructor at MindX — 30+ learners trained, 100% project completion rate.",
+      title: "Educator & community builder",
+      text: "Data Analytics Mentor at MindX — designed practical curricula training 30+ learners in SQL, Python and Power BI, achieving a 100% project completion rate through structured feedback.",
     },
   ],
   highlights: [
     { label: "GPA", value: "3.2/4.0", detail: "" },
-    { label: "Certifications", value: "8+", detail: "Google, IBM, AWS, Coursera Networking Platform" },
+    { label: "Certifications", value: "8+", detail: "Google, IBM, AWS, Coursera Network" },
     { label: "Learners Mentored", value: "30+", detail: "At MindX" },
+    { label: "English", value: "Fluent", detail: "Professional working proficiency" },
   ],
   focus: [
+    "Business Analysis & Requirements",
+    "AI Automation & SaaS",
+    "BPMN & Process Modelling",
     "Data Engineering & ETL",
-    "Business Analysis",
-    "Data Warehousing & Lakehouse",
-    "Predictive Modeling",
     "BI Dashboards & Reporting",
   ],
 }
@@ -60,28 +61,28 @@ export const education = {
 export const experience = [
   {
     company: "TMA Solutions",
-    role: "Technical Business Analyst Intern",
-    type: "Internship",
-    duration: "June 2026 - Present",
+    role: "Technical Business Analyst",
+    type: "Full-time",
+    duration: "June 2026 – Present",
     responsibilities: [
-      "Evaluated enterprise AI frameworks by defining functional evaluation criteria and documenting comparative findings to support leadership’s strategic decision-making.",
-      "Analyzed browser-automation workflows and translated technical constraints into prioritized Non-Functional Requirements (NFRs), helping the engineering team address enterprise integration risks.",
-      "Authored BRD, SRS, BPMN process models and functional specifications that translated business requirements into clear, actionable documentation for development teams.",
-      "Conducted business analysis for migrating a healthcare assessment tool into a scalable multi-tenant SaaS architecture, documenting current-state and future-state workflows.",
-      "Collaborated with product owners and developers to clarify business requirements and refine user stories.",
-      "Defined user flows, business rules, acceptance criteria and Role-Based Access Control (RBAC) requirements for questionnaire engines and AI-assisted document generation.",
-      "Established requirement traceability matrices and coordinated UI specifications, ensuring alignment with GDPR and healthcare EMR interoperability standards."
+      "Led requirements analysis for an enterprise AI automation platform — evaluated AI frameworks against functional criteria and translated technical constraints into prioritised Non-Functional Requirements (NFRs), directly supporting leadership's strategic decision-making.",
+      "Authored BRDs, SRS documents and BPMN process models for two major product modules, eliminating requirement ambiguity and achieving zero critical requirement misses in the first release.",
+      "Drove business analysis for a healthcare multi-tenant SaaS platform serving the EU market — mapped current-state and future-state workflows for migrating a clinical assessment tool into a scalable SaaS architecture.",
+      "Defined user flows, business rules, acceptance criteria and Role-Based Access Control (RBAC) specifications for questionnaire engines and AI-assisted document generation features.",
+      "Established requirement traceability matrices and coordinated UI specifications, ensuring full alignment with GDPR and healthcare EMR interoperability standards.",
+      "Collaborated with product owners and engineers in Agile sprints to clarify requirements, refine user stories and maintain backlog alignment.",
+      "Produced comprehensive user guides, FAQs and process documentation to support end-user training and post-implementation operations."
     ],
   },
   {
     company: "MindX Technology Center",
     role: "Data Analytics Mentor",
     type: "Part-time",
-    duration: "Sep 2025 - Present",
+    duration: "Sep 2025 – Present",
     responsibilities: [
-      "Designed practical analytics curricula, training 30+ learners to solve business problems using SQL, Python and Power BI.",
-      "Developed project-based business case studies, guiding learners through requirement analysis, data modeling, dashboard development and business presentation.",
-      "Achieved a 100% project completion rate through structured feedback and progress tracking."
+      "Designed and delivered practical analytics curricula — training 30+ learners to solve real business problems using SQL, Python and Power BI.",
+      "Developed project-based business case studies, guiding learners end-to-end: from requirement analysis and data modelling through dashboard development to business presentation.",
+      "Achieved a 100% project completion rate through structured feedback loops, personalised coaching and progress tracking."
     ],
   }
 ]
@@ -362,65 +363,62 @@ export const projects = [
 
 export const skillCategories = [
   {
-    title: "Data Engineering",
+    title: "Business Analysis",
     skills: [
-      "Apache Spark",
-      "Apache Iceberg",
-      "SeaTunnel (CDC)",
-      "Trino",
-      "PySpark",
-      "Docker & Kubernetes",
-      "Apache Kafka",
-      "MinIO",
-      "ETL / ELT Pipelines",
-      "Medallion Architecture",
-      "Spring Boot",
-      "WebSocket / STOMP",
+      "Requirements Elicitation",
+      "BRD / FRD / SRS Authoring",
+      "BPMN Process Modelling",
+      "User Story Mapping",
+      "Acceptance Criteria Definition",
+      "Requirement Traceability Matrix",
+      "RBAC Specification",
+      "Stakeholder Communication",
+      "Agile / Scrum",
+      "UAT & Test Scenarios",
+      "Cost-Benefit Analysis",
+    ],
+  },
+  {
+    title: "AI & Automation",
+    skills: [
+      "AI Agent Evaluation",
+      "Generative AI",
+      "Prompt Engineering",
+      "Browser Automation",
+      "RPA (in SaaS)",
+      "Workflow Automation",
+      "Process Automation Identification",
+      "REST API Testing (Postman)",
+      "AI-Assisted Development",
     ],
   },
   {
     title: "Data Analysis & BI",
     skills: [
-      "SQL (CTEs, Window Functions)",
+      "SQL (Advanced — CTEs, Window Functions)",
       "Python (Pandas, NumPy)",
       "Scikit-learn / XGBoost",
       "Power BI (DAX)",
       "Advanced Excel",
       "Exploratory Data Analysis",
-      "Predictive Modeling",
-      "A/B Testing Concepts",
-      "Statistical Analysis",
+      "Predictive Modelling",
       "Data Storytelling",
-    ],
-  },
-  {
-    title: "Business Analysis",
-    skills: [
-      "Requirements Elicitation",
-      "Systems Analysis & Design",
-      "UML / BPMN Diagrams",
-      "User Story Mapping",
-      "Stakeholder Management",
-      "Agile / Scrum",
-      "Project Management",
-      "ERP Concepts",
-      "Data Governance",
-      "Process Optimization",
+      "Statistical Analysis",
     ],
   },
   {
     title: "Tools & Platforms",
     skills: [
+      "Jira",
+      "Confluence",
+      "Draw.io",
+      "Miro",
       "Git & GitHub",
-      "GitHub Actions (CI/CD)",
-      "PostgreSQL",
-      "MySQL / SQL Server",
-      "MongoDB",
-      "AWS (S3, RDS) - learn from course",
-      "Azure SQL",
+      "Docker",
+      "PostgreSQL / SQL Server",
       "Jupyter Notebook",
-      "Apache Superset",
-      "JIRA / Notion",
+      "Apache Spark / PySpark",
+      "Apache Iceberg / SeaTunnel",
     ],
   },
 ]
@@ -430,27 +428,37 @@ export const activities = [
     organization: "MTA Exhibition",
     role: "Software Outsourcing Solutions Representative",
     duration: "2026",
-    description: `Client Consultation: Represented the company at the MTA exhibition to introduce our Software Outsourcing Solutions. Engaged directly with industry professionals and C-level executives, learning how to connect our technical services with their real-world business needs.
-
-Customer Insights Gathering: Talked directly with walk-in customers to understand their daily operational bottlenecks. This hands-on experience gave me practical insights into customer pain points and how businesses actually operate in the industry.
-
-Self-Improvement & Next Steps: Realized the importance of adapting my communication style for different audiences. Developed a personal preparation checklist for future client meetings, focusing on deep product research and audience analysis to present more confidently.`,
+    description: `Client Consultation: Represented the company at the MTA exhibition to introduce our Software Outsourcing Solutions. Engaged directly with industry professionals and C-level executives, learning how to connect our technical services with their real-world business needs.\n\nCustomer Insights Gathering: Talked directly with walk-in customers to understand their daily operational bottlenecks. This hands-on experience gave me practical insights into customer pain points and how businesses actually operate in the industry.\n\nSelf-Improvement & Next Steps: Realized the importance of adapting my communication style for different audiences. Developed a personal preparation checklist for future client meetings, focusing on deep product research and audience analysis to present more confidently.`,
     highlights: ["Software Outsourcing", "Client Consultation", "Customer Insights"],
     image: "/tran-thi-thanh-thao-portfolio/image/MTA_exhibit.jpg",
+    images: [
+      { src: "/tran-thi-thanh-thao-portfolio/image/MTA_exhibit.jpg", caption: "MTA Exhibition 2026" },
+    ],
   },
   {
-    organization: "AI Club - IUH",
-    role: "Active Member & Python Mentor",
-    duration: "2023 - Present",
-    description: "Active member of the AI Club, engaging in academic activities and sharing knowledge on artificial intelligence.",
+    organization: "AI Club — IUH",
+    role: "Python Mentor · 6th Python Training",
+    duration: "2025",
+    reflection: "For me, teaching is not just about imparting knowledge — it is a journey of growing together. Through this course, I realised that everyone has the potential to become a source of inspiration, and each session is an opportunity to create new values together.",
+    description: "Served as a Mentor in the 6th Python Training at the AI Club, guiding a cohort of passionate learners through the fundamentals and applications of Python programming. This role strengthened my ability to communicate technical concepts clearly, adapt to different learning styles and build an inclusive, encouraging classroom environment.",
+    keyLessons: [
+      "Continuously ask questions and explore new perspectives.",
+      "Listen more and stay open to valuable feedback.",
+      "Treat every class as an opportunity to create something meaningful.",
+    ],
     highlights: [
-      "Engaging in academic AI activities",
-      "Mentor for Python courses",
-      "Assisting peers in learning and applying Python programming",
-      "Knowledge sharing on artificial intelligence",
+      "Python Mentorship",
+      "6th Python Training",
+      "Curriculum Design",
+      "Knowledge Sharing",
+    ],
+    images: [
+      { src: "/tran-thi-thanh-thao-portfolio/image/celebration-party-finished-course.jpeg", caption: "Celebration party — end of the 6th Python Training" },
+      { src: "/tran-thi-thanh-thao-portfolio/image/certi-teachPython.jpeg", caption: "Certificate of Teaching Participation — AI Club IUH" },
     ],
   },
 ]
+
 
 export const awards = [
   {
@@ -535,14 +543,24 @@ export const navLinks = [
 
 export const careerRoles = [
   {
+    id: "Business Analyst",
+    label: "Business Analyst",
+    iconName: "briefcase",
+    color: "text-violet-400",
+    bgColor: "bg-violet-500/10",
+    borderColor: "border-violet-500/30",
+    summary: "At TMA Solutions, I translate complex stakeholder needs into BRDs, SRS documents and BPMN models that engineering teams can act on — across enterprise AI automation and healthcare SaaS platforms serving the EU market. I ensure nothing gets lost between the business and the build.",
+    keySkills: ["BRD / SRS / BPMN Authoring", "Requirements Elicitation", "User Story Mapping", "RBAC Specification", "Able to research New Domain Knowledge", "Agile / Scrum", "Stakeholder Communication", "Traceability Matrix"],
+  },
+  {
     id: "Data Engineer",
     label: "Data Engineer",
     iconName: "database",
     color: "text-blue-400",
     bgColor: "bg-blue-500/10",
     borderColor: "border-blue-500/30",
-    summary: "I design and build scalable data infrastructure with team member — understanding from CDC ingestion pipelines to multi-tenant lakehouse platforms.",
-    keySkills: ["Apache Spark", "Apache Iceberg", "SeaTunnel CDC", "PySpark", "Trino", "Docker / Kubernetes", "ETL Pipelines", "MinIO"],
+    summary: "I design and build scalable data infrastructure — from CDC ingestion pipelines to multi-tenant lakehouse platforms. My thesis project delivered a production-ready orchestration plane for heterogeneous enterprise databases.",
+    keySkills: ["Apache Spark", "Apache Iceberg", "SeaTunnel CDC", "PySpark", "Trino", "Docker", "ETL Pipelines", "MinIO"],
   },
   {
     id: "Data Analyst",
@@ -551,17 +569,7 @@ export const careerRoles = [
     color: "text-emerald-400",
     bgColor: "bg-emerald-500/10",
     borderColor: "border-emerald-500/30",
-    summary: "I turn messy, real-world data into clear, actionable insights. From exploratory analysis to predictive modeling, I use SQL, Python and Power BI to surface the patterns that drive business decisions.",
-    keySkills: ["SQL (Window Functions, CTEs)", "Python (Pandas, Scikit-learn)", "Power BI (DAX)", "EDA", "XGBoost / Random Forest", "Statistical Analysis", "Data Storytelling"],
-  },
-  {
-    id: "Business Analyst",
-    label: "Business Analyst",
-    iconName: "briefcase",
-    color: "text-violet-400",
-    bgColor: "bg-violet-500/10",
-    borderColor: "border-violet-500/30",
-    summary: "I bridge the gap between business needs and technical solutions. With a background in systems analysis, requirements management and Agile, I translate stakeholder goals into system specifications and data strategies.",
-    keySkills: ["Requirements Analysis", "Systems Design & UML", "User Story Mapping", "Agile / Scrum", "Process Optimization", "Data Governance", "Stakeholder Communication"],
+    summary: "I turn messy, real-world data into clear, actionable insights. From exploratory analysis to predictive modelling, I use SQL, Python and Power BI to surface the patterns that drive business decisions — and communicate them to stakeholders who need to act.",
+    keySkills: ["SQL (Advanced)", "Python (Pandas, Scikit-learn)", "Power BI (DAX)", "EDA", "XGBoost / Random Forest", "Statistical Analysis", "Data Storytelling"],
   },
 ]

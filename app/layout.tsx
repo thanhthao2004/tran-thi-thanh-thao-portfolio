@@ -9,12 +9,17 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
-  title: 'Tran Thi Thanh Thao | Data Engineer & Business Analyst',
-  description: 'Portfolio of Tran Thi Thanh Thao - Data Engineer, Business Analyst and Data Analyst specializing in building intelligent data systems that drive business transformation.',
-  keywords: ['Data Engineer', 'Business Analyst', 'Data Analyst', 'Apache Spark', 'Data Lakehouse', 'ETL', 'Python'],
+  title: 'Tran Thi Thanh Thao | Technical Business Analyst',
+  description: 'Portfolio of Tran Thi Thanh Thao — Technical Business Analyst open to new opportunities. Experienced in BRDs, BPMN, SRS, FRS, Agile, AI automation and Healcare SaaS domain.',
+  keywords: ['Technical Business Analyst', 'Business Analyst', 'Requirements Engineering', 'BPMN', 'SaaS', 'Finance', 'Data Analyst', 'Agile', 'Ho Chi Minh City'],
   authors: [{ name: 'Tran Thi Thanh Thao' }],
   icons: {
     apple: '/apple-icon.png',
+  },
+  openGraph: {
+    title: 'Tran Thi Thanh Thao — Technical Business Analyst',
+    description: 'Technical Business Analyst open to new opportunities in AI automation, Finance and SaaS domain.',
+    type: 'website',
   },
 }
 
