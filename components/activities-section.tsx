@@ -21,7 +21,7 @@ function ImageCarousel({ images }: { images: { src: string; caption: string }[] 
           <img
             src={images[0].src}
             alt={images[0].caption}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
           />
         </div>
         <p className="text-xs text-muted-foreground text-center py-2 px-3 border-t border-border/30 italic">
@@ -47,7 +47,7 @@ function ImageCarousel({ images }: { images: { src: string; caption: string }[] 
             <img
               src={img.src}
               alt={img.caption}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-top"
             />
           </div>
         ))}

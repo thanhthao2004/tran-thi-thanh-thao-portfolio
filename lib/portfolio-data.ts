@@ -441,7 +441,7 @@ export const activities = [
     organization: "AI Club — IUH",
     role: "Python Mentor · 6th Python Training",
     duration: "2025",
-    reflection: "For me, teaching is not just about imparting knowledge — it is a journey of growing together. Through this course, I realised that everyone has the potential to become a source of inspiration, and each session is an opportunity to create new values together.",
+    reflection: "For me, teaching is not just about imparting knowledge — it is a journey of growing together. Through this course, I realised that everyone has the potential to become a source of inspiration and each session is an opportunity to create new values together.",
     description: "Served as a Mentor in the 6th Python Training at the AI Club, guiding a cohort of passionate learners through the fundamentals and applications of Python programming. This role strengthened my ability to communicate technical concepts clearly, adapt to different learning styles and build an inclusive, encouraging classroom environment.",
     keyLessons: [
       "Continuously ask questions and explore new perspectives.",
