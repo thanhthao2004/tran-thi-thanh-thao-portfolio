@@ -533,10 +533,10 @@ export const certifications = [
 
 export const navLinks = [
   { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
   { href: "#featured", label: "Featured" },
   { href: "#career", label: "Projects" },
   { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
   { href: "#education", label: "Education" },
   { href: "#awards", label: "Awards" },
   { href: "#activities", label: "Activities" },
