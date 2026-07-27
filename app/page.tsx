@@ -19,10 +19,10 @@ export default function Home() {
       <main>
         <Hero />
         <AboutSection />
+        <ExperienceSection />
         <FeaturedProject />
         <CareerTabsSection />
         <SkillsSection />
-        <ExperienceSection />
         <EducationSection />
         <CertificationsSection />
         <AwardsSection />
