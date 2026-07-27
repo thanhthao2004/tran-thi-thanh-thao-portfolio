@@ -13,7 +13,7 @@ export function Hero() {
 
   const handleScrollToWork = () => {
     if (!mounted) return
-    const element = document.querySelector("#featured")
+    const element = document.querySelector("#experience")
     if (element) {
       element.scrollIntoView({ behavior: "smooth" })
     }
