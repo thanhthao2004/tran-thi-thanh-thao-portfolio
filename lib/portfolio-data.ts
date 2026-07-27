@@ -29,9 +29,9 @@ export const about = {
     },
   ],
   highlights: [
-    { label: "GPA", value: "3.2/4.0", detail: "" },
+    { label: "GPA", value: "3.2/4.0 (good)", detail: "(overall)" },
     { label: "Certifications", value: "8+", detail: "Google, IBM, AWS, Coursera Network" },
-    { label: "Learners Mentored", value: "30+", detail: "At MindX" },
+    { label: "Learners Mentored", value: "30+", detail: "At MindX center" },
     { label: "English", value: "Fluent", detail: "Professional working proficiency" },
   ],
   focus: [
@@ -47,7 +47,7 @@ export const education = {
   university: "Industrial University of Ho Chi Minh City",
   universityShort: "IUH",
   degree: "Bachelor of Information Systems",
-  gpa: "3.2/4.0",
+  gpa: "3.2/4.0 (good)",
   gpaNote: "overall",
   expectedGraduation: "June 2026",
   coursework: [
@@ -141,7 +141,7 @@ export const featuredProject = {
     "Project Nessie",
     "Spring Boot",
     "SQL Server CDC",
-    "PostgreSQL / MySQL",
+    "PostgreSQL and MySQL",
     "WebSockets (STOMP)",
     "Java JDBC",
     "Docker",
@@ -149,7 +149,7 @@ export const featuredProject = {
 }
 
 // Career role types
-export type CareerRole = "Data Engineer" | "Data Analyst" | "Business Analyst"
+export type CareerRole = "Business Analyst" | "Data Engineer" | "Data Analyst"
 
 export const projects = [
   {
@@ -373,22 +373,24 @@ export const skillCategories = [
       "Requirement Traceability Matrix",
       "RBAC Specification",
       "Stakeholder Communication",
-      "Agile / Scrum",
+      "Agile (Scrum)",
       "UAT & Test Scenarios",
+      "Prompt Engineering Skills",
       "Cost-Benefit Analysis",
+      "REST API Testing (used Postman)"
     ],
   },
   {
-    title: "AI & Automation",
+    title: "AI & Automation domain knowledge",
     skills: [
       "AI Agent Evaluation",
       "Generative AI",
-      "Prompt Engineering",
+      "LLMs (process evaluation open-sources)",
+      "VLMs and VLAs (process evaluation open-sources)",
       "Browser Automation",
       "RPA (in SaaS)",
       "Workflow Automation",
       "Process Automation Identification",
-      "REST API Testing (Postman)",
       "AI-Assisted Development",
     ],
   },
