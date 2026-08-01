@@ -49,7 +49,7 @@ export const education = {
   degree: "Bachelor of Information Systems",
   gpa: "3.2/4.0 (very good)",
   gpaNote: "overall",
-  expectedGraduation: "June 2026",
+  expectedGraduation: "December 2026",
   coursework: [
     "Requirements Engineering",
     "Systems Analysis & Design",

@@ -154,8 +154,8 @@ export function AboutSection() {
               style={{ transitionDelay: isVisible ? "600ms" : "0ms" }}
             >
               <p className="text-sm text-muted-foreground">
-                <span className="font-semibold text-foreground">Actively seeking new opportunities</span> — I am a Technical Business Analyst with hands-on experience in enterprise AI automation and healthcare SaaS platforms at TMA Solutions. Bachelor of Information Systems,{" "}
-                <span className="text-primary font-medium">graduated June 2026</span>. Open to Technical BA, Product Analyst and BA roles where I can drive real impact.
+                <span className="font-semibold text-foreground">Actively seeking new opportunities</span> — I am a Technical Business Analyst with hands-on experience in enterprise AI automation and healthcare SaaS platforms at TMA Solutions. Bachelor of Engineering in Information Systems,{" "}
+                <span className="text-primary font-medium">graduate in December 2026</span>. Open to Technical BA, Product Analyst and BA roles where I can drive real impact.
               </p>
             </div>
           </div>
