@@ -29,7 +29,7 @@ export const about = {
     },
   ],
   highlights: [
-    { label: "GPA", value: "3.2/4.0 (good)", detail: "(overall)" },
+    { label: "GPA", value: "3.2/4.0 (very good)", detail: "(overall)" },
     { label: "Certifications", value: "8+", detail: "Google, IBM, AWS, Coursera Network" },
     { label: "Learners Mentored", value: "30+", detail: "At MindX center" },
     { label: "English", value: "Fluent", detail: "Professional working proficiency" },
@@ -47,7 +47,7 @@ export const education = {
   university: "Industrial University of Ho Chi Minh City",
   universityShort: "IUH",
   degree: "Bachelor of Information Systems",
-  gpa: "3.2/4.0 (good)",
+  gpa: "3.2/4.0 (very good)",
   gpaNote: "overall",
   expectedGraduation: "June 2026",
   coursework: [
