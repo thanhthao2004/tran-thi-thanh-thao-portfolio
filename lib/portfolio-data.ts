@@ -430,9 +430,18 @@ export const activities = [
     organization: "MTA Exhibition",
     role: "Software Outsourcing Solutions Representative",
     duration: "2026",
-    description: `Client Consultation: Represented the company at the MTA exhibition to introduce our Software Outsourcing Solutions. Engaged directly with industry professionals and C-level executives, learning how to connect our technical services with their real-world business needs.\n\nCustomer Insights Gathering: Talked directly with walk-in customers to understand their daily operational bottlenecks. This hands-on experience gave me practical insights into customer pain points and how businesses actually operate in the industry.\n\nSelf-Improvement & Next Steps: Realized the importance of adapting my communication style for different audiences. Developed a personal preparation checklist for future client meetings, focusing on deep product research and audience analysis to present more confidently.`,
-    highlights: ["Software Outsourcing", "Client Consultation", "Customer Insights"],
-    image: "/tran-thi-thanh-thao-portfolio/image/MTA_exhibit.jpg",
+    reflection: "Realized the importance of adapting my communication style for different audiences. Developed a personal preparation checklist for future client meetings, focusing on deep product research and audience analysis to present more confidently.",
+    description: "Represented TMA Solutions in the role of Business Analyst, supporting the Business Development team at the MTA Vietnam Exhibition by introducing Software Outsourcing Solutions to manufacturing enterprises and industry professionals. Engaged directly with industry professionals and C-level executives, learning how to connect our technical services with their real-world business needs.\n\nDelivered presentations on Software Outsourcing Solutions in English to C-level executives from the Philippines and Japan, adapting technical discussions to different business audiences and establishing a follow-up business connection with a prospective client from the Philippines.",
+    keyLessons: [
+      "Adapt communication styles for diverse business audiences.",
+      "Conduct deep product research and audience analysis.",
+      "Connect technical services with real-world business needs.",
+    ],
+    highlights: [
+      "Software Outsourcing",
+      "Client Consultation",
+      "Customer Insights",
+    ],
     images: [
       { src: "/tran-thi-thanh-thao-portfolio/image/MTA_exhibit.jpg", caption: "MTA Exhibition 2026" },
     ],
