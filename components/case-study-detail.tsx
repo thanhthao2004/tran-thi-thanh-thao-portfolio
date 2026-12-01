@@ -1,99 +1,117 @@
+"use client"
+
+import { useState, useEffect } from "react"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, Check, ShieldAlert } from "lucide-react"
-import { artifacts, caseStudies, type CaseStudy } from "@/lib/portfolio-data"
-import { ArtifactVisual } from "@/components/artifact-visuals"
+import { ArrowLeft, Check, Maximize2, X, Users, Calendar, Layers } from "lucide-react"
+import { lakehouseCaseStudy } from "@/lib/portfolio-data"
+import { withBasePath } from "@/lib/site-config"
 
-interface CaseStudyDetailProps {
-  study: CaseStudy
-}
+const tocItems = [
+  { id: "overview", num: "01", title: "Project Overview" },
+  { id: "problem", num: "02", title: "The Problem" },
+  { id: "goals-scope", num: "03", title: "Project Goals & Scope" },
+  { id: "requirements", num: "04", title: "Understanding Requirements" },
+  { id: "system-design", num: "05", title: "System Analysis & Design" },
+  { id: "technical", num: "06", title: "Technical Understanding" },
+  { id: "contributions", num: "07", title: "My Contributions" },
+  { id: "challenges", num: "08", title: "Challenges & Decisions" },
+  { id: "outcome", num: "09", title: "Outcome & Learning" },
+  { id: "reflection", num: "10", title: "Reflection" },
+]
 
-export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
-  const currentIndex = caseStudies.findIndex((c) => c.slug === study.slug)
-  const prevStudy =
-    currentIndex > 0 ? caseStudies[currentIndex - 1] : caseStudies[caseStudies.length - 1]
-  const nextStudy =
-    currentIndex < caseStudies.length - 1 ? caseStudies[currentIndex + 1] : caseStudies[0]
+export function CaseStudyDetail() {
+  const cs = lakehouseCaseStudy
+  const [zoomedImage, setZoomedImage] = useState<{
+    title: string
+    src: string
+    caption: string
+  } | null>(null)
 
-  const relatedArtifacts = artifacts.filter((a) => study.relatedArtifactIds.includes(a.id))
+  useEffect(() => {
+    if (!zoomedImage) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setZoomedImage(null)
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [zoomedImage])
 
   return (
     <article className="py-10 sm:py-14">
       <div className="editorial-container">
-        {/* Breadcrumb */}
+        {/* Top Navigation */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <Link
-            href="/#case-studies"
+            href="/#case-study"
             className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Case Studies
+            Back to Portfolio
           </Link>
           <span className="font-mono text-xs text-muted-foreground">
-            {study.code} · {study.domain}
+            {cs.label} · {cs.duration}
           </span>
         </div>
 
-        {/* Case Study Header */}
+        {/* Hero Header */}
         <header className="pb-8 border-b border-border mb-10">
           <div className="flex flex-wrap items-center gap-3 mb-3">
             <span className="font-mono text-xs px-2.5 py-0.5 bg-primary text-primary-foreground rounded-sm">
-              Case Study {study.number}
+              {cs.label}
             </span>
-            <span className="font-mono text-xs uppercase tracking-wider text-accent">
-              {study.domain}
+            <span className="font-mono text-xs text-muted-foreground inline-flex items-center gap-1.5">
+              <Calendar className="h-3.5 w-3.5 text-accent" />
+              {cs.duration}
+            </span>
+            <span className="font-mono text-xs text-muted-foreground inline-flex items-center gap-1.5">
+              <Users className="h-3.5 w-3.5 text-accent" />
+              {cs.teamSize}
             </span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground leading-tight mb-4">
-            {study.title}
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-foreground leading-tight mb-4 max-w-4xl">
+            {cs.title}
           </h1>
 
           <p className="text-base sm:text-lg text-foreground/90 leading-relaxed max-w-3xl mb-6">
-            {study.headlineSummary}
+            {cs.summary}
           </p>
 
-          {/* Metadata Strip */}
           <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-card border border-border rounded-sm text-xs">
             <div>
               <dt className="font-mono uppercase tracking-wider text-muted-foreground mb-1">
-                Role
+                My Role
               </dt>
-              <dd className="font-medium text-foreground">{study.role}</dd>
+              <dd className="font-medium text-foreground">{cs.myRole}</dd>
             </div>
             <div>
               <dt className="font-mono uppercase tracking-wider text-muted-foreground mb-1">
-                Period
+                Duration &amp; Team
               </dt>
-              <dd className="font-medium text-foreground">{study.period}</dd>
+              <dd className="font-medium text-foreground">
+                {cs.duration} · {cs.teamSize}
+              </dd>
             </div>
             <div>
               <dt className="font-mono uppercase tracking-wider text-muted-foreground mb-1">
-                Team Scope
+                Focus
               </dt>
-              <dd className="font-medium text-foreground">{study.teamScope}</dd>
+              <dd className="text-foreground">
+                Requirements, UML/ERD Modeling, RBAC &amp; Validation
+              </dd>
             </div>
             <div>
               <dt className="font-mono uppercase tracking-wider text-muted-foreground mb-1">
-                Confidentiality
+                Source Material
               </dt>
-              <dd className="text-muted-foreground">{study.contextNote}</dd>
+              <dd className="text-muted-foreground">
+                PRD / SRS / FRS &amp; Architecture Thesis Documentation
+              </dd>
             </div>
           </dl>
-
-          {/* Evidence Summary */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-            {study.evidenceMetrics.map((m) => (
-              <div key={m.label} className="p-3.5 bg-secondary/60 border border-border rounded-sm">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
-                  {m.label}
-                </p>
-                <p className="text-sm font-semibold text-foreground">{m.value}</p>
-              </div>
-            ))}
-          </div>
         </header>
 
-        {/* Mobile TOC Jump Links */}
+        {/* Mobile TOC */}
         <nav
           aria-label="Case study sections"
           className="lg:hidden mb-8 p-4 bg-card border border-border rounded-sm"
@@ -102,194 +120,753 @@ export function CaseStudyDetail({ study }: CaseStudyDetailProps) {
             Table of Contents
           </p>
           <div className="flex flex-wrap gap-1.5">
-            {study.sections.map((sec) => (
+            {tocItems.map((item) => (
               <a
-                key={sec.id}
-                href={`#${sec.id}`}
-                className="px-2.5 py-1 text-xs bg-secondary/70 border border-border rounded-sm text-foreground hover:border-accent"
+                key={item.id}
+                href={`#${item.id}`}
+                className="px-2.5 py-1 text-xs bg-secondary/70 border border-border rounded-sm text-foreground"
               >
-                {sec.number}. {sec.title}
+                {item.num}. {item.title}
               </a>
             ))}
           </div>
         </nav>
 
-        {/* Main 12-Col Layout: Sticky TOC + Content */}
         <div className="grid lg:grid-cols-12 gap-10 items-start">
-          {/* Desktop Sticky Table of Contents */}
-          <aside className="hidden lg:block lg:col-span-4 sticky top-24 space-y-6">
+          {/* Desktop Sticky TOC */}
+          <aside className="hidden lg:block lg:col-span-3 sticky top-24 space-y-6">
             <nav
               aria-label="Case study table of contents"
               className="bg-card border border-border rounded-sm p-5"
             >
               <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3">
-                Contents
+                Case Study Sections
               </p>
-              <ol className="space-y-2 text-sm">
-                {study.sections.map((sec) => (
-                  <li key={sec.id}>
+              <ol className="space-y-2 text-xs">
+                {tocItems.map((item) => (
+                  <li key={item.id}>
                     <a
-                      href={`#${sec.id}`}
-                      className="flex items-baseline gap-2.5 text-muted-foreground hover:text-foreground transition-colors py-0.5"
+                      href={`#${item.id}`}
+                      className="flex items-baseline gap-2 text-muted-foreground hover:text-foreground transition-colors py-0.5"
                     >
-                      <span className="font-mono text-xs text-accent">{sec.number}</span>
-                      <span>{sec.title}</span>
+                      <span className="font-mono text-accent">{item.num}</span>
+                      <span>{item.title}</span>
                     </a>
                   </li>
                 ))}
-                {relatedArtifacts.length > 0 && (
-                  <li className="pt-2 border-t border-border">
-                    <a
-                      href="#related-artifacts"
-                      className="flex items-baseline gap-2.5 text-muted-foreground hover:text-foreground transition-colors py-0.5"
-                    >
-                      <span className="font-mono text-xs text-accent">↗</span>
-                      <span>Related Artifacts ({relatedArtifacts.length})</span>
-                    </a>
-                  </li>
-                )}
               </ol>
             </nav>
 
-            {/* Deliverables Box */}
             <div className="bg-card border border-border rounded-sm p-5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3">
-                Deliverables Produced / Contributed
+              <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-2.5">
+                Technology Stack
               </p>
-              <ul className="space-y-2 text-xs text-muted-foreground">
-                {study.deliverables.map((deliv) => (
-                  <li key={deliv} className="flex items-start gap-2">
-                    <Check className="h-3.5 w-3.5 text-accent shrink-0 mt-0.5" />
-                    <span>{deliv}</span>
-                  </li>
+              <div className="flex flex-wrap gap-1.5">
+                {cs.techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="font-mono text-[11px] px-2 py-0.5 bg-secondary border border-border rounded-sm text-foreground"
+                  >
+                    {tech}
+                  </span>
                 ))}
-              </ul>
+              </div>
             </div>
           </aside>
 
-          {/* Main Content Sections */}
-          <div className="lg:col-span-8 space-y-10">
-            {study.sections.map((sec) => (
-              <section
-                key={sec.id}
-                id={sec.id}
-                className="scroll-mt-24 pb-8 border-b border-border last:border-b-0"
-              >
-                <div className="flex items-baseline gap-3 mb-3">
-                  <span className="font-mono text-xs text-accent">{sec.number}</span>
-                  <h2 className="font-serif text-2xl font-semibold text-foreground">{sec.title}</h2>
+          {/* Main 10-Section Body */}
+          <div className="lg:col-span-9 space-y-12">
+            {/* 01. Project Overview */}
+            <section id="overview" className="scroll-mt-24 pb-10 border-b border-border space-y-5">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-accent">01</span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground">
+                  Project Overview
+                </h2>
+              </div>
+
+              <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
+                {cs.shortTitle} is an academic team thesis project built by three final-year
+                Information Systems students between <strong>{cs.duration}</strong>. The goal was
+                to design and build an open-source multi-tenant data platform that connects
+                different relational databases (MySQL, PostgreSQL, SQL Server), captures ongoing
+                changes using CDC, refines data through Bronze, Silver, and Gold layers, and serves
+                curated datasets for SQL analysis and Apache Superset dashboards.
+              </p>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="p-4 bg-card border border-border rounded-sm">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-1.5">
+                    My Role &amp; Responsibilities
+                  </p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {cs.myRoleSummary}
+                  </p>
                 </div>
-                <p className="text-base text-foreground/90 leading-relaxed mb-4">{sec.summary}</p>
-                <ul className="space-y-2.5">
-                  {sec.points.map((pt) => (
+                <div className="p-4 bg-card border border-border rounded-sm">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-1.5">
+                    Core Stack Used
+                  </p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {cs.techStack.join(" · ")}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* 02. The Problem */}
+            <section id="problem" className="scroll-mt-24 pb-10 border-b border-border space-y-5">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-accent">02</span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground">
+                  The Problem
+                </h2>
+              </div>
+
+              <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
+                {cs.problem.intro}
+              </p>
+
+              <div className="p-4 sm:p-5 bg-secondary/60 border-l-2 border-accent rounded-sm text-sm text-foreground/90 leading-relaxed">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-accent block mb-1">
+                  Survey Context — Milano Coffee
+                </span>
+                {cs.problem.surveyContext}
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                {cs.problem.painPoints.map((pt) => (
+                  <div key={pt.title} className="p-5 bg-card border border-border rounded-sm">
+                    <h3 className="font-serif text-base font-semibold text-foreground mb-1.5">
+                      {pt.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{pt.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 03. Project Goals & Scope */}
+            <section
+              id="goals-scope"
+              className="scroll-mt-24 pb-10 border-b border-border space-y-6"
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-accent">03</span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground">
+                  Project Goals &amp; Scope
+                </h2>
+              </div>
+
+              <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
+                {cs.goalsAndScope.aim}
+              </p>
+
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3">
+                  Documented Project Objectives
+                </p>
+                <ol className="space-y-2">
+                  {cs.goalsAndScope.objectives.map((obj, idx) => (
                     <li
-                      key={pt}
-                      className="flex items-start gap-3 text-sm sm:text-base text-muted-foreground leading-relaxed"
+                      key={obj}
+                      className="flex items-start gap-3 text-sm text-muted-foreground leading-relaxed"
                     >
-                      <span className="font-mono text-accent mt-0.5 shrink-0">—</span>
-                      <span>{pt}</span>
+                      <span className="font-mono text-xs text-accent mt-0.5 shrink-0">
+                        0{idx + 1}
+                      </span>
+                      <span>{obj}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="p-5 bg-card border border-border rounded-sm">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-2.5">
+                    In Scope
+                  </p>
+                  <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
+                    {cs.goalsAndScope.inScope.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="p-5 bg-secondary/40 border border-border rounded-sm">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground mb-2.5">
+                    Out of Scope (Documented Boundaries)
+                  </p>
+                  <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
+                    {cs.goalsAndScope.outOfScope.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="font-mono text-muted-foreground mt-0.5">—</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            {/* 04. Understanding Requirements */}
+            <section
+              id="requirements"
+              className="scroll-mt-24 pb-10 border-b border-border space-y-8"
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-accent">04</span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground">
+                  Understanding Requirements
+                </h2>
+              </div>
+
+              {/* 5 Personas Table */}
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3">
+                  Stakeholder &amp; User-Role Analysis (Tables 1.1 &amp; 2.1)
+                </p>
+                <div className="border border-border rounded-sm overflow-x-auto bg-card">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                      <tr className="bg-secondary text-muted-foreground font-mono text-[11px]">
+                        <th className="p-3 border-b border-border">Persona</th>
+                        <th className="p-3 border-b border-border">Scope</th>
+                        <th className="p-3 border-b border-border">Primary Responsibility</th>
+                        <th className="p-3 border-b border-border">Access Boundary</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {cs.requirements.personas.map((p) => (
+                        <tr key={p.role}>
+                          <td className="p-3 font-semibold text-foreground align-top whitespace-nowrap">
+                            {p.role}
+                          </td>
+                          <td className="p-3 font-mono text-xs text-accent align-top whitespace-nowrap">
+                            {p.scope}
+                          </td>
+                          <td className="p-3 text-muted-foreground align-top">{p.responsibility}</td>
+                          <td className="p-3 text-muted-foreground align-top">{p.accessBoundary}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* 8 Functional Modules */}
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3">
+                  Functional Requirements Across 8 Modules
+                </p>
+                <div className="grid sm:grid-cols-2 gap-3.5">
+                  {cs.requirements.functionalModules.map((mod) => (
+                    <div key={mod.module} className="p-4 bg-card border border-border rounded-sm">
+                      <h3 className="text-sm font-semibold text-foreground mb-1">{mod.module}</h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                        {mod.summary}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Non-Functional Requirements */}
+              <div className="p-5 bg-card border border-border rounded-sm">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-2.5">
+                  Non-Functional Requirements (NFRs)
+                </p>
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  {cs.requirements.nonFunctional.map((nfr) => (
+                    <li key={nfr} className="flex items-start gap-2.5">
+                      <span className="font-mono text-accent mt-0.5">—</span>
+                      <span>{nfr}</span>
                     </li>
                   ))}
                 </ul>
-                {sec.callout && (
-                  <div className="mt-4 p-4 bg-secondary/60 border border-border rounded-sm flex items-start gap-2.5 text-xs text-muted-foreground">
-                    <ShieldAlert className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-mono uppercase tracking-wider text-foreground block mb-0.5">
-                        {sec.callout.label}
-                      </span>
-                      <span>{sec.callout.content}</span>
-                    </div>
-                  </div>
-                )}
-              </section>
-            ))}
+              </div>
 
-            {/* Related Visual Artifacts */}
-            {relatedArtifacts.length > 0 && (
-              <section id="related-artifacts" className="scroll-mt-24 pt-2 space-y-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-wider text-accent mb-1">
-                      Visual Artifacts
-                    </p>
-                    <h2 className="font-serif text-2xl font-semibold text-foreground">
-                      Illustrative Deliverable Samples
-                    </h2>
-                  </div>
-                  <Link
-                    href="/#artifacts"
-                    className="text-xs font-mono text-accent hover:underline"
-                  >
-                    Open full Artifact Gallery →
-                  </Link>
+              {/* Business Rules */}
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3">
+                  Key Business Rules &amp; Validation Constraints (From Use Case Specs)
+                </p>
+                <div className="border border-border rounded-sm overflow-x-auto bg-card">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                      <tr className="bg-secondary text-muted-foreground font-mono text-[11px]">
+                        <th className="p-3 border-b border-border">ID</th>
+                        <th className="p-3 border-b border-border">Area</th>
+                        <th className="p-3 border-b border-border">Documented Rule</th>
+                        <th className="p-3 border-b border-border">Ref</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {cs.requirements.businessRules.map((rule) => (
+                        <tr key={rule.id}>
+                          <td className="p-3 font-mono text-xs text-accent align-top whitespace-nowrap">
+                            {rule.id}
+                          </td>
+                          <td className="p-3 font-medium text-foreground align-top whitespace-nowrap">
+                            {rule.module}
+                          </td>
+                          <td className="p-3 text-muted-foreground align-top">{rule.rule}</td>
+                          <td className="p-3 font-mono text-xs text-muted-foreground align-top whitespace-nowrap">
+                            {rule.sourceRef}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
+              </div>
 
-                <div className="space-y-6">
-                  {relatedArtifacts.map((art) => (
+              {/* Test Scenarios Excerpt */}
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3">
+                  Sample Verification Scenarios (From Section 5.2 Software Testing)
+                </p>
+                <div className="border border-border rounded-sm overflow-x-auto bg-card">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                      <tr className="bg-secondary text-muted-foreground font-mono text-[11px]">
+                        <th className="p-3 border-b border-border">Feature</th>
+                        <th className="p-3 border-b border-border">Scenario</th>
+                        <th className="p-3 border-b border-border">Test Input</th>
+                        <th className="p-3 border-b border-border">Expected Result</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {cs.requirements.testScenarios.map((tc) => (
+                        <tr key={tc.scenario}>
+                          <td className="p-3 font-medium text-foreground align-top">{tc.feature}</td>
+                          <td className="p-3 text-accent align-top">{tc.scenario}</td>
+                          <td className="p-3 text-muted-foreground align-top">{tc.inputSummary}</td>
+                          <td className="p-3 text-muted-foreground align-top">{tc.expectedResult}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            {/* 05. System Analysis & Design */}
+            <section
+              id="system-design"
+              className="scroll-mt-24 pb-10 border-b border-border space-y-8"
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-accent">05</span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground">
+                  System Analysis &amp; Design
+                </h2>
+              </div>
+
+              {/* 4-Layer RBAC & Isolation Design */}
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3">
+                  Multi-Layer RBAC &amp; Tenant Isolation Model (Table 2.2)
+                </p>
+                <div className="grid sm:grid-cols-2 gap-3.5">
+                  {cs.systemDesign.isolationLayers.map((layer) => (
+                    <div key={layer.layer} className="p-4 bg-card border border-border rounded-sm">
+                      <p className="text-sm font-semibold text-foreground">{layer.layer}</p>
+                      <p className="font-mono text-[11px] text-accent mt-1">{layer.mechanism}</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground mt-2 leading-relaxed">
+                        {layer.purpose}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Source Diagrams Gallery */}
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3">
+                  Original Diagrams from Documentation (Click Any Diagram to Enlarge)
+                </p>
+                <div className="grid md:grid-cols-2 gap-5">
+                  {cs.systemDesign.diagrams.map((diag) => (
                     <div
-                      key={art.id}
-                      className="bg-card border border-border rounded-sm overflow-hidden"
+                      key={diag.id}
+                      className="bg-card border border-border rounded-sm overflow-hidden flex flex-col justify-between"
                     >
-                      <div className="px-5 py-3.5 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-secondary/35">
-                        <div>
-                          <span className="font-mono text-[10px] uppercase tracking-wider text-accent block">
-                            {art.category}
-                          </span>
-                          <h3 className="font-serif text-lg font-semibold text-foreground">
-                            {art.title}
-                          </h3>
-                        </div>
-                        <span className="font-mono text-[10px] px-2 py-0.5 bg-card border border-border rounded-sm text-muted-foreground">
-                          {art.badgeLabel}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setZoomedImage({
+                            title: diag.title,
+                            src: diag.src,
+                            caption: `${diag.figure} — ${diag.caption}`,
+                          })
+                        }
+                        className="group relative bg-background border-b border-border p-3 text-left"
+                        aria-label={`Enlarge ${diag.title}`}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={withBasePath(diag.src)}
+                          alt={diag.title}
+                          className="w-full h-56 object-contain"
+                        />
+                        <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-background/95 border border-border rounded-sm text-foreground shadow-xs">
+                          <Maximize2 className="h-3 w-3 text-accent" />
+                          Zoom
                         </span>
-                      </div>
-                      <div className="border-b border-border bg-background">
-                        <ArtifactVisual type={art.visualType} compact={false} />
-                      </div>
-                      <div className="p-4 text-xs text-muted-foreground leading-relaxed">
-                        {art.purpose}
+                      </button>
+                      <div className="p-4">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-accent">
+                          {diag.figure}
+                        </span>
+                        <h3 className="font-serif text-base font-semibold text-foreground mt-0.5">
+                          {diag.title}
+                        </h3>
+                        <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                          {diag.caption}
+                        </p>
                       </div>
                     </div>
                   ))}
                 </div>
-              </section>
-            )}
+              </div>
+            </section>
+
+            {/* 06. Technical Understanding */}
+            <section
+              id="technical"
+              className="scroll-mt-24 pb-10 border-b border-border space-y-5"
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-accent">06</span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground">
+                  Technical Understanding
+                </h2>
+              </div>
+
+              <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
+                As a Technical BA on a data platform, understanding why each technology was chosen
+                helped me write realistic functional requirements and validate system behavior during
+                testing:
+              </p>
+
+              <div className="border border-border rounded-sm bg-card divide-y divide-border">
+                {cs.technicalStackDetails.map((item) => (
+                  <div
+                    key={item.name}
+                    className="p-4 sm:p-5 grid sm:grid-cols-12 gap-2 sm:gap-6 items-start"
+                  >
+                    <div className="sm:col-span-4">
+                      <p className="text-sm font-semibold text-foreground">{item.name}</p>
+                      <p className="font-mono text-[11px] text-accent mt-0.5 inline-flex items-center gap-1">
+                        <Layers className="h-3 w-3" />
+                        {item.layer}
+                      </p>
+                    </div>
+                    <p className="sm:col-span-8 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                      {item.role}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 07. My Contributions */}
+            <section
+              id="contributions"
+              className="scroll-mt-24 pb-10 border-b border-border space-y-5"
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-accent">07</span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground">
+                  My Contributions
+                </h2>
+              </div>
+
+              <p className="text-sm text-muted-foreground leading-relaxed">{cs.contributions.note}</p>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="p-5 bg-card border border-border rounded-sm space-y-2.5">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                    What I Analyzed
+                  </p>
+                  <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
+                    {cs.contributions.analyzed.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="font-mono text-accent mt-0.5">—</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="p-5 bg-card border border-border rounded-sm space-y-2.5">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                    What I Documented
+                  </p>
+                  <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
+                    {cs.contributions.documented.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="font-mono text-accent mt-0.5">—</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="p-5 bg-card border border-border rounded-sm space-y-2.5">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                    What I Designed
+                  </p>
+                  <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
+                    {cs.contributions.designed.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="font-mono text-accent mt-0.5">—</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="p-5 bg-card border border-border rounded-sm space-y-2.5">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                    What I Implemented &amp; Validated
+                  </p>
+                  <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
+                    {cs.contributions.implementedAndValidated.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="font-mono text-accent mt-0.5">—</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="p-5 bg-secondary/55 border border-border rounded-sm">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-foreground mb-1.5">
+                  Collaborative 3-Member Team Execution
+                </p>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {cs.contributions.teamCollaborative[0]}
+                </p>
+              </div>
+            </section>
+
+            {/* 08. Challenges & Decisions */}
+            <section
+              id="challenges"
+              className="scroll-mt-24 pb-10 border-b border-border space-y-5"
+            >
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-accent">08</span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground">
+                  Challenges &amp; Decisions
+                </h2>
+              </div>
+
+              <div className="space-y-4">
+                {cs.challenges.map((ch, idx) => (
+                  <div
+                    key={ch.title}
+                    className="p-5 sm:p-6 bg-card border border-border rounded-sm space-y-3"
+                  >
+                    <div className="flex items-baseline gap-2.5">
+                      <span className="font-mono text-xs text-accent">0{idx + 1}</span>
+                      <h3 className="font-serif text-lg font-semibold text-foreground">
+                        {ch.title}
+                      </h3>
+                    </div>
+                    <div className="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
+                          Problem &amp; Why It Mattered
+                        </p>
+                        <p className="text-muted-foreground leading-relaxed">
+                          {ch.problem} {ch.whyItMattered}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-wider text-accent mb-1">
+                          Decision &amp; My Contribution
+                        </p>
+                        <p className="text-foreground/90 leading-relaxed mb-1.5">{ch.decision}</p>
+                        <p className="text-muted-foreground leading-relaxed">
+                          <strong className="text-foreground font-medium">My part:</strong>{" "}
+                          {ch.myContribution}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 09. Outcome & Learning */}
+            <section id="outcome" className="scroll-mt-24 pb-10 border-b border-border space-y-6">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-accent">09</span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground">
+                  Outcome &amp; Learning
+                </h2>
+              </div>
+
+              <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
+                {cs.outcome.implementedSummary}
+              </p>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="p-5 bg-card border border-border rounded-sm">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-2.5">
+                    Demonstrated Capabilities
+                  </p>
+                  <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
+                    {cs.outcome.capabilitiesDemonstrated.map((cap) => (
+                      <li key={cap} className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />
+                        <span>{cap}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="p-5 bg-secondary/40 border border-border rounded-sm">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground mb-2.5">
+                    Documented Limitations
+                  </p>
+                  <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
+                    {cs.outcome.limitations.map((lim) => (
+                      <li key={lim} className="flex items-start gap-2">
+                        <span className="font-mono text-muted-foreground mt-0.5">—</span>
+                        <span>{lim}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              {/* Real UI Screenshots */}
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-3">
+                  Selected Screenshots of the Implemented Prototype (Click to Enlarge)
+                </p>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {cs.outcome.uiScreenshots.map((shot) => (
+                    <div
+                      key={shot.title}
+                      className="bg-card border border-border rounded-sm overflow-hidden"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setZoomedImage(shot)}
+                        className="group relative w-full text-left border-b border-border bg-background"
+                        aria-label={`Enlarge ${shot.title}`}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={withBasePath(shot.src)}
+                          alt={shot.title}
+                          className="w-full h-48 object-cover object-top"
+                        />
+                        <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-background/95 border border-border rounded-sm text-foreground shadow-xs">
+                          <Maximize2 className="h-3 w-3 text-accent" />
+                          Zoom
+                        </span>
+                      </button>
+                      <div className="p-3.5">
+                        <h3 className="text-sm font-semibold text-foreground">{shot.title}</h3>
+                        <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                          {shot.caption}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="p-5 bg-card border border-border rounded-sm">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent mb-1.5">
+                  What I Learned
+                </p>
+                <p className="text-sm text-foreground/90 leading-relaxed">
+                  {cs.outcome.whatILearned}
+                </p>
+              </div>
+            </section>
+
+            {/* 10. Reflection */}
+            <section id="reflection" className="scroll-mt-24 space-y-4">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-xs text-accent">10</span>
+                <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground">
+                  Reflection
+                </h2>
+              </div>
+
+              <blockquote className="p-6 bg-secondary/50 border-l-2 border-primary rounded-sm text-sm sm:text-base text-foreground/90 leading-relaxed">
+                {cs.reflection}
+              </blockquote>
+
+              <div className="pt-4 flex flex-wrap items-center justify-between gap-4">
+                <Link
+                  href="/#artifacts"
+                  className="text-xs font-mono text-accent hover:underline"
+                >
+                  Browse Thesis Artifacts Gallery →
+                </Link>
+                <Link
+                  href="/#contact"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-sm bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
+                >
+                  Contact Me
+                </Link>
+              </div>
+            </section>
           </div>
         </div>
-
-        {/* Project Navigation Footer */}
-        <nav
-          aria-label="Navigate between case studies"
-          className="mt-14 pt-8 border-t border-border grid sm:grid-cols-2 gap-4"
-        >
-          <Link
-            href={`/case-studies/${prevStudy.slug}`}
-            className="p-5 bg-card border border-border rounded-sm hover:border-accent/60 transition-colors group"
-          >
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground mb-1.5">
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Previous Case Study ({prevStudy.code})
-            </span>
-            <p className="font-serif text-lg font-semibold text-foreground group-hover:text-accent transition-colors">
-              {prevStudy.title}
-            </p>
-          </Link>
-
-          <Link
-            href={`/case-studies/${nextStudy.slug}`}
-            className="p-5 bg-card border border-border rounded-sm hover:border-accent/60 transition-colors text-left sm:text-right group"
-          >
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground mb-1.5">
-              Next Case Study ({nextStudy.code})
-              <ArrowRight className="h-3.5 w-3.5" />
-            </span>
-            <p className="font-serif text-lg font-semibold text-foreground group-hover:text-accent transition-colors">
-              {nextStudy.title}
-            </p>
-          </Link>
-        </nav>
       </div>
+
+      {/* Lightbox Modal for Diagrams & Screenshots */}
+      {zoomedImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoomedImage.title}
+          className="fixed inset-0 z-50 bg-foreground/70 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setZoomedImage(null)}
+        >
+          <div
+            className="bg-card border border-border rounded-sm max-w-5xl w-full overflow-hidden shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3 border-b border-border flex items-center justify-between gap-4">
+              <div>
+                <p className="text-sm font-semibold text-foreground">{zoomedImage.title}</p>
+                <p className="text-xs text-muted-foreground">{zoomedImage.caption}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setZoomedImage(null)}
+                aria-label="Close diagram preview"
+                className="p-1.5 rounded-sm border border-border hover:bg-secondary shrink-0"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="bg-background p-3 flex items-center justify-center max-h-[80vh]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={withBasePath(zoomedImage.src)}
+                alt={zoomedImage.title}
+                className="max-h-[75vh] w-auto object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </article>
   )
 }

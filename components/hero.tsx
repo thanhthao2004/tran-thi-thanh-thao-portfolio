@@ -44,10 +44,10 @@ export function Hero() {
             {/* Primary & Secondary CTAs */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
-                href="#case-studies"
+                href="#case-study"
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-sm bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
               >
-                Explore Case Studies
+                Explore Case Study
                 <ArrowRight className="h-4 w-4" />
               </a>
 
@@ -122,10 +122,10 @@ export function Hero() {
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
                   <dt className="font-mono uppercase tracking-wider text-muted-foreground">
-                    Domains
+                    Competencies
                   </dt>
                   <dd className="text-right text-foreground">
-                    Risk & Compliance · Healthcare SaaS · Data
+                    Requirements · Data Systems · API &amp; UAT
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">

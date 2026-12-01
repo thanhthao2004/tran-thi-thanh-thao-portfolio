@@ -26,25 +26,24 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Tran Thi Thanh Thao | Technical Business Analyst",
   description:
-    "Portfolio of Tran Thi Thanh Thao — Technical Business Analyst with a foundation in Information Systems. Case studies in Risk & Compliance, Healthcare Multi-Tenant SaaS, and Multi-Tenant Lakehouse platforms.",
+    "Portfolio of Tran Thi Thanh Thao — Technical Business Analyst with a foundation in Information Systems. Featuring an end-to-end thesis case study on a Multi-tenant Lakehouse Platform for CDC-based ingestion and analytics.",
   keywords: [
     "Technical Business Analyst",
-    "Business Analyst",
+    "Junior Business Analyst",
     "Requirements Engineering",
-    "BRD",
     "PRD",
-    "User Stories",
-    "Acceptance Criteria",
+    "SRS",
+    "Use Cases",
     "BPMN",
-    "UAT",
-    "API Testing",
+    "ERD",
+    "Multi-tenant Lakehouse",
     "Ho Chi Minh City",
   ],
   authors: [{ name: "Tran Thi Thanh Thao" }],
   openGraph: {
     title: "Tran Thi Thanh Thao — Technical Business Analyst",
     description:
-      "Case studies and Business Analysis deliverables across Risk & Compliance, Healthcare SaaS, and Multi-Tenant Data Platforms.",
+      "Technical Business Analyst portfolio featuring the Multi-tenant Lakehouse Platform thesis case study, system analysis diagrams, and BA deliverables.",
     type: "website",
   },
 }

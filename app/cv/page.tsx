@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import {
   personalInfo,
   experience,
-  caseStudies,
+  lakehouseCaseStudy,
   technicalToolkit,
   education,
   awards,
@@ -101,26 +101,28 @@ export default function CvPage() {
               </div>
             </section>
 
-            {/* Selected Case Studies */}
+            {/* Academic Thesis Case Study */}
             <section>
               <h2 className="font-mono text-xs uppercase tracking-wider text-accent mb-4">
-                Key Projects &amp; Case Studies
+                Academic Team Thesis Project
               </h2>
-              <div className="space-y-4">
-                {caseStudies.map((cs) => (
-                  <div key={cs.slug} className="border-l-2 border-border pl-4">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-foreground">{cs.title}</h3>
-                      <span className="font-mono text-xs text-muted-foreground">{cs.period}</span>
-                    </div>
-                    <p className="text-xs font-mono text-accent mt-0.5">
-                      {cs.domain} · {cs.teamScope}
-                    </p>
-                    <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
-                      {cs.headlineSummary}
-                    </p>
-                  </div>
-                ))}
+              <div className="border-l-2 border-border pl-4 space-y-2">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="text-sm font-semibold text-foreground">
+                    {lakehouseCaseStudy.title}
+                  </h3>
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {lakehouseCaseStudy.duration} · {lakehouseCaseStudy.teamSize}
+                  </span>
+                </div>
+                <p className="text-xs font-mono text-accent">{lakehouseCaseStudy.myRole}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {lakehouseCaseStudy.summary}
+                </p>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  <strong className="text-foreground font-medium">My Contributions:</strong>{" "}
+                  {lakehouseCaseStudy.myRoleSummary}
+                </p>
               </div>
             </section>
 

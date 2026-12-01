@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { personalInfo, caseStudies } from "@/lib/portfolio-data"
+import { personalInfo, lakehouseCaseStudy } from "@/lib/portfolio-data"
 
 export function Footer() {
   return (
@@ -12,16 +12,16 @@ export function Footer() {
           </p>
         </div>
 
-        <nav aria-label="Case studies quick links" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          {caseStudies.map((cs) => (
-            <Link
-              key={cs.slug}
-              href={`/case-studies/${cs.slug}`}
-              className="hover:text-foreground transition-colors"
-            >
-              {cs.code}: {cs.title}
-            </Link>
-          ))}
+        <nav aria-label="Footer quick links" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link
+            href={`/case-studies/${lakehouseCaseStudy.slug}`}
+            className="hover:text-foreground transition-colors"
+          >
+            Thesis Case Study: Multi-tenant Lakehouse Platform
+          </Link>
+          <Link href="/cv" className="hover:text-foreground transition-colors">
+            Curriculum Vitae
+          </Link>
         </nav>
 
         <p className="font-mono text-[11px]">© 2026 {personalInfo.name}</p>

@@ -19,7 +19,7 @@ export const personalInfo = {
 
 export const navLinks = [
   { href: "#snapshot", label: "Snapshot" },
-  { href: "#case-studies", label: "Case Studies" },
+  { href: "#case-study", label: "Case Study" },
   { href: "#artifacts", label: "Artifacts" },
   { href: "#experience", label: "Experience" },
   { href: "#approach", label: "Approach" },
@@ -45,7 +45,7 @@ export const professionalSnapshot: SnapshotItem[] = [
     organization: "TMA Solutions",
     period: "Jun 2026 – Sep 2026",
     summary:
-      "Contributed to BRDs (170-page and 75-page), User Stories, Acceptance Criteria, Figma wireframes, feature specs, UAT tracking, Swagger UI API testing, and AI automation framework evaluation.",
+      "Contributed to BRDs, User Stories, Acceptance Criteria, functional specifications, Figma wireframes, UAT tracking, Swagger UI API testing, and automation/AI Agent evaluation.",
   },
   {
     index: "02",
@@ -76,611 +76,739 @@ export const professionalSnapshot: SnapshotItem[] = [
   },
 ]
 
-export interface CaseStudySection {
-  id: string
-  number: string
-  title: string
-  summary: string
-  points: string[]
-  callout?: {
-    label: string
-    content: string
-  }
-}
-
-export interface CaseStudy {
-  slug: string
-  code: string
-  number: string
-  title: string
-  domain: string
+export interface LakehouseRoleRow {
   role: string
-  contextNote: string
-  period: string
-  teamScope: string
-  headlineSummary: string
-  evidenceMetrics: { label: string; value: string }[]
-  deliverables: string[]
-  sections: CaseStudySection[]
-  relatedArtifactIds: string[]
+  scope: string
+  responsibility: string
+  accessBoundary: string
 }
 
-export const caseStudies: CaseStudy[] = [
-  {
-    slug: "risk-compliance",
-    code: "CS-01",
-    number: "01",
-    title: "Risk & Compliance Management Platform",
-    domain: "Enterprise Risk & Compliance",
-    role: "Technical Business Analyst Intern (TMA Solutions)",
-    contextNote: "Enterprise product engagement — client details anonymized for confidentiality",
-    period: "June 2026 – September 2026",
-    teamScope: "Cross-functional product, engineering & QA team",
-    headlineSummary:
-      "Contributed to requirements documentation, functional rules, API testing via Swagger UI, and structured UAT validation across seven core modules of an enterprise Risk & Compliance platform.",
-    evidenceMetrics: [
-      { label: "BRD Scope", value: "170 pages · 7 core areas" },
-      { label: "UAT Execution", value: "180 test cases · 11 sessions" },
-      { label: "Defect Tracking", value: "~15 reported · 10 retested" },
-      { label: "UAT Findings", value: "16 documented · Swagger UI API checks" },
-    ],
-    deliverables: [
-      "170-page Business Requirements Document (contributions across 7 core areas)",
-      "User Stories & Acceptance Criteria",
-      "Business Rules & Field Validation Specifications",
-      "180-case UAT Execution Tracking & 16 UAT Findings",
-      "Swagger UI REST API Validation & Defect Retest Logs",
-    ],
-    sections: [
+export interface LakehouseBusinessRule {
+  id: string
+  module: string
+  rule: string
+  sourceRef: string
+}
+
+export interface LakehouseTechItem {
+  name: string
+  layer: string
+  role: string
+}
+
+export interface LakehouseChallenge {
+  title: string
+  problem: string
+  whyItMattered: string
+  decision: string
+  myContribution: string
+}
+
+export interface LakehouseTestSample {
+  feature: string
+  scenario: string
+  inputSummary: string
+  expectedResult: string
+}
+
+export const lakehouseCaseStudy = {
+  slug: "multi-tenant-lakehouse",
+  code: "THESIS CASE STUDY",
+  label: "Academic / Team Thesis Project",
+  title:
+    "Multi-tenant Lakehouse Platform for CDC-based Ingestion and Analytics from Multiple RDBMS Sources",
+  shortTitle: "Multi-tenant Lakehouse Platform (Lakehouse Integrator)",
+  duration: "January – June 2026",
+  teamSize: "3 members",
+  myRole: "Junior Technical Business Analyst & Team Member",
+  myRoleSummary:
+    "Requirements analysis, PRD/SRS/FRS authoring, UML & ERD modeling, RBAC & tenant isolation specification, test scenario verification, and collaborative implementation.",
+  summary:
+    "An academic team thesis project designing and building Lakehouse Integrator — a multi-tenant data platform that automates Change Data Capture (CDC) ingestion from MySQL, PostgreSQL, and SQL Server into a Bronze–Silver–Gold Apache Iceberg lakehouse with role-based access control and Apache Superset BI integration.",
+  techStack: [
+    "Apache SeaTunnel (Zeta)",
+    "Apache Spark",
+    "Apache Iceberg",
+    "Project Nessie",
+    "MinIO (S3)",
+    "Trino",
+    "Apache Superset",
+    "Spring Boot",
+    "PostgreSQL",
+    "React",
+    "Kubernetes",
+  ],
+  overviewFacts: [
+    { label: "Project Type", value: "Academic / Team Thesis" },
+    { label: "Duration", value: "January – June 2026" },
+    { label: "Team Size", value: "3 members" },
+    { label: "Supported Sources", value: "MySQL, PostgreSQL, SQL Server" },
+  ],
+  problem: {
+    intro:
+      "Organizations that adopt separate operational software for different departments often end up with fragmented relational databases that cannot easily support cross-functional reporting.",
+    surveyContext:
+      "To ground the thesis in a real operational example, our team conducted a survey at Milano Coffee, an F&B chain in Vietnam. To save upfront costs compared to a full ERP suite, the business used separate specialized systems: iPOS for sales, MISA for accounting, and Tinh Hoa for human resources.",
+    painPoints: [
       {
-        id: "product-context",
-        number: "01",
-        title: "Product Context",
-        summary:
-          "An enterprise Risk & Compliance Management Platform designed to centralize governance workflows, risk assessments, compliance tracking, and audit readiness across organizational units.",
-        points: [
-          "Platform spanned 7 interconnected core product areas requiring consistent data structures, status lifecycles, and role-governed actions.",
-          "Worked within an agile delivery team alongside product leads, backend/frontend developers, and QA engineers.",
-        ],
+        title: "Siloed Departmental Databases",
+        detail:
+          "Sales, accounting, and HR records lived in disconnected systems with different schemas and update cadences, making unified analysis difficult.",
       },
       {
-        id: "business-problem",
-        number: "02",
-        title: "Business Problem",
-        summary:
-          "Compliance-heavy enterprise workflows break down when business rules, approval states, and validation constraints are ambiguous across modules.",
-        points: [
-          "Each of the 7 core product areas carried distinct domain rules, conditional field validations, and cross-module state dependencies.",
-          "Without clear acceptance criteria and API-level verification, mismatches between business expectations and backend behavior risk surfacing late in UAT.",
-        ],
+        title: "Manual Hand-Offs & Reporting Latency",
+        detail:
+          "For financial forecasting, accounting had to close the books first and manually export/transfer data to finance across intermediate steps — introducing delays and discrepancy risks.",
       },
       {
-        id: "requirements-analysis",
-        number: "03",
-        title: "Requirements Analysis",
-        summary:
-          "Structured complex compliance rules into clear, testable specifications aligned with system workflows.",
-        points: [
-          "Analyzed end-to-end business workflows across the 7 core product areas to identify state transitions, actor permissions, and edge cases.",
-          "Documented explicit business rules and input/state validation requirements so frontend UI behavior and backend API rules stayed consistent.",
-        ],
+        title: "Limits of Traditional Warehouses vs. Unmanaged Data Lakes",
+        detail:
+          "Traditional Data Warehouses handle structured BI well but can be rigid and costly for evolving schemas; raw Data Lakes lower storage cost but quickly become poorly governed 'data swamps' without metadata transactions.",
       },
       {
-        id: "documentation-deliverables",
-        number: "04",
-        title: "Documentation Deliverables",
-        summary:
-          "Contributed to a comprehensive 170-page BRD alongside sprint-level User Stories and Acceptance Criteria.",
-        points: [
-          "Contributed structured sections to the 170-page BRD covering workflows, functional behaviors, business rules, and validation criteria across 7 core product areas.",
-          "Wrote User Stories with measurable Acceptance Criteria to support sprint refinement and QA test case design.",
-        ],
-        callout: {
-          label: "Confidentiality Note",
-          content:
-            "Actual BRD files, internal endpoints, and client identifiers are confidential. Sample structures in the Artifact Showcase are anonymized illustrative representations.",
-        },
-      },
-      {
-        id: "uat-api-validation",
-        number: "05",
-        title: "UAT & API Validation",
-        summary:
-          "Bridged documented requirements with actual system behavior through structured UAT sessions and Swagger UI endpoint verification.",
-        points: [
-          "Tracked 180 test cases across 11 UAT sessions, logging status, requirement alignment, and execution outcomes.",
-          "Reported approximately 15 defects with reproduction steps and expected vs. actual requirement references, then retested 10 backend fixes.",
-          "Performed API testing using Swagger UI to verify request payloads, validation responses, and status codes against documented rules.",
-          "Documented 16 UAT findings to clarify behavioral gaps, usability issues, and requirement edge cases with the team.",
-        ],
-      },
-      {
-        id: "specific-contributions",
-        number: "06",
-        title: "My Specific Contributions",
-        summary:
-          "Clear scope of individual BA contributions within the broader product team.",
-        points: [
-          "Contributed to the 170-page BRD covering 7 core product areas.",
-          "Documented business workflows, User Stories, Acceptance Criteria, business rules, and validation requirements.",
-          "Tracked 180 test cases across 11 UAT sessions and documented 16 UAT findings.",
-          "Reported ~15 defects, retested 10 backend fixes, and verified API endpoints via Swagger UI.",
-        ],
-      },
-      {
-        id: "key-learning",
-        number: "07",
-        title: "Key Learning",
-        summary:
-          "Validating requirements at the API level early prevents costly misunderstandings between UI expectations and backend logic.",
-        points: [
-          "Writing precise validation rules alongside Swagger UI verification gave me a concrete feedback loop: seeing how payloads, error codes, and database constraints reflect documented business rules.",
-          "Structured UAT tracking turns subjective testing feedback into actionable, traceable findings for engineering teams.",
-        ],
+        title: "Why CDC & Multi-Tenancy Were Chosen",
+        detail:
+          "Instead of running heavy repeated full-table exports on source databases, Change Data Capture (CDC) reads database transaction logs (binlog, WAL, CDC logs) to sync inserts, updates, and deletes continuously. Multi-tenancy allows separate teams or organizations to run isolated workspaces on one shared deployment.",
       },
     ],
-    relatedArtifactIds: ["art-brd-matrix", "art-ac-validation", "art-api-testing", "art-uat-tracker"],
   },
-  {
-    slug: "healthcare-saas",
-    code: "CS-02",
-    number: "02",
-    title: "Healthcare Multi-Tenant SaaS Platform",
-    domain: "Healthcare SaaS",
-    role: "Technical Business Analyst Intern (TMA Solutions)",
-    contextNote: "Multi-tenant clinical & operational SaaS — internal details anonymized",
-    period: "June 2026 – September 2026",
-    teamScope: "Product, UX & Engineering team",
-    headlineSummary:
-      "Contributed to multi-tenant business requirements, Figma wireframes, User Stories, 4 feature specifications, and patient-facing compliance/support documentation for a healthcare SaaS platform.",
-    evidenceMetrics: [
-      { label: "Multi-Tenant BRD", value: "75 pages" },
-      { label: "Core Modules", value: "4 multi-tenant domains" },
-      { label: "Feature Specs", value: "4 specifications + Figma wireframes" },
-      { label: "User & Legal Docs", value: "32 FAQs · Privacy Policy · 18-clause Agreement" },
+  goalsAndScope: {
+    aim: "Design and implement an automated, open-source Lakehouse platform capable of connecting heterogeneous RDBMS sources, refining raw records through a Medallion pipeline, enforcing tenant isolation, and serving curated datasets for BI reporting.",
+    objectives: [
+      "Connect and manage multiple heterogeneous RDBMS sources (MySQL, PostgreSQL, SQL Server) via reusable JDBC connection references.",
+      "Automate end-to-end data pipelines from CDC/Full-Load ingestion (Bronze) through SQL cleaning (Silver) to business-ready publishing (Gold).",
+      "Provide scalable, ACID-compliant open table storage using MinIO, Apache Iceberg, and Project Nessie.",
+      "Expose curated Data Products to Trino and Apache Superset so Data Analysts and Business Analysts can query and view dashboards safely.",
+      "Enforce Role-Based Access Control (RBAC) and logical multi-tenant isolation across workspaces.",
     ],
-    deliverables: [
-      "75-page Multi-Tenant BRD (contributions)",
-      "4 Functional Feature Specifications",
-      "Figma Wireframes & User Flows",
-      "User Stories & Acceptance Criteria",
-      "32 Patient FAQ Entries",
-      "Privacy Policy & 18-clause User Agreement",
+    inScope: [
+      "RDBMS connectors for MySQL, PostgreSQL, and SQL Server (JDBC metadata discovery + CDC/Full Load).",
+      "Pipeline orchestration across Bronze (Ingestion), Silver (Transformation), and Gold (Fact, SCD Type 2 Dimension, Aggregation) zones.",
+      "5-persona RBAC, tenant onboarding/suspension/deletion, encrypted credential rotation, and audit logging.",
+      "Trino SQL querying and tenant-scoped Apache Superset dashboards.",
     ],
-    sections: [
-      {
-        id: "product-context",
-        number: "01",
-        title: "Product Context",
-        summary:
-          "A multi-tenant Healthcare SaaS platform supporting clinic organizations, health centers, staff administration, and patient questionnaire workflows.",
-        points: [
-          "Platform needed to serve multiple independent healthcare organizations (tenants) while maintaining clear administrative separation.",
-          "Covered both operational back-office workflows (tenant admin, employee management, health centers) and patient-facing experiences (questionnaires, guidance, legal consent).",
-        ],
-      },
-      {
-        id: "multi-tenant-requirements",
-        number: "02",
-        title: "Multi-Tenant Business Requirements",
-        summary:
-          "Contributed to a 75-page multi-tenant BRD defining how tenant boundaries apply across organizations, staff, health centers, and patient records.",
-        points: [
-          "Documented requirements across four core pillars: tenant administration, employee management, health centers, and patient questionnaires.",
-          "Clarified role scopes and visibility boundaries between platform-level administrators, tenant administrators, staff members, and patients.",
-        ],
-      },
-      {
-        id: "user-flows",
-        number: "03",
-        title: "User Flows",
-        summary:
-          "Mapped multi-role journeys to ensure seamless handoffs from tenant onboarding and clinic setup to patient questionnaire completion.",
-        points: [
-          "Defined operational flows for tenant provisioning, staff assignment to health centers, and questionnaire lifecycle states.",
-          "Mapped patient questionnaire flows including guidance access, consent acknowledgement, and submission validation.",
-        ],
-      },
-      {
-        id: "feature-specifications",
-        number: "04",
-        title: "Feature Specifications",
-        summary:
-          "Produced 4 detailed feature specifications paired with User Stories and Acceptance Criteria for engineering handoff.",
-        points: [
-          "Authored 4 structured feature specifications breaking down screen behavior, data fields, permissions, and edge-case rules.",
-          "Developed User Stories and Acceptance Criteria aligned with the 75-page multi-tenant BRD.",
-        ],
-      },
-      {
-        id: "ui-ux-wireframes",
-        number: "05",
-        title: "UI/UX Wireframes",
-        summary:
-          "Translated written requirements into low-to-mid fidelity Figma wireframes to align stakeholders before implementation.",
-        points: [
-          "Created Figma wireframes illustrating layout hierarchy, navigation structure, form fields, and error/empty states.",
-          "Used wireframes as visual discussion anchors during requirement reviews to catch UX ambiguities early.",
-        ],
-      },
-      {
-        id: "documentation",
-        number: "06",
-        title: "Documentation & Compliance Support",
-        summary:
-          "Prepared patient-facing help and legal governance documents essential for healthcare SaaS readiness.",
-        points: [
-          "Drafted 32 patient FAQ entries addressing common onboarding, questionnaire, and privacy questions in plain language.",
-          "Prepared a Privacy Policy and an 18-clause User Agreement to establish clear data-handling and service-use terms.",
-        ],
-      },
-      {
-        id: "specific-contributions",
-        number: "07",
-        title: "My Specific Contributions",
-        summary:
-          "Summary of concrete deliverables contributed to the Healthcare SaaS engagement.",
-        points: [
-          "Contributed to the 75-page multi-tenant BRD covering tenant administration, employee management, health centers, and patient questionnaires.",
-          "Created Figma wireframes and developed User Stories and Acceptance Criteria.",
-          "Produced 4 feature specifications, 32 patient FAQ entries, a Privacy Policy, and an 18-clause User Agreement.",
-        ],
-      },
+    outOfScope: [
+      "Advanced machine learning or predictive analytics pipelines (explicitly excluded in thesis scope).",
+      "Non-RDBMS / NoSQL sources (e.g., MongoDB), Oracle connectors, or Kafka event streaming (deferred to future work).",
+      "Automated Data Quality validation rules and centralized visual Data Lineage graphs (noted as current limitations).",
     ],
-    relatedArtifactIds: ["art-user-stories", "art-figma-wireframe", "art-bpmn-flow"],
   },
-  {
-    slug: "multi-tenant-lakehouse",
-    code: "CS-03",
-    number: "03",
-    title: "Multi-tenant Lakehouse Platform",
-    domain: "Data Engineering / Enterprise Data Platform",
-    role: "Business Analyst & Collaborative Team Member",
-    contextNote: "3-member collaborative project · December 2025 – June 2026",
-    period: "December 2025 – June 2026",
-    teamScope: "3 members (clear split between BA specs and shared engineering)",
-    headlineSummary:
-      "Analyzed enterprise data fragmentation and manual ETL bottlenecks, authored PRD, UML/ERD models, RBAC and tenant isolation specifications, and contributed to implementation and API testing in a 3-member team.",
-    evidenceMetrics: [
-      { label: "Team Scope", value: "3 members" },
-      { label: "Project Period", value: "Dec 2025 – Jun 2026" },
-      { label: "BA Modeling", value: "PRD · Use Cases · Activity · Sequence · ERD" },
-      { label: "Governance & QA", value: "RBAC · Tenant Isolation · NFRs · API Testing" },
-    ],
-    deliverables: [
-      "Comprehensive PRD (Business, System & Functional Requirements)",
-      "Use Case Diagrams & Use Case Specifications",
-      "Activity & Sequence Diagrams",
-      "Entity Relationship Diagram (ERD)",
-      "RBAC & Multi-Tenant Isolation Specification",
-      "Non-Functional Requirements & API Testing",
-    ],
-    sections: [
+  requirements: {
+    personas: [
       {
-        id: "business-problem",
-        number: "01",
-        title: "Business Problem",
-        summary:
-          "Organizations running operational workloads across heterogeneous relational databases face data fragmentation, brittle manual ETL scripts, and high risk of cross-tenant leakage.",
-        points: [
-          "Analysts and business units struggled with siloed tables across PostgreSQL, MySQL, and SQL Server without unified schema visibility.",
-          "Manual ETL configuration slowed onboarding of new data sources and lacked standardized auditing or multi-tenant isolation.",
-        ],
+        role: "System Administrator",
+        scope: "Global",
+        responsibility:
+          "Full platform oversight, creating/suspending/deleting tenants, repairing failed tenant integrations, monitoring platform health, and reviewing global audit logs.",
+        accessBoundary: "Cross-tenant platform administration.",
       },
       {
-        id: "stakeholder-system-requirements",
-        number: "02",
-        title: "Stakeholder & System Requirements",
-        summary:
-          "Defined requirements across platform operators, tenant administrators, and downstream data consumers.",
-        points: [
-          "Elicited needs for self-service source connection setup, automated metadata discovery, and near-real-time synchronization monitoring.",
-          "Contributed to a comprehensive PRD incorporating business requirements, system constraints, and functional requirements.",
-        ],
+        role: "Tenant Administrator",
+        scope: "Tenant-level",
+        responsibility:
+          "Managing workspace members and role groups, administering tenant-scoped connections/pipelines, and inspecting tenant audit logs.",
+        accessBoundary: "Strictly scoped to assigned tenant workspace.",
       },
       {
-        id: "system-scope",
-        number: "03",
-        title: "System Scope",
-        summary:
-          "Defined clear system boundaries between source RDBMS connectors, the orchestration control plane, and analytical lakehouse storage.",
-        points: [
-          "In scope: Heterogeneous RDBMS integration (PostgreSQL, MySQL, SQL Server), metadata cataloging, CDC pipeline orchestration, RBAC, and execution audit logs.",
-          "Documented system actors and boundary interactions via Use Case diagrams.",
-        ],
+        role: "Data Engineer (DE)",
+        scope: "Tenant-level",
+        responsibility:
+          "Configuring and testing JDBC connections, browsing source metadata, building CDC, Transformation, and Publication pipelines, and debugging run logs.",
+        accessBoundary: "Read/write pipeline and staging definitions within tenant.",
       },
       {
-        id: "functional-requirements",
-        number: "04",
-        title: "Functional Requirements",
-        summary:
-          "Structured functional specifications covering connection management, schema introspection, pipeline lifecycle, and monitoring.",
-        points: [
-          "Translated user workflows into detailed Use Cases, Activity Diagrams for pipeline execution states, and Sequence Diagrams for event-driven job dispatching.",
-          "Defined non-functional requirements (NFRs) covering reliability, auditability, and security handling of database credentials.",
-        ],
+        role: "Data Analyst (DA)",
+        scope: "Tenant-level",
+        responsibility:
+          "Exploring curated Silver/Gold Data Products, running Trino SQL queries, and building charts/dashboards in Apache Superset.",
+        accessBoundary: "Query and visualization access on tenant-authorized datasets.",
       },
       {
-        id: "data-flow-architecture",
-        number: "05",
-        title: "Data Flow & Architecture",
+        role: "Business Analyst (BA)",
+        scope: "Tenant-level",
+        responsibility:
+          "Viewing tenant overviews, inspecting published Data Products (freshness/schema), and consuming approved Superset dashboards for reporting.",
+        accessBoundary: "View-only consumption; excluded from pipeline creation and Superset chart editing.",
+      },
+    ] as LakehouseRoleRow[],
+    functionalModules: [
+      {
+        module: "Authentication & User Management",
         summary:
-          "Documented how metadata, transaction logs, and analytical tables flow from operational RDBMS sources into an Apache Iceberg lakehouse.",
-        points: [
-          "Designed the Control Plane ERD linking tenants, data source connections, discovered schemas, pipeline configurations, and job execution logs.",
-          "Mapped sequence flows between the Spring Boot control plane, SeaTunnel (Zeta) ingestion jobs, Project Nessie catalog, and BI/SQL consumers.",
-        ],
+          "Stateless JWT login, single-device refresh token revocation on logout, profile validation rules, password change/reset, and failed-login rate limiting (max 5 failed attempts in 15 minutes).",
       },
       {
-        id: "rbac-tenant-isolation",
-        number: "06",
-        title: "RBAC & Tenant Isolation",
+        module: "Tenant & Membership Management",
         summary:
-          "Specified strict Role-Based Access Control and logical tenant isolation rules across both metadata APIs and lakehouse namespaces.",
-        points: [
-          "Defined permission matrices distinguishing platform administrators, tenant admins, and read-only consumers.",
-          "Specified namespace isolation conventions (<zone>.<tenant_slug>.<entity>) and strict credential lifecycle rules.",
-        ],
+          "Tenant lifecycle (onboarding, active, suspended, deletion safety checks), automatic async provisioning of MinIO/Trino/Superset resources, and member role synchronization.",
       },
       {
-        id: "technical-implementation",
-        number: "07",
-        title: "Technical Implementation & API Testing",
+        module: "Connection Reference & Metadata Discovery",
         summary:
-          "Participated alongside team members in building the control plane and validating REST API endpoints.",
-        points: [
-          "Collaborated on backend orchestration features using Spring Boot, Java JDBC metadata discovery, and WebSocket status updates.",
-          "Conducted API testing across connection, schema crawl, and job trigger endpoints to verify contract behavior and RBAC enforcement.",
-        ],
+          "Template-driven JDBC connections (MySQL, PostgreSQL, SQL Server), live Test Connection before saving, credential rotation, and hierarchical schema/table metadata caching.",
       },
       {
-        id: "contributions-comparison",
-        number: "08",
-        title: "My Contributions vs. Team Contributions",
+        module: "CDC & Transformation Pipelines",
         summary:
-          "Transparent breakdown of individual BA ownership versus shared 3-member engineering execution.",
-        points: [
-          "My BA & Design Focus: Problem analysis (fragmentation & manual ETL), heterogeneous RDBMS integration requirements, PRD authoring, Use Case / Activity / Sequence diagrams, ERD, RBAC & tenant isolation specs, and NFRs.",
-          "Shared Team Execution (3 members): Distributed CDC ingestion engine setup (SeaTunnel/Iceberg/Nessie), backend orchestration engineering, frontend dashboarding, and collaborative API testing.",
-        ],
+          "RDBMS-to-Bronze pipelines (Full Load, CDC from now, CDC from logs) and Spark SQL Bronze-to-Silver pipelines with circular-dependency detection.",
+      },
+      {
+        module: "Publication Pipelines (Gold Layer)",
+        summary:
+          "Three adaptive pipeline variants: Standard Fact Table (Overwrite/Merge/Append), Slowly Changing Dimension (SCD Type 2 with natural key and tracked columns), and Aggregation (mandatory partitioning).",
+      },
+      {
+        module: "Pipeline Operations & Triggers",
+        summary:
+          "Asynchronous Run/Cancel/Restart controls, inline DAG/Spark metrics, raw log polling, CRON schedules, and event-driven ON DATASET COMMIT triggers.",
+      },
+      {
+        module: "Data Discovery & Superset BI",
+        summary:
+          "Data Product catalog displaying zone, freshness, schema, and Trino/Superset entry points with SSO/shared credentials scoped to the tenant workspace.",
+      },
+      {
+        module: "Monitoring & Audit Logs",
+        summary:
+          "System health overview (24h triage, 7-day trends, top tenants) and filterable immutable audit trails for authentication, tenant, connection, and pipeline actions.",
       },
     ],
-    relatedArtifactIds: ["art-use-case", "art-sequence", "art-erd"],
+    nonFunctional: [
+      "Near real-time CDC ingestion latency using database transaction logs without placing heavy dump loads on source RDBMS.",
+      "Horizontal scalability across distributed query/processing engines (Spark, SeaTunnel, Trino) deployed on Kubernetes.",
+      "Credential security: source database passwords encrypted with AES-256-GCM (secrets_encrypted_json), versioned for rotation, never stored or returned in plaintext.",
+      "Multi-tenant isolation via dedicated schema naming (<zone>.<tenant_slug>.<table>), API Gateway JWT checks, and MinIO/Trino/Superset policy enforcement.",
+      "Operational reliability with queued/running state tracking, retryable integration state records, and Saga-based teardown tracking.",
+    ],
+    businessRules: [
+      {
+        id: "RULE-01",
+        module: "Tenant Deletion Safety",
+        rule: "A tenant cannot be permanently deleted if it still has active members or configured data connections (UC_TENANT_004).",
+        sourceRef: "Table 3.8",
+      },
+      {
+        id: "RULE-02",
+        module: "CDC Prerequisite Check",
+        rule: "CDC ingestion requires source tables to have Primary Keys and logical replication/CDC enabled on the source database (UC_ING_001).",
+        sourceRef: "Table 3.23 & Sec 5.2",
+      },
+      {
+        id: "RULE-03",
+        module: "No Circular Data Lineage",
+        rule: "Transformation pipelines are blocked if the SQL query creates a direct or indirect circular dependency on the target dataset (UC_TRN_001).",
+        sourceRef: "Table 3.25",
+      },
+      {
+        id: "RULE-04",
+        module: "Dataset Trigger Naming",
+        rule: "Event-driven ON DATASET COMMIT triggers must reference a valid 3-part Fully Qualified Name: <zone>.<tenantSlug>.<table> (UC_OPS_005).",
+        sourceRef: "Table 3.35",
+      },
+      {
+        id: "RULE-05",
+        module: "Read-Only BA Consumption",
+        rule: "Business Analyst accounts can view approved dashboards and Data Products but are restricted from chart builder and pipeline creation flows (UC_DASHBOARD_001).",
+        sourceRef: "Table 3.38",
+      },
+    ] as LakehouseBusinessRule[],
+    testScenarios: [
+      {
+        feature: "1. Create Tenant",
+        scenario: "1.2 Duplicate slug validation (Exception)",
+        inputSummary: "Slug already exists in core.tenants (acme_corp)",
+        expectedResult: "Save blocked; returns duplicate slug error message.",
+      },
+      {
+        feature: "2. Create Connection",
+        scenario: "2.1 Create & test PostgreSQL JDBC (Happy Path)",
+        inputSummary: "Valid host/port/credentials -> Test Connection -> Save",
+        expectedResult: "Test returns Success; secret persisted encrypted (secrets_encrypted_json).",
+      },
+      {
+        feature: "3. Create Ingest Pipeline",
+        scenario: "3.2 CDC error when replication disabled (Exception)",
+        inputSummary: "Select PostgreSQL source without Logical Replication",
+        expectedResult: "Blocked with message: Logical Replication is not enabled on source database.",
+      },
+      {
+        feature: "4. Aggregate Pipeline",
+        scenario: "4.2 SQL validation on missing table (Exception)",
+        inputSummary: "SELECT * FROM raw.fake_table_abc -> Validate SQL",
+        expectedResult: "Returns Analysis Exception: Table or view not found; Save stays disabled.",
+      },
+      {
+        feature: "5. Superset Isolation",
+        scenario: "5.2 Cross-tenant query isolation (Security)",
+        inputSummary: "Tenant 1 user runs SELECT * FROM tenant2_schema.orders",
+        expectedResult: "Query rejected by Trino/Superset with Access Denied to tenant2_schema.",
+      },
+    ] as LakehouseTestSample[],
   },
-]
+  systemDesign: {
+    isolationLayers: [
+      {
+        layer: "1. API Gateway & Control Plane",
+        mechanism: "Stateless JWT (RFC 7519) + RBAC Group/Permission resolution",
+        purpose:
+          "Validates token authenticity, tenant membership, and action permissions before requests reach backend services.",
+      },
+      {
+        layer: "2. MinIO Object Storage",
+        mechanism: "Policy-Based Access Control (PBAC) JSON policies (Deny overrides Allow)",
+        purpose:
+          "Restricts bucket/prefix read, write, and delete operations to each tenant's scoped storage space.",
+      },
+      {
+        layer: "3. Apache Iceberg & Trino",
+        mechanism: "Logical schema naming (bronze/silver/gold.<tenant_slug>) + table/column rules",
+        purpose:
+          "Ensures SQL queries only resolve datasets belonging to the authenticated tenant namespace.",
+      },
+      {
+        layer: "4. Apache Superset",
+        mechanism: "Synchronized tenant workspace roles & view-only BA permissions",
+        purpose:
+          "Separates dashboards and datasets per tenant and keeps Business Analysts in view-only mode.",
+      },
+    ],
+    diagrams: [
+      {
+        id: "diag-arch",
+        title: "Overall System Architecture & Data Flow",
+        figure: "Figure 2.5 (Source Documentation)",
+        src: "/image/lakehouse/system-architecture.jpg",
+        caption:
+          "End-to-end architecture connecting MySQL, PostgreSQL, and SQL Server via SeaTunnel CDC into Spark, MinIO/Iceberg/Nessie storage, Trino SQL, and Apache Superset.",
+      },
+      {
+        id: "diag-bpmn",
+        title: "Main System Process (BPMN)",
+        figure: "Figure 4.1 (Source Documentation)",
+        src: "/image/lakehouse/bpmn-main-process.png",
+        caption:
+          "Five-swimlane BPMN workflow linking System Admin onboarding, Tenant Admin role assignment, Data Engineer pipeline creation/validation, Data Analyst dashboard creation, and Business Analyst reporting.",
+      },
+      {
+        id: "diag-uc-overview",
+        title: "Overview Use Case Diagram",
+        figure: "Figure 3.1 (Source Documentation)",
+        src: "/image/lakehouse/use-case-overview.png",
+        caption:
+          "Original overview use case model from the SRS/FRS mapping actors (Users, System Admin, Tenant Admin, Data Engineer, Data Analyst, Business Analyst) across core modules (labels in Vietnamese in the thesis diagram).",
+      },
+      {
+        id: "diag-uc-cdc",
+        title: "CDC Pipeline Decomposed Use Case Diagram",
+        figure: "Figure 3.70 (Source Documentation)",
+        src: "/image/lakehouse/use-case-cdc.png",
+        caption:
+          "Decomposed use case diagram showing View, Create, Delete, and Edit CDC Pipeline extensions.",
+      },
+      {
+        id: "diag-act-cdc",
+        title: "Create CDC Pipeline — Activity Diagram",
+        figure: "Figure 3.71 (Source Documentation)",
+        src: "/image/lakehouse/activity-create-cdc.jpg",
+        caption:
+          "Swimlane activity flow detailing connection selection, table prerequisite validation, sync mode choice, and audit event logging.",
+      },
+      {
+        id: "diag-seq-cdc",
+        title: "Create CDC Pipeline — Sequence Diagram",
+        figure: "Figure 3.72 (Source Documentation)",
+        src: "/image/lakehouse/sequence-create-cdc.jpg",
+        caption:
+          "Component interaction across UI_PipelineManagement, Pipeline_Service, Pipeline_Repository, and Audit_Service including alt validation branches.",
+      },
+      {
+        id: "diag-seq-run",
+        title: "Trigger Pipeline Execution — Sequence Diagram",
+        figure: "Figure 3.93 (Source Documentation)",
+        src: "/image/lakehouse/sequence-run-pipeline.png",
+        caption:
+          "Asynchronous run queueing sequence validating pipeline and tenant status before creating a QUEUED run record and audit log entry.",
+      },
+      {
+        id: "diag-erd",
+        title: "Control Plane Entity-Relationship Diagram (ERD)",
+        figure: "Figure 3.112 (Source Documentation)",
+        src: "/image/lakehouse/erd-database.png",
+        caption:
+          "Complete relational model across four areas: Identity & Access Management, Connection & Metadata Discovery, Pipeline & Dataset, and Integration & System State.",
+      },
+    ],
+  },
+  technicalStackDetails: [
+    {
+      name: "Multi-Tenant Schema Isolation",
+      layer: "Governance & Isolation",
+      role: "Separates tenant data logically using <zone>.<tenant_slug>.<table> conventions (e.g., bronze.sakila.*, silver.sakila.*, gold.sakila.*) so multiple tenants share one deployment without mixing records.",
+    },
+    {
+      name: "Apache SeaTunnel (Zeta)",
+      layer: "CDC Ingestion",
+      role: "Reads transaction logs (MySQL binlog, PostgreSQL WAL, SQL Server CDC logs) via Debezium-based connectors to stream inserts, updates, and deletes into Bronze tables without full-table dumps.",
+    },
+    {
+      name: "Medallion Architecture (Bronze → Silver → Gold)",
+      layer: "Data Refinement",
+      role: "Structures pipelines into immutable raw landing (Bronze), cleaned/deduplicated datasets (Silver), and analytical Fact, SCD Type 2 Dimension, and Aggregation tables (Gold).",
+    },
+    {
+      name: "Apache Iceberg",
+      layer: "Open Table Format",
+      role: "Manages Parquet files on MinIO with ACID transactions, hidden partitioning, schema evolution, and time travel so concurrent reads/writes stay consistent.",
+    },
+    {
+      name: "Project Nessie",
+      layer: "Catalog Service",
+      role: "Provides a centralized versioned metadata catalog for Iceberg tables so Spark writes and Trino queries always resolve committed table snapshots cleanly.",
+    },
+    {
+      name: "MinIO",
+      layer: "Object Storage",
+      role: "Provides S3-compatible physical storage for Parquet/Iceberg files and enforces JSON Policy-Based Access Control (PBAC) per tenant.",
+    },
+    {
+      name: "Apache Spark",
+      layer: "Transformation Engine",
+      role: "Executes distributed Spark SQL jobs to clean Bronze data into Silver tables and publish Gold-layer Fact, SCD Type 2, and Aggregation datasets.",
+    },
+    {
+      name: "Trino & Apache Superset",
+      layer: "Query & BI Layer",
+      role: "Trino runs ANSI SQL queries directly against Iceberg tables; Superset connects to Trino in tenant-isolated workspaces for Data Analysts to build charts and Business Analysts to view reports.",
+    },
+    {
+      name: "Spring Boot & PostgreSQL",
+      layer: "Control Plane",
+      role: "Manages authentication (JWT), RBAC permissions, AES-256-GCM encrypted JDBC credentials, pipeline manifests, execution history, audit logs, and asynchronous external service provisioning.",
+    },
+  ] as LakehouseTechItem[],
+  contributions: {
+    note: "This was a 3-member academic thesis project. Below is an honest separation between my primary Business Analysis & modeling work and our shared team implementation.",
+    analyzed: [
+      "Studied the operational data-silo problem (including the Milano Coffee multi-software survey across iPOS, MISA, and Tinh Hoa) and why manual exports create reporting latency.",
+      "Analyzed requirements for integrating heterogeneous RDBMS sources (MySQL, PostgreSQL, SQL Server) and mapped how five user personas interact across global vs. tenant scopes.",
+      "Analyzed functional workflows, preconditions, validation edge cases, and non-functional constraints around RBAC, credential protection, and tenant isolation.",
+    ],
+    documented: [
+      "Contributed substantially to the PRD / SRS / FRS documentation covering problem statement, objectives, scope boundaries, functional modules, and NFRs.",
+      "Authored structured Use Case descriptions across authentication, tenant/membership management, JDBC connections, pipelines, operations, and BI consumption (including main, alternative, and exception flows).",
+      "Documented business rules, RBAC role responsibilities, multi-layer isolation expectations, and software testing scenarios.",
+    ],
+    designed: [
+      "Created and refined Use Case diagrams, BPMN process models, Activity diagrams, and Sequence diagrams to align user flows with backend service behavior.",
+      "Contributed to the Control Plane Entity-Relationship Diagram (ERD) and table descriptions linking Tenants, Users/Groups/Permissions, ConnectionReferences, Pipelines, Datasets, and Audit/Saga tracking.",
+    ],
+    implementedAndValidated: [
+      "Participated alongside teammates in technical implementation tasks and verifying frontend/backend behavior against documented requirements.",
+      "Tested REST endpoints and executed functional and exception/isolation test scenarios (connection testing, validation errors, and cross-tenant access checks).",
+    ],
+    teamCollaborative: [
+      "Shared 3-member engineering delivery: building the Spring Boot control plane APIs, SeaTunnel CDC and Spark Medallion pipelines, React workspace UI, Kubernetes lab deployment (MinIO, Nessie, Trino, Superset), and conducting the 5-person expert verification survey.",
+    ],
+  },
+  challenges: [
+    {
+      title: "Protecting Source Database Credentials While Supporting Live Connection Tests",
+      problem:
+        "Users needed to create, test, edit, and rotate JDBC credentials for external RDBMS servers without exposing passwords in the database or API responses.",
+      whyItMattered:
+        "Storing plaintext database passwords in metadata tables would create a major security risk across multi-tenant connections.",
+      decision:
+        "Encrypted credentials with AES-256-GCM (secrets_encrypted_json, secrets_version), added dedicated credential rotation (UC_CONN_003), and specified explicit memory clearing after live test queries.",
+      myContribution:
+        "Documented the preconditions, postconditions, rotation workflow, and no-plaintext rules in the SRS/use cases and ERD attribute tables.",
+    },
+    {
+      title: "Handling Three Distinct Gold-Layer Publishing Modes Without Ambiguous Inputs",
+      problem:
+        "Fact tables, Slowly Changing Dimensions (SCD Type 2), and Aggregations require completely different configuration parameters.",
+      whyItMattered:
+        "Showing all fields at once or failing to validate mode-specific inputs (e.g., missing Row Identifiers for Merge or missing Partitioning for Aggregation) leads to invalid Spark jobs.",
+      decision:
+        "Designed adaptive form rules per pipeline variant (UC_PUB_001–UC_PUB_004) that dynamically show/hide and validate mode-specific required fields before pipeline creation.",
+      myContribution:
+        "Specified the dynamic field-visibility rules, validation error flows, and alternative flows for switching pipeline modes.",
+    },
+    {
+      title: "Managing External Provisioning & Safe Tenant Teardown Across Independent Services",
+      problem:
+        "Creating or deleting a tenant or member affects external systems (MinIO, Trino, Superset) in addition to the core PostgreSQL database.",
+      whyItMattered:
+        "If an external service is temporarily unreachable during user/tenant creation or deletion, partial state can leave orphaned accounts or broken workspaces.",
+      decision:
+        "Tracked external sync states asynchronously via IntegrationState (PENDING / READY / ERROR) with manual repair (UC_TENANT_005), blocked deletion of non-vacant tenants (UC_TENANT_004), and used a DeleteSagaExecution table for teardown tracking.",
+      myContribution:
+        "Documented the asynchronous provisioning phases, partial-failure exception flows, and pre-deletion vacancy rules.",
+    },
+    {
+      title: "Catching CDC Prerequisites Before Pipeline Execution",
+      problem:
+        "CDC fails at runtime if source tables lack Primary Keys or if Logical Replication / CDC is not enabled on the source database.",
+      whyItMattered:
+        "Letting users finish pipeline setup only to fail silently later wastes debugging time and breaks trust in the workflow.",
+      decision:
+        "Enforced explicit validation gates during CDC pipeline creation (UC_ING_001) that flag tables without Primary Keys and surface clear messages when source CDC replication is disabled.",
+      myContribution:
+        "Defined the validation preconditions and alternative/exception flows in the CDC use case and test matrix.",
+    },
+  ] as LakehouseChallenge[],
+  outcome: {
+    implementedSummary:
+      "The 3-member team delivered a working multi-tenant prototype deployed on a Kubernetes lab cluster running Spring Boot APIs, React UI, Apache SeaTunnel, Apache Spark, Apache Iceberg, Project Nessie, MinIO, Trino, and Apache Superset.",
+    capabilitiesDemonstrated: [
+      "End-to-end onboarding of isolated tenants (demonstrated with Sakila and Pagila workspaces) and 5-persona RBAC.",
+      "Automated RDBMS CDC ingestion into Bronze, Spark SQL cleaning into Silver, and Fact/SCD2/Aggregation publishing into Gold.",
+      "Interactive Data Products catalog, pipeline run/log monitoring, global audit trails, and tenant-scoped Superset dashboards.",
+      "Functional & security verification across 14 test scenarios (including blocking cross-tenant SQL queries in Superset) and an exploratory rubric review by 5 domain participants (2 Data Engineers, 1 System Admin, 1 Data Analyst, 1 Business Analyst).",
+    ],
+    limitations: [
+      "Native source connectors are currently scoped to MySQL, PostgreSQL, and SQL Server (no Oracle, MongoDB, or Kafka streaming yet).",
+      "No automated Data Quality rule engine or centralized visual Data Lineage graph is integrated yet.",
+      "Spark compute parameters require manual tuning for varying data volumes.",
+      "Multi-tenancy enforces logical storage/schema isolation rather than runtime compute resource quotas per tenant.",
+      "Running the full open-source stack (Spark, Trino, Superset, MinIO, Nessie) carries noticeable baseline hardware overhead.",
+    ],
+    uiScreenshots: [
+      {
+        title: "Tenant Lakehouse Medallion Overview",
+        src: "/image/lakehouse/ui-lakehouse-workspace.png",
+        caption: "Business Analyst workspace showing Sources → Bronze → Silver → Gold flow and recent activity in the Sakila tenant.",
+      },
+      {
+        title: "Pipelines Management & Schedules",
+        src: "/image/lakehouse/ui-pipelines-list.png",
+        caption: "Data Engineer view listing CDC ingestion, Silver cleaning, and Gold publication pipelines with status and target tables.",
+      },
+      {
+        title: "CDC Pipeline Detail & Execution DAG",
+        src: "/image/lakehouse/ui-cdc-pipeline-detail.png",
+        caption: "Sakila MySQL CDC pipeline overview showing SeaTunnel / Zeta ingestion into Iceberg Bronze tables.",
+      },
+      {
+        title: "Curated Data Products Catalog",
+        src: "/image/lakehouse/ui-data-products.png",
+        caption: "Gold and Silver Data Products catalog displaying freshness status, record counts, and fully qualified names.",
+      },
+      {
+        title: "Multi-Tenant Administration Console",
+        src: "/image/lakehouse/ui-tenants-admin.png",
+        caption: "System Admin view managing isolated workspaces (Pagila, Sakila, System Administration).",
+      },
+      {
+        title: "Global Audit Logs",
+        src: "/image/lakehouse/ui-audit-logs.png",
+        caption: "Filterable platform audit log tracking authentication, tenant, connection, and pipeline events.",
+      },
+      {
+        title: "Apache Superset BI Exploration",
+        src: "/image/lakehouse/ui-superset-chart.png",
+        caption: "Tenant-scoped Superset chart builder querying curated Gold datasets (sakila.daily_revenue) via Trino.",
+      },
+      {
+        title: "Kubernetes Lab Deployment",
+        src: "/image/lakehouse/k8s-deployment.png",
+        caption: "Kubernetes workloads running lakehouse-integrator-api, frontend, Nessie, Superset, and RDBMS test databases.",
+      },
+    ],
+    whatILearned:
+      "Working on this thesis showed me how closely Business Analysis decisions affect technical implementation. Defining preconditions, exception flows, and validation rules in the SRS was not just paperwork — those rules directly shaped database constraints, API error handling, and how the UI guides users away from invalid pipeline setups.",
+  },
+  reflection:
+    "As a final-year Information Systems student aiming for a Junior Technical Business Analyst role, this project helped me practice turning an ambiguous data integration problem into concrete requirements, UML/ERD models, and testable workflows. Collaborating with teammates across backend, data pipelines, and UI also taught me how to listen to technical constraints—like CDC primary-key requirements or asynchronous provisioning failures—and reflect them clearly in the requirements documentation.",
+}
 
 export type ArtifactCategory =
   | "All"
-  | "Business Requirements"
-  | "User Stories"
-  | "Acceptance Criteria"
-  | "BPMN / Process Flows"
-  | "Use Case Diagrams"
-  | "Sequence Diagrams"
-  | "ERD / Data Models"
-  | "Figma Wireframes"
-  | "API Testing"
-  | "UAT Documentation"
+  | "Architecture & BPMN"
+  | "Use Cases"
+  | "Activity & Sequence"
+  | "ERD / Data Model"
+  | "Requirements & Testing"
+  | "Implemented UI"
 
 export const artifactCategories: ArtifactCategory[] = [
   "All",
-  "Business Requirements",
-  "User Stories",
-  "Acceptance Criteria",
-  "BPMN / Process Flows",
-  "Use Case Diagrams",
-  "Sequence Diagrams",
-  "ERD / Data Models",
-  "Figma Wireframes",
-  "API Testing",
-  "UAT Documentation",
+  "Architecture & BPMN",
+  "Use Cases",
+  "Activity & Sequence",
+  "ERD / Data Model",
+  "Requirements & Testing",
+  "Implemented UI",
 ]
-
-export type ArtifactVisualType =
-  | "brd-table"
-  | "user-stories"
-  | "acceptance-criteria"
-  | "bpmn-diagram"
-  | "use-case-diagram"
-  | "sequence-diagram"
-  | "erd-diagram"
-  | "wireframe"
-  | "api-log"
-  | "uat-tracker"
 
 export interface ArtifactItem {
   id: string
   title: string
   category: Exclude<ArtifactCategory, "All">
-  projectSlug: string
-  projectName: string
-  badgeLabel: "Anonymized Illustrative Sample" | "Academic System Model (Illustrative)"
+  sourceTag: string
   purpose: string
-  context: string
-  visualType: ArtifactVisualType
   highlights: string[]
+  imageSrc?: string
+  tableType?: "rbac" | "testing" | "rules"
 }
 
 export const artifacts: ArtifactItem[] = [
   {
-    id: "art-brd-matrix",
-    title: "BRD Module & Business Rule Specification Matrix",
-    category: "Business Requirements",
-    projectSlug: "risk-compliance",
-    projectName: "Risk & Compliance Management Platform",
-    badgeLabel: "Anonymized Illustrative Sample",
+    id: "lh-arch",
+    title: "Overall System Architecture & Data Flow",
+    category: "Architecture & BPMN",
+    sourceTag: "Figure 2.5 · Thesis Documentation",
     purpose:
-      "Demonstrates how requirements across 7 core product areas were structured with unique rule IDs, validation constraints, and traceability tags inside the 170-page BRD.",
-    context:
-      "Illustrative excerpt modeled after enterprise compliance rule documentation (all client names and internal rules anonymized).",
-    visualType: "brd-table",
+      "Illustrates how heterogeneous RDBMS sources (MySQL, PostgreSQL, SQL Server) flow through SeaTunnel CDC, Spark, MinIO/Iceberg, Trino, and Apache Superset.",
     highlights: [
-      "Maps Requirement ID → Module → Business Rule → Validation Rule",
-      "Enables unambiguous handoff between BA, Backend, Frontend, and QA",
-      "Supports requirement traceability during UAT",
+      "Separates ingestion, processing, open-table storage, and BI consumption layers",
+      "Highlights Bronze, Silver, and Gold Medallion stages",
+      "Deployed in a containerized Kubernetes environment",
     ],
+    imageSrc: "/image/lakehouse/system-architecture.jpg",
   },
   {
-    id: "art-user-stories",
-    title: "Multi-Tenant User Story Backlog",
-    category: "User Stories",
-    projectSlug: "healthcare-saas",
-    projectName: "Healthcare Multi-Tenant SaaS Platform",
-    badgeLabel: "Anonymized Illustrative Sample",
+    id: "lh-bpmn",
+    title: "End-to-End Multi-Role BPMN Process",
+    category: "Architecture & BPMN",
+    sourceTag: "Figure 4.1 · Thesis Documentation",
     purpose:
-      "Shows how multi-tenant administration, employee management, and patient questionnaire capabilities were decomposed into role-scoped User Stories.",
-    context:
-      "Illustrative backlog format derived from the 75-page multi-tenant BRD and 4 feature specifications.",
-    visualType: "user-stories",
+      "Maps operational handoffs across all five personas: System Admin, Tenant Admin, Data Engineer, Data Analyst, and Business Analyst.",
     highlights: [
-      "Explicit persona scoping (Platform Admin, Tenant Admin, Staff, Patient)",
-      "Clear business value justification per story",
-      "Linked to feature specification IDs and Figma screens",
+      "Shows tenant creation and role assignment before pipeline setup",
+      "Captures validation gateways for ingestion, transformation, and publication pipelines",
+      "Clarifies separation between Data Analyst dashboard creation and Business Analyst consumption",
     ],
+    imageSrc: "/image/lakehouse/bpmn-main-process.png",
   },
   {
-    id: "art-ac-validation",
-    title: "Given / When / Then Acceptance Criteria & Field Rules",
-    category: "Acceptance Criteria",
-    projectSlug: "risk-compliance",
-    projectName: "Risk & Compliance Management Platform",
-    badgeLabel: "Anonymized Illustrative Sample",
+    id: "lh-uc-overview",
+    title: "Overview Use Case Diagram",
+    category: "Use Cases",
+    sourceTag: "Figure 3.1 · Thesis Documentation",
     purpose:
-      "Illustrates behavior-driven Acceptance Criteria paired with edge-case validation checks so QA and developers share one verifiable definition of done.",
-    context:
-      "Representative sample showing positive, negative, and boundary test conditions.",
-    visualType: "acceptance-criteria",
+      "Defines system boundaries and actor permissions across authentication, tenant management, pipelines, monitoring, and BI usage (labeled in Vietnamese in the thesis diagram).",
     highlights: [
-      "Structured Given / When / Then scenarios",
-      "Covers boundary validations, mandatory field checks, and permission blocks",
-      "Directly maps to UAT test cases",
+      "Covers 5 primary personas plus base User inheritance",
+      "Includes <<Include>> authentication dependencies across protected features",
     ],
+    imageSrc: "/image/lakehouse/use-case-overview.png",
   },
   {
-    id: "art-bpmn-flow",
-    title: "Multi-Tenant Questionnaire & Clinical Intake BPMN Flow",
-    category: "BPMN / Process Flows",
-    projectSlug: "healthcare-saas",
-    projectName: "Healthcare Multi-Tenant SaaS Platform",
-    badgeLabel: "Anonymized Illustrative Sample",
+    id: "lh-uc-cdc",
+    title: "CDC Pipeline Decomposed Use Case Diagram",
+    category: "Use Cases",
+    sourceTag: "Figure 3.70 · Thesis Documentation",
     purpose:
-      "Models cross-lane operational handoffs between Tenant Admin, Health Center Staff, Patient, and System Validation gates.",
-    context:
-      "Illustrative BPMN-style swimlane diagram showing decision gateways and consent checkpoints.",
-    visualType: "bpmn-diagram",
+      "Breaks down CDC pipeline management into View, Create, Edit, and Delete extension points.",
     highlights: [
-      "Swimlanes clarify ownership across 3 actors + system rules",
-      "Decision gateways handle consent verification & incomplete submissions",
-      "Used to align UI flows with backend status transitions",
+      "Documents extension relationships for CDC lifecycle actions",
+      "Maps directly to UC_ING_001 and UC_ING_002 specifications",
     ],
+    imageSrc: "/image/lakehouse/use-case-cdc.png",
   },
   {
-    id: "art-use-case",
-    title: "Multi-Tenant Lakehouse Use Case Diagram",
-    category: "Use Case Diagrams",
-    projectSlug: "multi-tenant-lakehouse",
-    projectName: "Multi-tenant Lakehouse Platform",
-    badgeLabel: "Academic System Model (Illustrative)",
+    id: "lh-act-cdc",
+    title: "Create CDC Pipeline — Activity Diagram",
+    category: "Activity & Sequence",
+    sourceTag: "Figure 3.71 · Thesis Documentation",
     purpose:
-      "Defines system boundaries and actor capabilities across Platform Admin, Tenant Admin, and Data Analyst personas.",
-    context:
-      "Prepared as part of the PRD and system analysis documentation for the 3-member Lakehouse project (Dec 2025 – Jun 2026).",
-    visualType: "use-case-diagram",
+      "Models user-system interaction and validation decision points when configuring a new RDBMS CDC ingestion pipeline.",
     highlights: [
-      "Separates platform governance from tenant-scoped pipeline operations",
-      "Captures <<include>> and <<extend>> relationships for RBAC & validation",
-      "Scoped system deliverables before technical sprint breakdown",
+      "Validates connection accessibility and source table primary-key prerequisites",
+      "Shows inline error loops before final pipeline registration and audit logging",
     ],
+    imageSrc: "/image/lakehouse/activity-create-cdc.jpg",
   },
   {
-    id: "art-sequence",
-    title: "Event-Driven CDC Pipeline Dispatch Sequence Diagram",
-    category: "Sequence Diagrams",
-    projectSlug: "multi-tenant-lakehouse",
-    projectName: "Multi-tenant Lakehouse Platform",
-    badgeLabel: "Academic System Model (Illustrative)",
+    id: "lh-seq-cdc",
+    title: "Create CDC Pipeline — Sequence Diagram",
+    category: "Activity & Sequence",
+    sourceTag: "Figure 3.72 · Thesis Documentation",
     purpose:
-      "Documents asynchronous interaction between Control Plane API, Transaction Listener, Ingestion Engine, and WebSocket Status Channel.",
-    context:
-      "Used to align backend orchestration logic with frontend real-time monitoring requirements.",
-    visualType: "sequence-diagram",
+      "Details message flow across UI_PipelineManagement, Pipeline_Service, Pipeline_Repository, and Audit_Service including alternative validation paths.",
     highlights: [
-      "Shows post-commit event trigger to prevent phantom job dispatches",
-      "Clarifies error-handling and status callback states",
-      "Guided Swagger API contract testing",
+      "Explicit [Connection not accessible] and [Invalid configuration] alt blocks",
+      "Persists pipeline manifest and triggers Audit_Service logging on success",
     ],
+    imageSrc: "/image/lakehouse/sequence-create-cdc.jpg",
   },
   {
-    id: "art-erd",
-    title: "Multi-Tenant Control Plane ERD",
-    category: "ERD / Data Models",
-    projectSlug: "multi-tenant-lakehouse",
-    projectName: "Multi-tenant Lakehouse Platform",
-    badgeLabel: "Academic System Model (Illustrative)",
+    id: "lh-seq-run",
+    title: "Trigger Pipeline Execution — Sequence Diagram",
+    category: "Activity & Sequence",
+    sourceTag: "Figure 3.93 · Thesis Documentation",
     purpose:
-      "Models core entities and tenant-isolation foreign keys for organizations, RDBMS connections, pipeline definitions, and audit logs.",
-    context:
-      "Designed during system data modeling to enforce strict tenant_id scoping across operational metadata.",
-    visualType: "erd-diagram",
+      "Shows synchronous run queueing validation before asynchronous execution submission and audit recording.",
     highlights: [
-      "Enforces tenant_id isolation from top-level Tenant entity downward",
-      "Separates connection metadata from pipeline run audit trails",
-      "Supports RBAC user-role mappings",
+      "Validates pipeline and tenant active status prior to queueing",
+      "Creates QUEUED run record and logs execution trigger event",
     ],
+    imageSrc: "/image/lakehouse/sequence-run-pipeline.png",
   },
   {
-    id: "art-figma-wireframe",
-    title: "Tenant Admin & Patient Questionnaire Wireframe Schematic",
-    category: "Figma Wireframes",
-    projectSlug: "healthcare-saas",
-    projectName: "Healthcare Multi-Tenant SaaS Platform",
-    badgeLabel: "Anonymized Illustrative Sample",
+    id: "lh-erd",
+    title: "Control Plane Entity-Relationship Diagram (ERD)",
+    category: "ERD / Data Model",
+    sourceTag: "Figure 3.112 · Thesis Documentation",
     purpose:
-      "Demonstrates structural wireframing for multi-tenant clinic setup and guided patient questionnaire intake with consent gates.",
-    context:
-      "Illustrative wireframe reconstruction representing layout hierarchy, validation states, and FAQ entry points.",
-    visualType: "wireframe",
+      "Models relational entities across Identity & RBAC, Connection & Metadata Discovery, Pipeline & Dataset, and Integration & System State.",
     highlights: [
-      "Clean step-by-step intake hierarchy reduces patient drop-off",
-      "Inline validation & FAQ drawer linked to 32 drafted FAQ entries",
-      "Explicit Privacy Policy & 18-clause Agreement consent step",
+      "Enforces tenant_id foreign keys across workspace resources",
+      "Includes encrypted secret versioning, CatalogSyncState, and DeleteSagaExecution",
     ],
+    imageSrc: "/image/lakehouse/erd-database.png",
   },
   {
-    id: "art-api-testing",
-    title: "Swagger UI REST API Validation & Contract Log",
-    category: "API Testing",
-    projectSlug: "risk-compliance",
-    projectName: "Risk & Compliance Management Platform",
-    badgeLabel: "Anonymized Illustrative Sample",
+    id: "lh-rbac-matrix",
+    title: "5-Persona RBAC & Business Rules Specification",
+    category: "Requirements & Testing",
+    sourceTag: "Tables 1.1, 2.1 & Use Case Specs",
     purpose:
-      "Illustrates how endpoints were validated in Swagger UI against documented business rules, HTTP status expectations, and validation messages.",
-    context:
-      "Representative API test log modeled after Swagger UI validation and backend defect retesting.",
-    visualType: "api-log",
+      "Summarizes role scopes, access boundaries, and key documented business rules governing tenant safety, CDC prerequisites, and read-only BA access.",
     highlights: [
-      "Tests valid payloads, missing required fields, and unauthorized role calls",
-      "Confirms backend error codes match BRD validation rules",
-      "Used to verify 10 backend defect fixes prior to UAT sign-off",
+      "Distinguishes Global System Admin from Tenant-level roles",
+      "Captures hard validation rules from UC_TENANT_004, UC_ING_001, UC_TRN_001, and UC_DASHBOARD_001",
     ],
+    tableType: "rules",
   },
   {
-    id: "art-uat-tracker",
-    title: "UAT Session Execution & Defect Retest Log",
-    category: "UAT Documentation",
-    projectSlug: "risk-compliance",
-    projectName: "Risk & Compliance Management Platform",
-    badgeLabel: "Anonymized Illustrative Sample",
+    id: "lh-test-matrix",
+    title: "Functional & Cross-Tenant Isolation Test Matrix",
+    category: "Requirements & Testing",
+    sourceTag: "Section 5.2 · Thesis Documentation",
     purpose:
-      "Shows structured tracking across 180 test cases and 11 UAT sessions, capturing defect severity, finding classification, and backend fix retesting.",
-    context:
-      "Illustrative UAT & findings ledger reflecting the structure used to manage ~15 defects, 10 retests, and 16 UAT findings.",
-    visualType: "uat-tracker",
+      "Documents happy-path and exception/security test cases covering tenant slug uniqueness, encrypted JDBC storage, CDC prerequisites, SQL validation, and Superset isolation.",
     highlights: [
-      "Links every UAT test case back to BRD requirement IDs",
-      "Distinguishes functional defects from UX/clarification UAT findings",
-      "Tracks retest verification status across sessions",
+      "14 structured test scenarios across 5 core platform features",
+      "Includes explicit cross-tenant query rejection verification",
     ],
+    tableType: "testing",
+  },
+  {
+    id: "lh-ui-workspace",
+    title: "Implemented UI: Tenant Lakehouse Overview",
+    category: "Implemented UI",
+    sourceTag: "Figure 4.15 · Running Prototype",
+    purpose:
+      "Shows the implemented workspace overview for the Sakila demo tenant visualizing Sources → Bronze → Silver → Gold data flow.",
+    highlights: [
+      "Displays pipeline counts, recent runs, and Medallion layer mapping",
+      "Logged in as Sakila Business Analyst role",
+    ],
+    imageSrc: "/image/lakehouse/ui-lakehouse-workspace.png",
+  },
+  {
+    id: "lh-ui-dataproducts",
+    title: "Implemented UI: Curated Data Products Catalog",
+    category: "Implemented UI",
+    sourceTag: "Figure 4.14 · Running Prototype",
+    purpose:
+      "Allows analysts to inspect curated Silver and Gold datasets, check freshness status, and launch BI exploration.",
+    highlights: [
+      "Tracks Fresh / Stale / Failing dataset statuses",
+      "Displays fully qualified names such as gold.sakila.daily_revenue",
+    ],
+    imageSrc: "/image/lakehouse/ui-data-products.png",
   },
 ]
 
@@ -705,7 +833,7 @@ export const experience: ExperienceItem[] = [
     summary:
       "Structured software engineering training program focused on software design, engineering collaboration, and full-stack delivery practices.",
     contributions: [
-      "Strengthening practical software engineering fundamentals across Java, Spring Boot, React, REST APIs, and modern engineering workflows.",
+      "Building practical fluency in Java, Spring Boot, React, REST APIs, and modern engineering workflows.",
       "Applying engineering literacy to bridge business requirement specifications with technical architecture, API contracts, and testability.",
     ],
     tags: ["WeCamp Program", "Software Engineering Fundamentals", "REST APIs", "Agile Delivery"],
@@ -717,13 +845,14 @@ export const experience: ExperienceItem[] = [
     duration: "June 2026 – September 2026",
     location: "Ho Chi Minh City",
     summary:
-      "Contributed to requirements analysis, BRDs, feature specs, Figma wireframes, UAT tracking, API testing, and automation framework evaluation across enterprise products.",
+      "Contributed to requirements documentation, functional specifications, wireframing, UAT tracking, API validation, and automation/AI evaluation across software engagements.",
     contributions: [
-      "Risk & Compliance Platform: Contributed to a 170-page BRD across 7 core areas; documented workflows, User Stories, Acceptance Criteria, business rules, and validation rules; tracked 180 test cases across 11 UAT sessions, reported ~15 defects, retested 10 backend fixes, performed Swagger UI API testing, and documented 16 UAT findings.",
-      "Healthcare Multi-Tenant SaaS Platform: Contributed to a 75-page multi-tenant BRD (tenant admin, employee management, health centers, patient questionnaires), Figma wireframes, User Stories, Acceptance Criteria, 4 feature specifications, 32 patient FAQ entries, a Privacy Policy, and an 18-clause User Agreement.",
-      "Enterprise AI Automation & BD Support: Conducted competitor analysis, evaluated UiPath and open-source automation frameworks, performed AI Agent evaluation, prepared product documentation, and supported Business Development at the MTA Vietnam Exhibition (2026).",
+      "Contributed to Business Requirements Documents (BRDs), User Stories, Acceptance Criteria, business rules, and functional specifications within cross-functional agile teams.",
+      "Created UI/UX wireframes in Figma and drafted supporting user-facing product documentation, FAQs, and compliance policy materials.",
+      "Supported UAT execution, test case tracking, defect reporting, backend fix retesting, and REST API verification using Swagger UI.",
+      "Conducted competitor analysis, evaluated UiPath and open-source automation frameworks, performed AI Agent evaluation, and supported Business Development at the MTA Vietnam Exhibition (2026).",
     ],
-    tags: ["BRD & Feature Specs", "User Stories & AC", "UAT & Swagger UI", "Figma Wireframes", "AI Agent Evaluation"],
+    tags: ["BRD & Functional Specs", "User Stories & AC", "UAT & Swagger UI", "Figma Wireframes", "AI Agent Evaluation"],
   },
   {
     company: "MindX Technology Center",
@@ -759,10 +888,10 @@ export const baApproach: ApproachStage[] = [
       "Understand stakeholders, business needs, and existing problems before jumping to solution features.",
     activities: [
       "Review existing workflows, system constraints, and domain rules",
-      "Clarify stakeholder goals and user pain points with product owners",
-      "Benchmark alternatives when evaluating new capabilities (e.g., automation tools)",
+      "Clarify stakeholder goals and user pain points with product owners or users",
+      "Benchmark alternatives when evaluating new capabilities or tools",
     ],
-    outputs: ["Stakeholder Context Notes", "As-Is Process Map", "Problem Statement"],
+    outputs: ["Problem Context Notes", "As-Is Process Map", "Scope Boundaries"],
   },
   {
     step: "02",
@@ -775,7 +904,7 @@ export const baApproach: ApproachStage[] = [
       "Define RBAC boundaries, tenant isolation rules, and edge-case validations",
       "Map technical dependencies across UI screens, APIs, and data models",
     ],
-    outputs: ["Business Rules Catalog", "RBAC Matrix", "Gap & Dependency List"],
+    outputs: ["Business Rules Catalog", "RBAC Matrix", "Constraint & Edge-Case List"],
   },
   {
     step: "03",
@@ -784,11 +913,11 @@ export const baApproach: ApproachStage[] = [
     description:
       "Translate findings into structured requirements, User Stories, Acceptance Criteria, and process models that engineering and QA can work from.",
     activities: [
-      "Contribute structured sections to BRDs, PRDs, and feature specifications",
-      "Write User Stories with testable Given/When/Then Acceptance Criteria",
-      "Create BPMN flows, Use Cases, Sequence Diagrams, ERDs, and Figma wireframes",
+      "Contribute structured sections to BRDs, PRDs/SRSs, and feature specifications",
+      "Write Use Cases, User Stories, and testable Acceptance Criteria",
+      "Create BPMN flows, Activity/Sequence diagrams, ERDs, and Figma wireframes",
     ],
-    outputs: ["BRD / PRD", "User Stories & AC", "UML / ERD / Wireframes"],
+    outputs: ["BRD / PRD / SRS", "Use Cases & User Stories", "UML / ERD / Wireframes"],
   },
   {
     step: "04",
@@ -798,10 +927,10 @@ export const baApproach: ApproachStage[] = [
       "Validate requirements against actual system implementation through reviews, test scenarios, UAT, and API testing.",
     activities: [
       "Verify REST API contracts, payloads, and validation errors in Swagger UI / Postman",
-      "Track UAT test case execution, log defects with clear reproduction evidence",
+      "Track test case execution, log defects with clear reproduction evidence",
       "Retest backend fixes and document UAT findings for team alignment",
     ],
-    outputs: ["UAT Execution Tracker", "API Test Log", "Defect & Finding Reports"],
+    outputs: ["Test Case Matrix", "API Test Checks", "Defect & Finding Logs"],
   },
   {
     step: "05",
@@ -810,11 +939,11 @@ export const baApproach: ApproachStage[] = [
     description:
       "Work alongside product owners, developers, testers, and stakeholders to clarify requirements and support smooth delivery.",
     activities: [
-      "Facilitate backlog refinement and resolve requirement edge cases with engineers",
-      "Support end-user readiness through FAQs, user guides, and compliance copy",
-      "Iterate specifications based on technical constraints and UAT feedback",
+      "Clarify requirement edge cases with engineers during implementation",
+      "Support end-user readiness through FAQs, user guides, and onboarding docs",
+      "Iterate specifications based on technical constraints and testing feedback",
     ],
-    outputs: ["Refined Sprint Backlog", "FAQ & Onboarding Docs", "Shared Team Alignment"],
+    outputs: ["Refined Backlog Items", "User Documentation", "Shared Team Alignment"],
   },
 ]
 
@@ -1007,71 +1136,5 @@ export const activities = [
         caption: "End-of-course celebration — 6th Python Training",
       },
     ],
-  },
-]
-
-export interface SupportingProject {
-  title: string
-  category: string
-  year: string
-  teamScope: string
-  summary: string
-  url: string
-}
-
-export const supportingProjects: SupportingProject[] = [
-  {
-    title: "Digital Banking Platform & Customer Journey Analysis",
-    category: "Business Analysis",
-    year: "2024",
-    teamScope: "4 members",
-    summary:
-      "Mapped customer journeys and banking operations; wrote User Stories, Acceptance Criteria, process models, and UAT scenarios.",
-    url: "https://docs.google.com/document/d/1Uy1O2WId1GGjFO80UOFEXgCWCv_9ReBc/edit",
-  },
-  {
-    title: "Event Management & Registration System",
-    category: "Project Management & SRS",
-    year: "2026",
-    teamScope: "6 members",
-    summary:
-      "Authored SRS and QR check-in workflows; managed scope, Change Requests, and sprint tracking in Jira under academic PMBOK framing.",
-    url: "https://docs.google.com/document/d/1ez5zTwiSnkpiFrei_5iUrEVZMxRVCx3e/edit",
-  },
-  {
-    title: "Middle School Equipment Management System",
-    category: "Systems Analysis & Full-stack",
-    year: "2025",
-    teamScope: "4 members",
-    summary:
-      "Requirements analysis, UML modeling, RBAC design, and purchase approval workflow implemented with Node.js and PostgreSQL.",
-    url: "https://github.com/thanhthao2004/middle-school-equipment-management",
-  },
-  {
-    title: "Data Analytics Framework for Web3 Campaign Strategies",
-    category: "Research & Business Analytics",
-    year: "2025",
-    teamScope: "Individual research",
-    summary:
-      "Analytical framework integrating on-chain metrics and user behavior; awarded Best Presentation at the Faculty Scientific Research Conference (Dec 2025).",
-    url: "https://github.com/thanhthao2004/Data-Analytics-Framework-for-Optimizing-Web3-Campaign-Strategies",
-  },
-  {
-    title: "Agentic AI — RAG System Evaluation",
-    category: "AI Evaluation",
-    year: "2025",
-    teamScope: "Individual research",
-    summary:
-      "Comparative implementation and evaluation of Single-Agent, Corrective, and Adaptive RAG retrieval strategies.",
-    url: "https://github.com/thanhthao2004/Agentic_AI",
-  },
-  {
-    title: "Customer Churn Prediction & Retention Analysis",
-    category: "Data Analytics",
-    year: "2024",
-    teamScope: "2 members",
-    summary:
-      "Exploratory data analysis with SQL and Python, churn modeling (XGBoost), and retention visualization in Power BI.",
-    url: "https://github.com/thanhthao2004/Churn_prediction",
   },
 ]
