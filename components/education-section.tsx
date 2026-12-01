@@ -1,123 +1,212 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { GraduationCap, Calendar, Award, BookOpen } from "lucide-react"
-import { education } from "@/lib/portfolio-data"
-import { Badge } from "@/components/ui/badge"
-import { cn } from "@/lib/utils"
+import { useState, useEffect } from "react"
+import { ExternalLink, Maximize2, X, Award, GraduationCap } from "lucide-react"
+import { education, awards, certifications } from "@/lib/portfolio-data"
+import { withBasePath } from "@/lib/site-config"
 
 export function EducationSection() {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
+  const [showAwardModal, setShowAwardModal] = useState(false)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.2 }
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
+    if (!showAwardModal) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowAwardModal(false)
     }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [showAwardModal])
 
-    return () => observer.disconnect()
-  }, [])
+  const award = awards[0]
 
   return (
-    <section
-      id="education"
-      ref={sectionRef}
-      className="section-shell"
-    >
-      <div className="section-container">
-        {/* Section Header */}
-        <div
-          className={cn(
-            "section-header transition-all duration-700",
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          )}
-        >
-          <p className="text-primary font-medium mb-2">Academic Background</p>
-          <h2 className="section-title">
-            Education
-          </h2>
-          <p className="section-description">
-            Formal education in Information Systems with a focus on data, analytics and enterprise architecture.
+    <section id="education" className="editorial-section scroll-mt-16 bg-secondary/35">
+      <div className="editorial-container">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="editorial-eyebrow mb-2">08 / Education &amp; Recognition</p>
+            <h2 className="editorial-h2">Academic Foundation &amp; Credentials</h2>
+          </div>
+          <p className="text-sm text-muted-foreground max-w-md">
+            Formal Information Systems education, English proficiency, academic recognition, and
+            verified coursework credentials.
           </p>
         </div>
 
-        {/* Education Card */}
-        <div
-          className={cn(
-            "bg-card border border-border rounded-2xl p-8 lg:p-10 transition-all duration-700 hover:border-primary/50",
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          )}
-        >
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-start gap-6 mb-8">
-            <div className="p-4 bg-primary/10 rounded-2xl flex-shrink-0 w-fit">
-              <GraduationCap className="h-8 w-8 text-primary" />
-            </div>
-            <div className="flex-1">
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-3">
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: University + Award */}
+          <div className="lg:col-span-6 space-y-6">
+            {/* University Card */}
+            <div className="bg-card border border-border rounded-sm p-6 space-y-4">
+              <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h3 className="text-2xl font-bold text-foreground mb-1">
+                  <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent mb-1.5">
+                    <GraduationCap className="h-4 w-4" />
+                    Undergraduate Degree
+                  </div>
+                  <h3 className="font-serif text-xl font-semibold text-foreground">
                     {education.university}
                   </h3>
-                  <p className="text-lg text-muted-foreground">
-                    {education.degree}
-                  </p>
+                  <p className="text-sm text-foreground/90 mt-1">{education.degree}</p>
                 </div>
-                <Badge variant="secondary" className="flex items-center gap-1.5 w-fit">
-                  <Calendar className="h-3 w-3" />
-                  Expected {education.expectedGraduation}
-                </Badge>
+                <span className="font-mono text-xs px-2.5 py-1 bg-secondary border border-border rounded-sm text-foreground shrink-0">
+                  GPA {education.gpa}
+                </span>
               </div>
 
-              {/* GPA Highlight */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/20 rounded-lg mt-3">
-                <Award className="h-4 w-4 text-primary" />
-                <span className="text-sm font-semibold text-foreground">
-                  GPA: {education.gpa}
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  ({education.gpaNote})
-                </span>
+              <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                <span>Expected Graduation: {education.expectedGraduation}</span>
+                <span>English: {education.english}</span>
+              </div>
+
+              <div className="pt-3 border-t border-border">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground mb-2">
+                  Core Coursework
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {education.coursework.map((course) => (
+                    <span
+                      key={course}
+                      className="px-2.5 py-1 text-xs bg-secondary/70 border border-border rounded-sm text-foreground"
+                    >
+                      {course}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
+
+            {/* Best Presentation Award */}
+            {award && (
+              <div className="bg-card border border-border rounded-sm p-6">
+                <div className="flex items-start justify-between gap-4 mb-3">
+                  <div>
+                    <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent mb-1">
+                      <Award className="h-4 w-4" />
+                      Academic Recognition · {award.date}
+                    </div>
+                    <h3 className="font-serif text-xl font-semibold text-foreground">
+                      {award.title}
+                    </h3>
+                    <p className="text-sm font-medium text-foreground/85 mt-0.5">{award.venue}</p>
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
+                  Research topic: {award.project}
+                </p>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-border">
+                  <button
+                    type="button"
+                    onClick={() => setShowAwardModal(true)}
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-accent hover:underline"
+                  >
+                    <Maximize2 className="h-3.5 w-3.5" />
+                    View Certificate Photo
+                  </button>
+                  <a
+                    href={award.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground"
+                  >
+                    Research Repository
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Coursework */}
-          <div className="border-t border-border pt-6">
-            <div className="flex items-center gap-2 mb-4">
-              <BookOpen className="h-5 w-5 text-primary" />
-              <h4 className="font-semibold text-foreground">
-                Relevant Coursework
-              </h4>
+          {/* Right Column: Compact Certifications Ledger */}
+          <div className="lg:col-span-6 bg-card border border-border rounded-sm overflow-hidden">
+            <div className="px-6 py-4 border-b border-border flex items-center justify-between">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-accent">
+                  Verified Credentials
+                </p>
+                <h3 className="font-serif text-lg font-semibold text-foreground">
+                  Certifications
+                </h3>
+              </div>
+              <span className="font-mono text-xs text-muted-foreground">
+                {certifications.length} verified
+              </span>
             </div>
-            <div className="flex flex-wrap gap-2">
-              {education.coursework.map((course, index) => (
-                <div
-                  key={course}
-                  className={cn(
-                    "px-4 py-2 bg-secondary/50 border border-border text-sm text-foreground rounded-lg transition-all duration-500 hover:border-primary/50 hover:bg-primary/5",
-                    isVisible
-                      ? "opacity-100 translate-y-0"
-                      : "opacity-0 translate-y-4"
-                  )}
-                  style={{ transitionDelay: isVisible ? `${index * 60}ms` : "0ms" }}
+
+            <div className="divide-y divide-border">
+              {certifications.map((cert) => (
+                <a
+                  key={cert.title}
+                  href={cert.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3.5 flex items-center justify-between gap-4 hover:bg-secondary/40 transition-colors group"
                 >
-                  {course}
-                </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <p className="text-sm font-medium text-foreground group-hover:text-accent transition-colors truncate">
+                        {cert.title}
+                      </p>
+                      {cert.featured && (
+                        <span className="font-mono text-[10px] px-1.5 py-0.5 bg-primary text-primary-foreground rounded-sm shrink-0">
+                          Key BA
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {cert.issuer} · {cert.category}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2.5 shrink-0 font-mono text-xs text-muted-foreground">
+                    <span>{cert.year}</span>
+                    <ExternalLink className="h-3.5 w-3.5 group-hover:text-accent transition-colors" />
+                  </div>
+                </a>
               ))}
             </div>
           </div>
         </div>
       </div>
+
+      {/* Award Proof Modal */}
+      {showAwardModal && award && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={award.title}
+          className="fixed inset-0 z-50 bg-foreground/70 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setShowAwardModal(false)}
+        >
+          <div
+            className="bg-card border border-border rounded-sm max-w-2xl w-full overflow-hidden shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3 border-b border-border flex items-center justify-between gap-4">
+              <p className="text-sm font-medium text-foreground">
+                {award.title} — {award.venue} ({award.date})
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowAwardModal(false)}
+                aria-label="Close certificate preview"
+                className="p-1.5 rounded-sm border border-border hover:bg-secondary"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="bg-secondary/30 p-3 flex items-center justify-center max-h-[75vh]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={withBasePath(award.image)}
+                alt={`${award.title} certificate`}
+                className="max-h-[70vh] w-auto object-contain rounded-sm"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

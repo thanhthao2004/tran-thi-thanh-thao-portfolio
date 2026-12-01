@@ -1,123 +1,177 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { Users, TrendingUp, Calendar, Briefcase, Lightbulb, Code } from "lucide-react"
+import { useState, useEffect } from "react"
+import { X, Maximize2 } from "lucide-react"
 import { experience, activities } from "@/lib/portfolio-data"
-import { Badge } from "@/components/ui/badge"
-import { cn } from "@/lib/utils"
-
-const stats = [
-  { icon: Users, value: "30+", label: "Learners Trained" },
-  { icon: TrendingUp, value: "100%", label: "Project Completion Rate" },
-  { icon: Code, value: "3+", label: "Tech Stacks Taught" },
-]
+import { withBasePath } from "@/lib/site-config"
 
 export function ExperienceSection() {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLElement>(null)
+  const [previewImage, setPreviewImage] = useState<{ src: string; caption: string } | null>(null)
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.2 }
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
+    if (!previewImage) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPreviewImage(null)
     }
-
-    return () => observer.disconnect()
-  }, [])
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [previewImage])
 
   return (
-    <section
-      id="experience"
-      ref={sectionRef}
-      className="section-shell bg-secondary/30"
-    >
-      <div className="section-container">
-        {/* Section Header */}
-        <div
-          className={cn(
-            "section-header transition-all duration-700",
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          )}
-        >
-          <p className="text-primary font-medium mb-2">Professional Journey</p>
-          <h2 className="section-title">
-            Experience
-          </h2>
-          <p className="section-description">
-            My professional background in business analysis and data analysis.
+    <section id="experience" className="editorial-section scroll-mt-16">
+      <div className="editorial-container">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="editorial-eyebrow mb-2">05 / Professional Experience</p>
+            <h2 className="editorial-h2">Timeline &amp; Responsibilities</h2>
+          </div>
+          <p className="text-sm text-muted-foreground max-w-md">
+            Practical experience spanning Business Analysis internship, structured software
+            engineering training, and analytics mentoring.
           </p>
         </div>
 
-        <div
-          className={cn(
-            "max-w-4xl mx-auto space-y-6 transition-all duration-700",
-            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          )}
-        >
-          {experience.map((exp, index) => (
-            <div key={index} className="p-6 bg-card border border-border rounded-xl">
-              <div className="flex items-start gap-4 mb-4">
-                <div className="p-3 bg-primary/10 rounded-xl">
-                  <Briefcase className="h-6 w-6 text-primary" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-foreground mb-1">{exp.role}</h3>
-                  <p className="text-muted-foreground">{exp.company}</p>
-                  <div className="flex items-center gap-2 mt-2">
-                    <Badge variant="secondary">{exp.type}</Badge>
-                    <span className="text-sm text-muted-foreground flex items-center gap-1">
-                      <Calendar className="h-3 w-3" />
-                      {exp.duration}
-                    </span>
-                  </div>
+        {/* Clean Scannable Timeline */}
+        <div className="divide-y divide-border border-y border-border">
+          {experience.map((exp) => (
+            <div
+              key={`${exp.company}-${exp.role}`}
+              className="py-8 grid lg:grid-cols-12 gap-6 lg:gap-8 items-start"
+            >
+              {/* Left Rail: Organization, Dates, Type */}
+              <div className="lg:col-span-4 space-y-1.5">
+                <p className="font-mono text-xs uppercase tracking-wider text-accent">
+                  {exp.company}
+                </p>
+                <h3 className="font-serif text-xl font-semibold text-foreground leading-snug">
+                  {exp.role}
+                </h3>
+                <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono text-muted-foreground">
+                  <span>{exp.duration}</span>
+                  <span>·</span>
+                  <span className="px-2 py-0.5 bg-secondary border border-border rounded-sm text-foreground">
+                    {exp.type}
+                  </span>
                 </div>
               </div>
 
-              <ul className="space-y-3">
-                {exp.responsibilities.map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-start gap-3 text-muted-foreground text-sm"
-                  >
-                    <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              {/* Right Rail: Evidence-based Contributions */}
+              <div className="lg:col-span-8 space-y-4">
+                <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
+                  {exp.summary}
+                </p>
+                <ul className="space-y-2.5">
+                  {exp.contributions.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-sm text-muted-foreground leading-relaxed"
+                    >
+                      <span className="font-mono text-accent mt-0.5 shrink-0">—</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {exp.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="font-mono text-[11px] px-2.5 py-1 bg-secondary/70 border border-border rounded-sm text-muted-foreground"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           ))}
+        </div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
-            {stats.map((stat, index) => (
+        {/* Compact Community & Industry Engagement */}
+        <div className="mt-12">
+          <p className="font-mono text-xs uppercase tracking-wider text-accent mb-4">
+            Industry Representation &amp; Community Mentorship
+          </p>
+          <div className="grid md:grid-cols-2 gap-6">
+            {activities.map((act) => (
               <div
-                key={stat.label}
-                className={cn(
-                  "flex flex-col items-center p-4 bg-card border border-border rounded-xl text-center transition-all duration-500 hover:border-primary/50",
-                  isVisible
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-8"
-                )}
-                style={{ transitionDelay: isVisible ? `${index * 100}ms` : "0ms" }}
+                key={act.organization}
+                className="bg-card border border-border rounded-sm p-5 flex flex-col justify-between gap-4"
               >
-                <div className="p-2 bg-primary/10 rounded-lg mb-2">
-                  <stat.icon className="h-5 w-5 text-primary" />
+                <div>
+                  <div className="flex items-baseline justify-between gap-3 mb-1">
+                    <h4 className="font-serif text-lg font-semibold text-foreground">
+                      {act.role}
+                    </h4>
+                    <span className="font-mono text-xs text-muted-foreground shrink-0">
+                      {act.duration}
+                    </span>
+                  </div>
+                  <p className="text-xs font-mono text-accent mb-2.5">{act.organization}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{act.summary}</p>
                 </div>
-                <p className="text-2xl font-bold text-foreground">{stat.value}</p>
-                <p className="text-xs text-muted-foreground">{stat.label}</p>
+
+                <div className="grid grid-cols-2 gap-3">
+                  {act.images.map((img) => (
+                    <button
+                      key={img.src}
+                      type="button"
+                      onClick={() => setPreviewImage(img)}
+                      className="group relative aspect-[16/10] rounded-sm overflow-hidden border border-border bg-secondary text-left"
+                      aria-label={`View photo: ${img.caption}`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={withBasePath(img.src)}
+                        alt={img.caption}
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                      />
+                      <span className="absolute bottom-1.5 right-1.5 p-1 rounded-sm bg-background/90 border border-border text-foreground opacity-90">
+                        <Maximize2 className="h-3 w-3" />
+                      </span>
+                    </button>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
         </div>
       </div>
+
+      {/* Photo Preview Modal */}
+      {previewImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={previewImage.caption}
+          className="fixed inset-0 z-50 bg-foreground/70 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setPreviewImage(null)}
+        >
+          <div
+            className="bg-card border border-border rounded-sm max-w-3xl w-full overflow-hidden shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3 border-b border-border flex items-center justify-between gap-4">
+              <p className="text-sm font-medium text-foreground">{previewImage.caption}</p>
+              <button
+                type="button"
+                onClick={() => setPreviewImage(null)}
+                aria-label="Close photo preview"
+                className="p-1.5 rounded-sm border border-border hover:bg-secondary"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="bg-secondary/30 p-3 flex items-center justify-center max-h-[75vh]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={withBasePath(previewImage.src)}
+                alt={previewImage.caption}
+                className="max-h-[70vh] w-auto object-contain rounded-sm"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
