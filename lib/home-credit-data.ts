@@ -301,26 +301,59 @@ export const criticalTerminologyRules = [
   "External Credit Bureau A (CB-A) debt and overdue figures reflect external bureau exposure, not Home Credit lending exposure.",
 ]
 
-export const warehouseLayers = [
+export const architectureDiagramSrc =
+  "/home-credit-risk-product-intelligence-analytics/home_credit_data_warehouse_architecture.svg"
+
+export interface WarehouseLayerDetail {
+  layer: string
+  technology: string
+  implemented: string
+  why: string
+  output: string
+}
+
+export const warehouseLayers: WarehouseLayerDetail[] = [
+  {
+    layer: "Source",
+    technology: "Kaggle Parquet Files",
+    implemented: "15 selected Parquet files (~859.7 MB) covering 10 logical entities.",
+    why: "Focuses analytical engineering on credit, product, applicant, and historical behavior tables within local compute limits.",
+    output: "15 immutable source Parquet files.",
+  },
   {
     layer: "RAW",
-    implementation: "15 zero-copy DuckDB views",
-    purpose: "Direct, non-destructive read access to the 15 selected Kaggle Parquet source files (~859.7 MB).",
+    technology: "DuckDB 2.0.1 Views",
+    implemented: "15 zero-copy DuckDB views registering source Parquet files.",
+    why: "Provides non-destructive SQL read access without duplicating 859.7 MB of raw files.",
+    output: "15 raw.* zero-copy views.",
   },
   {
     layer: "STAGING",
-    implementation: "10 zero-copy DuckDB views",
-    purpose: "Entity consolidation, column standardization, safe date casting, and sentinel normalization (a55475b1 / blanks → NULL).",
+    technology: "DuckDB SQL Views",
+    implemented: "10 zero-copy views with partition consolidation, column standardization, safe TRY_CAST dates, and sentinel/blank normalization (a55475b1 → NULL).",
+    why: "Separates raw schema quirks and multi-part Parquet partitions from relational modeling.",
+    output: "10 staging.* standardized views.",
   },
   {
     layer: "CORE",
-    implementation: "10 materialized relational tables",
-    purpose: "Validated relational data model at verified entity grains with primary/foreign key integrity.",
+    technology: "DuckDB Materialized Tables",
+    implemented: "10 materialized relational tables at verified entity grains with PK and FK integrity.",
+    why: "Establishes a validated, reconciled relational layer prior to star-schema aggregation.",
+    output: "10 core.* relational tables.",
   },
   {
     layer: "MART",
-    implementation: "6 star-schema tables + 5 audit views",
-    purpose: "Business-oriented analytical star schema (4 dimensions, 2 facts) exported to CSV for Power BI Semantic Modeling.",
+    technology: "DuckDB Star Schema",
+    implemented: "4 dimensions, 2 fact tables (fact_application & fact_monthly_portfolio_snapshot), and 5 zero-copy historical audit views.",
+    why: "Eliminates 1-to-many join fan-out while preserving granular drill-through auditability.",
+    output: "6 star-schema tables + 5 audit views.",
+  },
+  {
+    layer: "BI",
+    technology: "CSV Exports → Power BI Desktop",
+    implemented: "File-based CSV exports from DuckDB MART loaded into Power BI Desktop semantic model.",
+    why: "Delivers 5 completed, interactive dashboard pages (14 documented states) without requiring cloud or live DB infrastructure.",
+    output: "5 completed Power BI dashboard pages.",
   },
 ]
 
@@ -342,6 +375,240 @@ export const martSchema = {
       grain: "315 rows (month × product snapshot grain)",
       role: "Pre-aggregated longitudinal monthly metrics for volume, total credit amount, weighted default rate, and partial-period filtering.",
     },
+  ],
+  auditViews: [
+    "mart.fact_previous_application",
+    "mart.fact_credit_bureau_a",
+    "mart.fact_credit_bureau_b",
+    "mart.fact_deposit_account",
+    "mart.fact_debit_card",
+  ],
+}
+
+export const section06Data = {
+  sourceEntities: [
+    { entity: "train_base", rows: "1,526,659", naturalGrain: "One credit application (case_id)", relationship: "Root (1)" },
+    { entity: "train_static_0", rows: "1,526,659", naturalGrain: "One credit application (case_id)", relationship: "1:1" },
+    { entity: "train_static_cb_0", rows: "1,500,476", naturalGrain: "One CB-matched application (case_id)", relationship: "0..1:1" },
+    { entity: "train_person_1", rows: "2,973,991", naturalGrain: "Application + person role (case_id, num_group1)", relationship: "1:N" },
+    { entity: "train_applprev_1", rows: "6,525,979", naturalGrain: "Application + previous application (case_id, num_group1)", relationship: "1:N" },
+    { entity: "train_credit_bureau_a_1", rows: "15,940,537", naturalGrain: "Application + CB-A indexed slot (case_id, num_group1)", relationship: "1:N" },
+    { entity: "train_credit_bureau_b_1", rows: "85,791", naturalGrain: "Application + CB-B contract (case_id, num_group1)", relationship: "1:N" },
+    { entity: "train_deposit_1", rows: "145,086", naturalGrain: "Application + deposit account (case_id, num_group1)", relationship: "1:N" },
+    { entity: "train_debitcard_1", rows: "157,302", naturalGrain: "Application + debit card (case_id, num_group1)", relationship: "1:N" },
+    { entity: "train_other_1", rows: "51,109", naturalGrain: "Application + other-product summary (case_id, num_group1)", relationship: "1:N" },
+  ],
+  profilingTechniques: [
+    "COUNT(*) vs. COUNT(DISTINCT case_id) grain verification",
+    "Composite-key duplicate checks on (case_id, num_group1)",
+    "Orphan case_id foreign-key detection against core.application",
+    "Schema consistency checks across multi-file Parquet partitions",
+    "Sentinel-value profiling (a55475b1 and blanks normalized to NULL)",
+  ],
+  profilingBaseline: "Verified across all 10 source entities: zero orphan case_id values and zero duplicate natural keys.",
+  cbaExcerptSql: `-- Excerpt from sql/04_mart/05_fact_application.sql (cba_agg CTE)
+MAX(existing_debt_outstanding) AS cba_existing_debt_outstanding,
+MAX(existing_debt_overdue)     AS cba_existing_debt_overdue,
+SUM(total_active_outstand_debt) AS cba_slot_active_outstand_sum,
+SUM(total_active_overdue_debt)  AS cba_slot_active_overdue_sum`,
+  factCteExcerptSql: `-- Faithful excerpt from sql/04_mart/05_fact_application.sql
+INSERT INTO mart.fact_application
+WITH prev_agg AS (
+    SELECT
+        case_id,
+        COUNT(*)::INTEGER AS prev_app_cnt,
+        COUNT(*) FILTER (WHERE status_code IN ('A','K','N','Q','S','L','H'))::INTEGER AS prev_approved_cnt,
+        COALESCE(SUM(credit_amount), 0.0) AS prev_total_credit_amount,
+        MAX(max_dpd_tolerance) AS prev_max_dpd_tolerance
+    FROM core.previous_application
+    GROUP BY case_id
+),
+cba_agg AS (
+    SELECT
+        case_id,
+        COUNT(*)::INTEGER AS cba_slot_cnt,
+        MAX(existing_debt_outstanding) AS cba_existing_debt_outstanding,
+        MAX(existing_debt_overdue)     AS cba_existing_debt_overdue,
+        SUM(total_active_outstand_debt) AS cba_slot_active_outstand_sum,
+        SUM(total_active_overdue_debt)  AS cba_slot_active_overdue_sum
+    FROM core.credit_bureau_a_record
+    GROUP BY case_id
+),
+dep_agg AS (
+    SELECT
+        case_id,
+        COUNT(*)::INTEGER AS deposit_acct_cnt,
+        COALESCE(SUM(deposit_amount), 0.0) AS deposit_net_balance,
+        COALESCE(SUM(GREATEST(deposit_amount, 0.0)), 0.0) AS deposit_positive_balance,
+        (MAX(CASE WHEN deposit_amount < 0 THEN 1 ELSE 0 END) = 1) AS has_negative_deposit_flag
+    FROM core.deposit_account
+    GROUP BY case_id
+)
+-- ... (cbb_agg, deb_agg, oth_agg follow the same case_id rollup pattern)
+SELECT
+    b.case_id, b.date_key, COALESCE(dp.product_key, -1) AS product_key, ...
+FROM base_enriched b
+LEFT JOIN mart.dim_credit_product dp ON ...
+LEFT JOIN mart.dim_applicant_segment das ON ...
+LEFT JOIN mart.dim_risk_profile drp ON ...
+LEFT JOIN prev_agg pa USING (case_id)
+LEFT JOIN cba_agg cba USING (case_id)
+LEFT JOIN cbb_agg cbb USING (case_id)
+LEFT JOIN dep_agg dep USING (case_id)
+LEFT JOIN deb_agg deb USING (case_id)
+LEFT JOIN oth_agg oth USING (case_id);`,
+  sixChildRollups: [
+    "1. Previous applications (core.previous_application → prev_agg)",
+    "2. Credit Bureau A (core.credit_bureau_a_record → cba_agg)",
+    "3. Credit Bureau B (core.credit_bureau_b_record → cbb_agg)",
+    "4. Deposit accounts (core.deposit_account → dep_agg)",
+    "5. Debit cards (core.debit_card → deb_agg)",
+    "6. Other-product summaries (core.other_product → oth_agg)",
+  ],
+  validationScripts: [
+    "sql/05_validation/01_profile_train_base.sql",
+    "sql/05_validation/02_validate_relational_core.sql",
+    "sql/05_validation/03_validate_mart.sql",
+  ],
+  qcTechniques: [
+    "Row-count reconciliation across RAW → STAGING → CORE → MART",
+    "Distinct-key comparison (COUNT(*) vs. COUNT(DISTINCT case_id))",
+    "Duplicate-key and orphan foreign-key detection",
+    "NULL and unknown-member (-1) dimension resolution checks via LEFT JOIN",
+    "Star-schema join multiplicity / fan-out delta check (expected fanout_delta = 0)",
+    "Aggregate metric reconciliation (credit amounts, defaults, deposits, debit turnover)",
+  ],
+}
+
+export interface AnalyticalMethod {
+  id: string
+  name: string
+  objective: string
+  businessQuestion: string
+  techniques: string[]
+  dimensionsOrSegments: string
+  metrics: string[]
+  dashboardOutput: string
+  limitation: string
+}
+
+export const analyticalMethods: AnalyticalMethod[] = [
+  {
+    id: "Method 1",
+    name: "Descriptive Portfolio Analysis",
+    objective: "Understand the scale, composition, and overall performance of the portfolio.",
+    businessQuestion:
+      "How is the portfolio distributed across products, and how do volume, exposure, and historical performance differ?",
+    techniques: ["Descriptive aggregation", "KPI decomposition", "Portfolio contribution analysis"],
+    dimensionsOrSegments: "Total portfolio, Decision Year (2019 vs. 2020), Product Category.",
+    metrics: [
+      "Application volume",
+      "Credit exposure",
+      "Average ticket size",
+      "Observed historical default rate",
+      "Product application & exposure share",
+    ],
+    dashboardOutput: "01 Portfolio Overview & 02 Credit Product Analysis",
+    limitation: "Aggregate rates blend heterogeneous product mixes and unequal observation periods.",
+  },
+  {
+    id: "Method 2",
+    name: "Comparative & Product Performance Analysis",
+    objective: "Compare product performance and commercial composition.",
+    businessQuestion:
+      "Which products contribute most to application volume and credit exposure, and how does their observed historical performance differ?",
+    techniques: [
+      "Product-level comparison",
+      "Cross-sell vs. non-cross-sell stratification",
+      "Disbursement channel & process comparison",
+      "Product mix analysis",
+    ],
+    dimensionsOrSegments: "Cash Loan, Consumer POS Loan, Revolving Credit, Cross-sell status, Channel (SBA/GBA/DD), Process (FO/BO).",
+    metrics: ["Application share", "Credit exposure", "Average ticket size", "Observed historical default rate"],
+    dashboardOutput: "02 Credit Product Analysis",
+    limitation: "Descriptive differences cannot isolate product design from applicant selection without controlled testing.",
+  },
+  {
+    id: "Method 3",
+    name: "Multidimensional Applicant Segmentation",
+    objective: "Understand portfolio composition and descriptive performance across applicant segments.",
+    businessQuestion:
+      "How does portfolio composition and observed historical performance differ across applicant segments?",
+    techniques: ["Categorical segmentation", "Cross-segmentation", "Age × Income matrix", "Segment-level KPI comparison"],
+    dimensionsOrSegments: "Age band, Income band, Income type, Employment tenure, Sex.",
+    metrics: ["Application volume", "Segment share", "Average credit amount", "Observed historical default rate"],
+    dashboardOutput: "03 Applicant Segmentation",
+    limitation: "~65.39% unknown employment tenure; demographic variables are descriptive only and must not be used as automatic adverse rules.",
+  },
+  {
+    id: "Method 4",
+    name: "Historical Risk Profiling",
+    objective: "Investigate historical credit behavior and available external risk information.",
+    businessQuestion:
+      "How does observed historical default differ across applicants with different historical credit characteristics?",
+    techniques: [
+      "Historical delinquency tiering",
+      "Previous application outcome comparison",
+      "Credit bureau coverage analysis",
+      "Existing debt and overdue indicator analysis",
+    ],
+    dimensionsOrSegments: "Historical HC DPD tiers, Previous app status, Credit bureau coverage, Reject history (9m).",
+    metrics: ["Application count", "Observed historical default rate", "Bureau coverage %", "CB-A debt and overdue indicators"],
+    dashboardOutput: "04 Credit Risk Profile Analysis",
+    limitation: "Historical DPD is a descriptive indicator, not a predictive PD score; 26,183 early-2019 apps lack bureau summary.",
+  },
+  {
+    id: "Method 5",
+    name: "Cohort & Time-Series Analysis",
+    objective: "Understand portfolio evolution while controlling for incomplete reporting periods.",
+    businessQuestion:
+      "How do monthly volume, exposure, ticket size, and weighted default rates evolve over time?",
+    techniques: [
+      "Monthly trend analysis",
+      "Period-over-period comparison",
+      "Month × product snapshot analysis",
+      "Complete vs. partial-month filtering",
+    ],
+    dimensionsOrSegments: "Decision month (2019-01 to 2020-10), Partial Month Flag (True/False), Product Category.",
+    metrics: [
+      "Monthly application volume",
+      "Monthly credit amount",
+      "Weighted observed historical default rate",
+      "CB-A exposure & deposit/debit indicators",
+    ],
+    dashboardOutput: "05 Portfolio Trends & Credit Exposure",
+    limitation: "Observation period ends 2020-10-05: Oct 2020 is a 5-day partial month, and 2020 is an incomplete year.",
+  },
+  {
+    id: "Method 6",
+    name: "Hypothesis-Driven Investigation",
+    objective: "Structure analysis around explicit business questions instead of disconnected dashboard metrics.",
+    businessQuestion:
+      "Which portfolio, product, applicant, risk, and reporting hypotheses (H1–H7) are supported by descriptive evidence?",
+    techniques: ["Structured hypothesis register (H1–H7)", "KPI-to-evidence traceability", "Limitation & follow-up scoping"],
+    dimensionsOrSegments: "Mapped across H1–H7 in Section 03 (Hypothesis Register).",
+    metrics: ["Defined per hypothesis in KPI Governance Dictionary (Section 13)."],
+    dashboardOutput: "Cross-references all 5 Power BI dashboard pages (Section 08–10).",
+    limitation: "Descriptive investigation establishes monitoring priorities, not causal proof.",
+  },
+]
+
+export const methodologyScopeBoundary = {
+  implemented: [
+    "Descriptive portfolio analysis",
+    "Comparative product & cross-sell analysis",
+    "Multidimensional applicant segmentation",
+    "Historical risk profiling",
+    "Cohort & time-series analysis with partial-month controls",
+    "Hypothesis-driven descriptive investigation (H1–H7)",
+  ],
+  futureScope: [
+    "Statistical significance testing",
+    "Multivariate regression",
+    "Causal inference",
+    "Controlled experimentation (A/B testing)",
+    "Predictive credit scoring (LightGBM / XGBoost)",
+    "Probability calibration and SHAP explainability",
   ],
 }
 

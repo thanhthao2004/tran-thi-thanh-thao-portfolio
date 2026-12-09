@@ -14,6 +14,8 @@ import {
   X,
 } from "lucide-react"
 import {
+  analyticalMethods,
+  architectureDiagramSrc,
   biOperatingModelSteps,
   businessDiagnosis,
   criticalTerminologyRules,
@@ -28,7 +30,9 @@ import {
   kpiGovernanceDictionary,
   martSchema,
   measurementFramework,
+  methodologyScopeBoundary,
   productPerformanceTable,
+  section06Data,
   stakeholderQuestions,
   strategicRecommendations,
   targetBiArchitecture,
@@ -117,6 +121,7 @@ function DashboardScreenshotCard({
 
 export function HomeCreditCaseStudy() {
   const [zoomedItem, setZoomedItem] = useState<DashboardImageAnalysis | null>(null)
+  const [zoomedArch, setZoomedArch] = useState<boolean>(false)
   const [activeStateFilter, setActiveStateFilter] = useState<string>("All")
 
   const zoomedIndex = zoomedItem
@@ -134,15 +139,18 @@ export function HomeCreditCaseStudy() {
   }, [zoomedIndex])
 
   useEffect(() => {
-    if (!zoomedItem) return
+    if (!zoomedItem && !zoomedArch) return
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setZoomedItem(null)
-      if (e.key === "ArrowLeft") handlePrevZoom()
-      if (e.key === "ArrowRight") handleNextZoom()
+      if (e.key === "Escape") {
+        setZoomedItem(null)
+        setZoomedArch(false)
+      }
+      if (zoomedItem && e.key === "ArrowLeft") handlePrevZoom()
+      if (zoomedItem && e.key === "ArrowRight") handleNextZoom()
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [zoomedItem, handlePrevZoom, handleNextZoom])
+  }, [zoomedItem, zoomedArch, handlePrevZoom, handleNextZoom])
 
   const img = (id: string) => dashboardImages.find((d) => d.id === id)!
 
@@ -560,16 +568,23 @@ export function HomeCreditCaseStudy() {
                 </h2>
               </div>
 
-              {/* Pipeline Flow */}
+              <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
+                This is a file-based analytical warehouse built with{" "}
+                <strong>DuckDB 2.0.1</strong> and <strong>SQL</strong>, delivering validated CSV
+                exports into <strong>Power BI Desktop</strong> (separate from the proposed
+                target-state operating model in Section 13).
+              </p>
+
+              {/* End-to-End Flow */}
               <div className="p-4 bg-card border border-border rounded-sm flex flex-wrap items-center gap-2 text-xs font-mono">
                 {[
-                  "Kaggle Parquet Sources (15 files)",
-                  "RAW (15 views)",
-                  "STAGING (10 views)",
-                  "CORE (10 tables)",
-                  "MART (6 star tables + 5 audit views)",
+                  "Kaggle Parquet Sources",
+                  "RAW",
+                  "STAGING",
+                  "CORE",
+                  "MART",
                   "CSV Exports",
-                  "Power BI Dashboard (5 pages)",
+                  "Power BI",
                 ].map((node, i, arr) => (
                   <span key={node} className="inline-flex items-center gap-2">
                     <span className="px-2.5 py-1 bg-secondary border border-border rounded-sm text-foreground">
@@ -580,27 +595,62 @@ export function HomeCreditCaseStudy() {
                 ))}
               </div>
 
-              <div className="border border-border rounded-sm overflow-x-auto bg-card">
-                <table className="w-full text-left border-collapse text-xs sm:text-sm">
-                  <thead>
-                    <tr className="bg-secondary text-muted-foreground font-mono text-[11px]">
-                      <th className="p-3 border-b border-border">Warehouse Layer</th>
-                      <th className="p-3 border-b border-border">Implementation</th>
-                      <th className="p-3 border-b border-border">Purpose</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {warehouseLayers.map((l) => (
-                      <tr key={l.layer}>
-                        <td className="p-3 font-mono font-semibold text-accent">{l.layer}</td>
-                        <td className="p-3 font-medium text-foreground">{l.implementation}</td>
-                        <td className="p-3 text-muted-foreground">{l.purpose}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              {/* Verified Project Architecture SVG */}
+              <div className="bg-card border border-border rounded-sm overflow-hidden">
+                <div className="px-4 py-2.5 border-b border-border bg-secondary/45 flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-xs text-accent">
+                    home_credit_data_warehouse_architecture.svg
+                  </span>
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    DuckDB MART → CSV Exports → Power BI Desktop (File-Based Delivery)
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setZoomedArch(true)}
+                  className="group relative w-full block bg-[#0B1422] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  aria-label="Zoom Home Credit Data Warehouse Architecture Diagram"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={withBasePath(architectureDiagramSrc)}
+                    alt="Home Credit Data Warehouse and Analytical Architecture from Kaggle Parquet sources through RAW, STAGING, CORE, MART, and CSV exports to Power BI"
+                    className="w-full h-auto object-contain"
+                  />
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono bg-background/95 border border-border rounded-sm text-foreground shadow-xs">
+                    <Maximize2 className="h-3 w-3 text-accent" />
+                    Zoom Architecture SVG
+                  </span>
+                </button>
               </div>
 
+              {/* Compact Layer Breakdown */}
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {warehouseLayers.map((l) => (
+                  <div
+                    key={l.layer}
+                    className="p-4 bg-card border border-border rounded-sm flex flex-col justify-between gap-2.5"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs px-2 py-0.5 bg-primary text-primary-foreground rounded-xs">
+                          {l.layer}
+                        </span>
+                        <span className="font-mono text-[11px] text-accent">{l.technology}</span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                        {l.implemented}
+                      </p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{l.why}</p>
+                    </div>
+                    <p className="pt-2 border-t border-border font-mono text-[11px] text-muted-foreground">
+                      Output: <span className="text-foreground">{l.output}</span>
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* MART Star Schema & Audit Views */}
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="p-5 bg-card border border-border rounded-sm space-y-2.5">
                   <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
@@ -608,29 +658,48 @@ export function HomeCreditCaseStudy() {
                   </p>
                   {martSchema.dimensions.map((d) => (
                     <div key={d.name} className="text-xs sm:text-sm">
-                      <span className="font-mono font-semibold text-foreground">{d.name}</span>
+                      <span className="font-mono font-semibold text-foreground break-all">
+                        {d.name}
+                      </span>
                       <p className="text-muted-foreground">{d.role}</p>
                     </div>
                   ))}
                 </div>
 
-                <div className="p-5 bg-card border border-border rounded-sm space-y-2.5">
+                <div className="p-5 bg-card border border-border rounded-sm space-y-3">
                   <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
-                    MART Facts (2)
+                    MART Facts (2) &amp; Historical Audit Views (5)
                   </p>
                   {martSchema.facts.map((f) => (
                     <div key={f.name} className="text-xs sm:text-sm">
-                      <span className="font-mono font-semibold text-foreground">{f.name}</span>
+                      <span className="font-mono font-semibold text-foreground break-all">
+                        {f.name}
+                      </span>
                       <p className="font-mono text-[11px] text-accent">{f.grain}</p>
                       <p className="text-muted-foreground mt-0.5">{f.role}</p>
                     </div>
                   ))}
+                  <div className="pt-2 border-t border-border">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1.5">
+                      5 Zero-Copy Historical Audit Views (Not Materialized)
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {martSchema.auditViews.map((v) => (
+                        <span
+                          key={v}
+                          className="font-mono text-[10px] px-2 py-0.5 bg-secondary border border-border rounded-xs text-foreground break-all"
+                        >
+                          {v}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </section>
 
-            {/* 6. DATA QUALITY & TECHNICAL CHALLENGES */}
-            <section id="hc-quality" className="scroll-mt-24 pb-10 border-b border-border space-y-6">
+            {/* 6. DATA QUALITY & TECHNICAL CHALLENGES (5-STAGE INVESTIGATION) */}
+            <section id="hc-quality" className="scroll-mt-24 pb-10 border-b border-border space-y-8">
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-xs text-accent">06</span>
                 <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground">
@@ -638,57 +707,332 @@ export function HomeCreditCaseStudy() {
                 </h2>
               </div>
 
-              <div className="grid lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-7 p-5 bg-card border border-border rounded-sm space-y-3">
-                  <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#991B1B]">
-                    <Database className="h-4 w-4" />
-                    Technical Challenge: One-to-Many Join Fan-Out
-                  </div>
-                  <p className="text-sm text-foreground/90 leading-relaxed">
-                    Several historical child tables (previous applications, credit bureau records,
-                    deposits, debit cards) contain multiple rows per <code className="font-mono">case_id</code>.
-                    Joining them directly to applications multiplies rows, inflating credit amounts,
-                    duplicating application counts, and distorting observed default rates.
-                  </p>
-                  <ol className="space-y-1.5 text-xs sm:text-sm text-muted-foreground">
-                    {[
-                      "1. Identify the exact natural grain of each of the 10 source entities.",
-                      "2. Aggregate child historical records independently to case_id grain before joining.",
-                      "3. Left-join aggregated child summaries to fact_application so missingness is preserved.",
-                      "4. Validate row counts and primary/foreign key integrity at every layer.",
-                      "5. Reconcile MART totals exactly against CORE.",
-                    ].map((step) => (
-                      <li key={step}>{step}</li>
-                    ))}
-                  </ol>
+              {/* Stage 1: Source Data Profiling */}
+              <div className="space-y-4">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-mono text-xs px-2 py-0.5 bg-secondary border border-border rounded-xs text-accent">
+                    Stage 1
+                  </span>
+                  <h3 className="font-serif text-xl font-semibold text-foreground">
+                    Source Data Profiling (10 Logical Entities)
+                  </h3>
                 </div>
 
-                <div className="lg:col-span-5 p-5 bg-secondary/45 border border-border rounded-sm space-y-2.5">
-                  <p className="font-mono text-xs uppercase tracking-wider text-accent">
-                    Verified Reconciliation Results
+                <div className="grid lg:grid-cols-12 gap-5 items-start">
+                  <div className="lg:col-span-8 border border-border rounded-sm overflow-x-auto bg-card">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className="bg-secondary text-muted-foreground font-mono text-[10px]">
+                          <th className="p-2.5 border-b border-border">Entity</th>
+                          <th className="p-2.5 border-b border-border text-right">Rows</th>
+                          <th className="p-2.5 border-b border-border">Natural Grain</th>
+                          <th className="p-2.5 border-b border-border text-right">Rel</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        {section06Data.sourceEntities.map((ent) => (
+                          <tr key={ent.entity}>
+                            <td className="p-2 font-mono font-medium text-foreground break-all">
+                              {ent.entity}
+                            </td>
+                            <td className="p-2 font-mono text-right">{ent.rows}</td>
+                            <td className="p-2 text-muted-foreground">{ent.naturalGrain}</td>
+                            <td className="p-2 font-mono text-right text-accent">
+                              {ent.relationship}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="lg:col-span-4 p-4 bg-card border border-border rounded-sm space-y-3">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                      Profiling Techniques Applied
+                    </p>
+                    <ul className="space-y-1.5 text-xs text-muted-foreground">
+                      {section06Data.profilingTechniques.map((t) => (
+                        <li key={t} className="flex items-start gap-2">
+                          <span className="font-mono text-accent">—</span>
+                          <span>{t}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="pt-2.5 border-t border-border text-xs font-medium text-foreground">
+                      {section06Data.profilingBaseline}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Stage 2: Grain & Cardinality Analysis */}
+              <div className="space-y-4">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-mono text-xs px-2 py-0.5 bg-secondary border border-border rounded-xs text-accent">
+                    Stage 2
+                  </span>
+                  <h3 className="font-serif text-xl font-semibold text-foreground">
+                    Grain &amp; Cardinality Analysis
+                  </h3>
+                </div>
+
+                <div className="grid lg:grid-cols-12 gap-5 items-stretch">
+                  {/* Relational Grain Diagram */}
+                  <div className="lg:col-span-7 p-4 bg-card border border-border rounded-sm space-y-3">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-accent">
+                      Relational Cardinality (Independent Child Entities)
+                    </p>
+                    <div className="space-y-3 text-xs font-mono">
+                      <div className="p-3 bg-primary text-primary-foreground rounded-sm text-center">
+                        ROOT: core.application (1,526,659 rows · PK: case_id)
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div className="p-2 bg-secondary border border-border rounded-sm text-center">
+                          1:1 → core.application_static
+                        </div>
+                        <div className="p-2 bg-secondary border border-border rounded-sm text-center">
+                          0..1:1 → core.application_cb_summary
+                        </div>
+                      </div>
+                      <div className="border-t border-border pt-2">
+                        <p className="text-[10px] text-muted-foreground mb-1.5">
+                          Independent 1:N Historical Child Entities (No Cross-Child Dependency):
+                        </p>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px]">
+                          {[
+                            "core.person (1:N)",
+                            "core.previous_application (1:N)",
+                            "core.credit_bureau_a_record (1:N)",
+                            "core.credit_bureau_b_record (1:N)",
+                            "core.deposit_account (1:N)",
+                            "core.debit_card (1:N)",
+                            "core.other_product (1:N)",
+                          ].map((child) => (
+                            <span
+                              key={child}
+                              className="px-2 py-1 bg-secondary/70 border border-border rounded-xs text-foreground break-all"
+                            >
+                              {child}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Illustrative Fan-Out Example */}
+                  <div className="lg:col-span-5 p-4 bg-secondary/45 border border-border rounded-sm space-y-2.5 flex flex-col justify-between">
+                    <div className="space-y-2">
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#991B1B]">
+                        Illustrative Fan-Out Example (Not a Measured Result)
+                      </p>
+                      <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                        If a single application has <strong>3</strong> previous applications,{" "}
+                        <strong>4</strong> CB-A records, and <strong>2</strong> debit cards, a
+                        direct unaggregated join produces{" "}
+                        <strong className="font-mono">3 × 4 × 2 = 24</strong> rows for one{" "}
+                        <code className="font-mono">case_id</code>.
+                      </p>
+                      <ul className="space-y-1 text-xs text-muted-foreground pt-1">
+                        <li>— Inflates application counts and credit amounts</li>
+                        <li>— Duplicates historical debt across Cartesian rows</li>
+                        <li>— Distorts observed default rates &amp; product rollups</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Stage 3: Root Cause Investigation */}
+              <div className="space-y-4">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-mono text-xs px-2 py-0.5 bg-secondary border border-border rounded-xs text-accent">
+                    Stage 3
+                  </span>
+                  <h3 className="font-serif text-xl font-semibold text-foreground">
+                    Root Cause Investigation (3 Data Behaviors)
+                  </h3>
+                </div>
+
+                <div className="grid lg:grid-cols-3 gap-4">
+                  <div className="p-4 bg-card border border-border rounded-sm space-y-2.5 lg:col-span-2">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                      Case A — Credit Bureau A Repeated Totals (core.credit_bureau_a_record)
+                    </p>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                      Applicant-level totals (<code className="font-mono">existing_debt_outstanding</code>,{" "}
+                      <code className="font-mono">existing_debt_overdue</code>) repeat across
+                      indexed slots and require <code className="font-mono">MAX()</code>, while
+                      per-slot active amounts (<code className="font-mono">total_active_outstand_debt</code>,{" "}
+                      <code className="font-mono">total_active_overdue_debt</code>) require{" "}
+                      <code className="font-mono">SUM()</code>.
+                    </p>
+                    <pre className="p-3 bg-secondary/70 border border-border rounded-sm font-mono text-[11px] text-foreground overflow-x-auto leading-relaxed">
+                      {section06Data.cbaExcerptSql}
+                    </pre>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-card border border-border rounded-sm space-y-1.5">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                        Case B — Independent Child Rollups
+                      </p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        Six child entities (previous apps, CB-A, CB-B, deposits, debit cards, other
+                        products) are aggregated independently with field-specific semantics before
+                        joining to <code className="font-mono">core.application</code>.
+                      </p>
+                    </div>
+
+                    <div className="p-4 bg-card border border-border rounded-sm space-y-1.5">
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-[#991B1B]">
+                        Case C — Missingness Preservation
+                      </p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        <strong>26,183</strong> applications lack CB summary and CB-A/CB-B records.{" "}
+                        <code className="font-mono">LEFT JOIN</code> plus coverage flags preserve
+                        all 1,526,659 rows rather than silently dropping unmatched applications via{" "}
+                        <code className="font-mono">INNER JOIN</code>.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Stage 4: SQL Transformation & Implementation (Most Visually Prominent) */}
+              <div className="p-5 sm:p-6 bg-card border-2 border-primary/40 rounded-sm space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs px-2 py-0.5 bg-primary text-primary-foreground rounded-xs">
+                      Stage 4
+                    </span>
+                    <h3 className="font-serif text-xl sm:text-2xl font-semibold text-foreground">
+                      SQL Transformation &amp; Implementation
+                    </h3>
+                  </div>
+                  <span className="font-mono text-[11px] text-accent">
+                    Source: sql/04_mart/05_fact_application.sql
+                  </span>
+                </div>
+
+                {/* Step 1: Faithful SQL CTE Excerpt */}
+                <div className="space-y-2">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                    Step 1 — Independent Child Aggregation CTEs → Application Spine LEFT JOIN
                   </p>
-                  <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
-                    {[
-                      "100% reconciliation between RAW, STAGING, and CORE application counts (1,526,659).",
-                      "Zero duplicate primary keys and zero orphan foreign keys.",
-                      "Zero join fan-out in the MART star schema.",
-                      "Exact CORE-to-MART metric reconciliation.",
-                      "Sentinel value a55475b1 and blanks normalized to NULL; safe date casting applied.",
-                    ].map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <pre className="p-4 bg-[#0E1521] text-[#E5EAF2] border border-border rounded-sm font-mono text-[11px] overflow-x-auto leading-relaxed">
+                    {section06Data.factCteExcerptSql}
+                  </pre>
+                </div>
+
+                {/* Step 2 & 3: Visual Flow + Six Rollups */}
+                <div className="grid lg:grid-cols-12 gap-4 items-start">
+                  <div className="lg:col-span-6 p-4 bg-secondary/45 border border-border rounded-sm space-y-2">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                      Step 2 &amp; 3 — Six Independent Child Rollups to case_id Grain
+                    </p>
+                    <ul className="space-y-1 text-xs text-muted-foreground font-mono">
+                      {section06Data.sixChildRollups.map((r) => (
+                        <li key={r} className="break-all">
+                          {r}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="pt-2 border-t border-border text-xs text-foreground font-medium">
+                      Joined 1:1 with <code className="font-mono">core.application</code> +
+                      1:1 supporting tables → <code className="font-mono">mart.fact_application</code>
+                    </p>
+                  </div>
+
+                  <div className="lg:col-span-6 p-4 bg-secondary/45 border border-border rounded-sm space-y-2">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                      Step 4 — Preserve Detailed History (5 Zero-Copy Audit Views)
+                    </p>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      Defined in <code className="font-mono">sql/04_mart/07_historical_fact_views.sql</code>{" "}
+                      as zero-copy views over CORE (not materialized fact tables) for DuckDB SQL
+                      drill-through without Power BI Import fan-out:
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {martSchema.auditViews.map((v) => (
+                        <span
+                          key={v}
+                          className="font-mono text-[11px] px-2 py-0.5 bg-card border border-border rounded-xs text-foreground"
+                        >
+                          {v}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Stage 5: Data Quality Validation & Reconciliation */}
+              <div className="space-y-4">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-mono text-xs px-2 py-0.5 bg-secondary border border-border rounded-xs text-accent">
+                    Stage 5
+                  </span>
+                  <h3 className="font-serif text-xl font-semibold text-foreground">
+                    Data Quality Validation &amp; Reconciliation
+                  </h3>
+                </div>
+
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  <div className="p-4 bg-card border border-border rounded-sm space-y-2">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                      Relational &amp; MART Integrity
+                    </p>
+                    <ul className="space-y-1.5 text-xs text-muted-foreground">
+                      <li>— Zero duplicate PKs &amp; zero orphan FKs</li>
+                      <li>— 100% RAW → STAGING → CORE row reconciliation</li>
+                      <li>— Zero unmatched/unknown (-1) dimension keys</li>
+                      <li>— Zero join fan-out (<code className="font-mono">fanout_delta = 0</code>)</li>
+                      <li>— <code className="font-mono">fact_application</code>: 1,526,659 rows × 64 cols</li>
+                      <li>— <code className="font-mono">fact_monthly_portfolio_snapshot</code>: 315 rows</li>
+                    </ul>
+                  </div>
+
+                  <div className="p-4 bg-card border border-border rounded-sm space-y-2">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                      CB-A Grain Transformation
+                    </p>
+                    <p className="text-xs font-mono text-foreground">
+                      15,940,537 source rows → 1,386,273 case_id-level records → fact_application
+                    </p>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                      This is a grain rollup, not deletion of history. The 1,386,273 rows represent
+                      applications with CB-A records (not the full 1,526,659 population), while full
+                      slot history stays queryable in{" "}
+                      <code className="font-mono">mart.fact_credit_bureau_a</code>.
+                    </p>
+                  </div>
+
+                  <div className="p-4 bg-card border border-border rounded-sm space-y-2">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                      SQL QC Techniques &amp; Scripts
+                    </p>
+                    <ul className="space-y-1 text-xs text-muted-foreground">
+                      {section06Data.qcTechniques.slice(0, 4).map((q) => (
+                        <li key={q}>— {q}</li>
+                      ))}
+                    </ul>
+                    <div className="pt-2 border-t border-border space-y-0.5 font-mono text-[10px] text-accent">
+                      {section06Data.validationScripts.map((s) => (
+                        <p key={s} className="break-all">
+                          {s}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </section>
 
-            {/* 7. ANALYTICAL METHODOLOGY */}
+            {/* 7. ANALYTICAL METHODOLOGY (6 STRUCTURED METHODS + IMPLEMENTED VS FUTURE) */}
             <section
               id="hc-methodology"
-              className="scroll-mt-24 pb-10 border-b border-border space-y-4"
+              className="scroll-mt-24 pb-10 border-b border-border space-y-6"
             >
               <div className="flex items-baseline gap-3">
                 <span className="font-mono text-xs text-accent">07</span>
@@ -697,35 +1041,72 @@ export function HomeCreditCaseStudy() {
                 </h2>
               </div>
 
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
-                <div className="p-4 bg-card border border-border rounded-sm">
-                  <p className="font-mono text-[11px] text-accent mb-1">Grain Discipline</p>
-                  <p className="text-muted-foreground">
-                    Application-level metrics (<code className="font-mono">fact_application</code>)
-                    and monthly snapshots (<code className="font-mono">fact_monthly_portfolio_snapshot</code>)
-                    stay cleanly separated.
+              <div className="grid md:grid-cols-2 gap-4">
+                {analyticalMethods.map((m) => (
+                  <div
+                    key={m.id}
+                    className="p-5 bg-card border border-border rounded-sm flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs px-2 py-0.5 bg-secondary border border-border rounded-xs text-accent">
+                          {m.id}
+                        </span>
+                        <span className="font-mono text-[11px] text-muted-foreground">
+                          {m.dashboardOutput}
+                        </span>
+                      </div>
+                      <h3 className="font-serif text-lg font-semibold text-foreground">{m.name}</h3>
+                      <p className="text-xs text-foreground/90 leading-relaxed">
+                        <strong>Objective:</strong> {m.objective}
+                      </p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        <strong>Business Question:</strong> {m.businessQuestion}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        <strong className="text-foreground">Techniques:</strong>{" "}
+                        {m.techniques.join(" · ")}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        <strong className="text-foreground">Metrics:</strong>{" "}
+                        {m.metrics.join(", ")}
+                      </p>
+                    </div>
+                    <p className="pt-2 border-t border-border text-[11px] text-[#991B1B] dark:text-red-400">
+                      <strong>Limitation:</strong> {m.limitation}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Implemented vs Proposed Future Work */}
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="p-5 bg-card border border-border rounded-sm space-y-2">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                    Implemented in This Case Study
                   </p>
+                  <ul className="space-y-1.5 text-xs sm:text-sm text-muted-foreground">
+                    {methodologyScopeBoundary.implemented.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <div className="p-4 bg-card border border-border rounded-sm">
-                  <p className="font-mono text-[11px] text-accent mb-1">Weighted Default Rates</p>
-                  <p className="text-muted-foreground">
-                    Calculated strictly as <code className="font-mono">SUM(defaults) / SUM(apps)</code>,
-                    never unweighted averages of subgroup percentages.
+
+                <div className="p-5 bg-secondary/45 border border-border rounded-sm space-y-2">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#991B1B]">
+                    Proposed Future Work (Not Implemented)
                   </p>
-                </div>
-                <div className="p-4 bg-card border border-border rounded-sm">
-                  <p className="font-mono text-[11px] text-accent mb-1">Explicit Missingness</p>
-                  <p className="text-muted-foreground">
-                    LEFT JOIN preservation keeps unmatched bureau rows (26,183) and Unknown tenure
-                    (998,344) visible rather than dropping or zero-imputing them.
-                  </p>
-                </div>
-                <div className="p-4 bg-card border border-border rounded-sm">
-                  <p className="font-mono text-[11px] text-accent mb-1">Non-Causal Framing</p>
-                  <p className="text-muted-foreground">
-                    Separates observed historical patterns from hypotheses requiring controlled
-                    experiments or multivariate validation.
-                  </p>
+                  <ul className="space-y-1.5 text-xs sm:text-sm text-muted-foreground">
+                    {methodologyScopeBoundary.futureScope.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span className="font-mono text-[#991B1B] mt-0.5">—</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </section>
@@ -1528,6 +1909,49 @@ export function HomeCreditCaseStudy() {
                   {zoomedIndex + 1} / {dashboardImages.length}
                 </span>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Architecture SVG Lightbox Modal */}
+      {zoomedArch && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Home Credit Data Warehouse Architecture Diagram"
+          className="fixed inset-0 z-50 bg-foreground/75 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setZoomedArch(false)}
+        >
+          <div
+            className="bg-card border border-border rounded-sm max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3 border-b border-border flex items-center justify-between gap-4">
+              <div>
+                <p className="font-mono text-xs text-accent">
+                  home_credit_data_warehouse_architecture.svg
+                </p>
+                <p className="font-serif text-lg font-semibold text-foreground">
+                  Implemented DuckDB Data Warehouse &amp; Power BI Architecture
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setZoomedArch(false)}
+                aria-label="Close architecture diagram"
+                className="p-1.5 rounded-sm border border-border hover:bg-secondary shrink-0"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="overflow-y-auto bg-[#0B1422] p-3 flex items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={withBasePath(architectureDiagramSrc)}
+                alt="Home Credit Data Warehouse and Analytical Architecture"
+                className="max-h-[78vh] w-auto object-contain"
+              />
             </div>
           </div>
         </div>
