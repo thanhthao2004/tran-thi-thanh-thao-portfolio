@@ -13,7 +13,7 @@ export const personalInfo = {
   university: "Industrial University of Ho Chi Minh City",
   degree: "Bachelor of Engineering in Information Systems",
   avatar: "/image/avatar.jpeg",
-  cvPath: "/Tran-Thi-Thanh-Thao-Technical-BA-CV.pdf",
+  cvPath: "/image/Tran-Thi-Thanh-Thao-Technical-BA-CV.pdf",
   english: "TOEIC 765/990 (Listening & Reading, B2 equivalent)",
 }
 
