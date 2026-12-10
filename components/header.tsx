@@ -7,6 +7,7 @@ import { Menu, X, Download } from "lucide-react"
 import { navLinks, personalInfo } from "@/lib/portfolio-data"
 import { withBasePath } from "@/lib/site-config"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { CvViewerTrigger } from "@/components/cv-viewer-modal"
 import { cn } from "@/lib/utils"
 
 export function Header() {
@@ -107,9 +108,10 @@ export function Header() {
           {/* Desktop Actions */}
           <div className="hidden lg:flex items-center gap-2 shrink-0">
             <ThemeToggle />
+            <CvViewerTrigger variant="compact" />
             <a
               href={withBasePath(personalInfo.cvPath)}
-              download="Tran-Thi-Thanh-Thao-Technical-BA-CV.pdf"
+              download="TranThiThanhThao_CV.pdf"
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-sm bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
             >
               <Download className="h-3.5 w-3.5" />
@@ -156,20 +158,14 @@ export function Header() {
             <div className="flex items-center gap-2 pt-3 border-t border-border">
               <a
                 href={withBasePath(personalInfo.cvPath)}
-                download="Tran-Thi-Thanh-Thao-Technical-BA-CV.pdf"
+                download="TranThiThanhThao_CV.pdf"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium rounded-sm bg-primary text-primary-foreground"
               >
                 <Download className="h-3.5 w-3.5" />
                 Download CV (PDF)
               </a>
-              <Link
-                href="/cv"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="px-3 py-2 text-xs font-medium rounded-sm border border-border text-foreground hover:bg-secondary"
-              >
-                Print View
-              </Link>
+              <CvViewerTrigger variant="compact" />
             </div>
           </nav>
         )}

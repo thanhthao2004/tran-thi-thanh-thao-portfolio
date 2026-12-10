@@ -1,7 +1,7 @@
-import Link from "next/link"
-import { ArrowRight, Download, Mail, MapPin, GraduationCap, Linkedin, Github, FileText } from "lucide-react"
+import { ArrowRight, Download, Mail, MapPin, GraduationCap, Linkedin, Github } from "lucide-react"
 import { personalInfo } from "@/lib/portfolio-data"
 import { withBasePath } from "@/lib/site-config"
+import { CvViewerTrigger } from "@/components/cv-viewer-modal"
 
 export function Hero() {
   return (
@@ -53,20 +53,14 @@ export function Hero() {
 
               <a
                 href={withBasePath(personalInfo.cvPath)}
-                download="Tran-Thi-Thanh-Thao-Technical-BA-CV.pdf"
+                download="TranThiThanhThao_CV.pdf"
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-sm border border-border bg-card text-foreground hover:bg-secondary transition-colors"
               >
                 <Download className="h-4 w-4" />
                 Download CV
               </a>
 
-              <Link
-                href="/cv"
-                className="inline-flex items-center gap-1.5 px-3 py-2.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <FileText className="h-4 w-4" />
-                View CV
-              </Link>
+              <CvViewerTrigger />
             </div>
 
             {/* Contact Shortcut Row */}

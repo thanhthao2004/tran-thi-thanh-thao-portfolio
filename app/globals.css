@@ -5,6 +5,9 @@
 
 /* Editorial Technical BA Portfolio — Warm paper, navy, charcoal & muted blue */
 :root {
+  --font-serif-display: "Source Serif 4";
+  --font-sans-ui: "Plus Jakarta Sans";
+  --font-mono-code: "JetBrains Mono";
   --background: #FAF9F6;
   --foreground: #141B29;
   --card: #FFFFFF;

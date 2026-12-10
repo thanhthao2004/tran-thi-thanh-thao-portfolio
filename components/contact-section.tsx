@@ -1,7 +1,7 @@
-import Link from "next/link"
-import { Mail, Linkedin, Github, Download, FileText, ArrowUpRight } from "lucide-react"
+import { Mail, Linkedin, Github, Download, ArrowUpRight } from "lucide-react"
 import { personalInfo } from "@/lib/portfolio-data"
 import { withBasePath } from "@/lib/site-config"
+import { CvViewerTrigger } from "@/components/cv-viewer-modal"
 
 export function ContactSection() {
   return (
@@ -20,19 +20,13 @@ export function ContactSection() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={withBasePath(personalInfo.cvPath)}
-                download="Tran-Thi-Thanh-Thao-Technical-BA-CV.pdf"
+                download="TranThiThanhThao_CV.pdf"
                 className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-sm bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
               >
                 <Download className="h-4 w-4" />
                 Download CV (PDF)
               </a>
-              <Link
-                href="/cv"
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-sm border border-border bg-background text-foreground hover:bg-secondary transition-colors"
-              >
-                <FileText className="h-4 w-4" />
-                Printable CV View
-              </Link>
+              <CvViewerTrigger />
             </div>
           </div>
 

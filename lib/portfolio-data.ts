@@ -13,14 +13,13 @@ export const personalInfo = {
   university: "Industrial University of Ho Chi Minh City",
   degree: "Bachelor of Engineering in Information Systems",
   avatar: "/image/avatar.jpeg",
-  cvPath: "/image/Tran-Thi-Thanh-Thao-Technical-BA-CV.pdf",
+  cvPath: "/docs/TranThiThanhThao.pdf",
   english: "TOEIC 765/990 (Listening & Reading, B2 equivalent)",
 }
 
 export const navLinks = [
   { href: "#snapshot", label: "Snapshot" },
   { href: "#case-study", label: "Case Study" },
-  { href: "#artifacts", label: "Artifacts" },
   { href: "#experience", label: "Experience" },
   { href: "#approach", label: "Approach" },
   { href: "#toolkit", label: "Toolkit" },
@@ -146,29 +145,103 @@ export const lakehouseCaseStudy = {
   ],
   problem: {
     intro:
-      "Organizations that adopt separate operational software for different departments often end up with fragmented relational databases that cannot easily support cross-functional reporting.",
+      "Based on real-world observation at Milano Coffee, the business faces a fragmented data problem across operational departments.",
     surveyContext:
-      "To ground the thesis in a real operational example, our team conducted a survey at Milano Coffee, an F&B chain in Vietnam. To save upfront costs compared to a full ERP suite, the business used separate specialized systems: iPOS for sales, MISA for accounting, and Tinh Hoa for human resources.",
+      "Because implementing a full-scale commercial ERP system requires prohibitive licensing and deployment costs, Milano Coffee relies on separate, single-purpose applications across departments: iPOS.VN for Sales, MISA for Accounting, and Tinh Hoa Solutions for Human Resources. Without an integrated system, teams exchange and consolidate operational data manually by exporting and sharing static Microsoft Excel files.",
+    visuals: [
+      {
+        title: "AS-IS Operational Context — Milano Coffee",
+        src: "/image/lakehouse/Problem_MilanoCoffee.png",
+        caption:
+          "Separate single-purpose applications (MISA Accounting, iPOS.VN Sales, Tinh Hoa HR) communicating manually via exported Microsoft Excel files.",
+      },
+      {
+        title: "Distributed RDBMS Problem & Solution Motivation",
+        src: "/image/lakehouse/Context_Lakehouse.png",
+        caption:
+          "Distributed relational databases across business functions (SalesDB, InventoryDB, HRDB, FinanceDB, CRMDB) create isolated data, integration difficulty, and slow retrieval for analytics.",
+      },
+    ],
     painPoints: [
       {
-        title: "Siloed Departmental Databases",
+        title: "Budget Barrier to Commercial ERP",
         detail:
-          "Sales, accounting, and HR records lived in disconnected systems with different schemas and update cadences, making unified analysis difficult.",
+          "Full-scale commercial ERP licensing and deployment costs are prohibitive, leading the business to adopt specialized single-purpose software per department.",
       },
       {
-        title: "Manual Hand-Offs & Reporting Latency",
+        title: "Manual Excel-Based Cross-Department Sharing",
         detail:
-          "For financial forecasting, accounting had to close the books first and manually export/transfer data to finance across intermediate steps — introducing delays and discrepancy risks.",
+          "Departments export and share static Microsoft Excel files to exchange data between Sales, Accounting, and HR — causing version inconsistencies, manual reconciliation overhead, and delayed reporting.",
       },
       {
-        title: "Limits of Traditional Warehouses vs. Unmanaged Data Lakes",
+        title: "Distributed, Isolated Relational Databases",
         detail:
-          "Traditional Data Warehouses handle structured BI well but can be rigid and costly for evolving schemas; raw Data Lakes lower storage cost but quickly become poorly governed 'data swamps' without metadata transactions.",
+          "Across Sales, Warehouse, HR, Accounting, and Customer Care operations, separate relational databases make it difficult to integrate, aggregate, and conduct comprehensive cross-functional analysis.",
       },
       {
-        title: "Why CDC & Multi-Tenancy Were Chosen",
+        title: "Motivation for Open-Source Multi-Tenant Lakehouse",
         detail:
-          "Instead of running heavy repeated full-table exports on source databases, Change Data Capture (CDC) reads database transaction logs (binlog, WAL, CDC logs) to sync inserts, updates, and deletes continuously. Multi-tenancy allows separate teams or organizations to run isolated workspaces on one shared deployment.",
+          "Automates ingestion from isolated operational RDBMS sources into unified Bronze–Silver–Gold layers for centralized analytics without enterprise ERP licensing overhead.",
+      },
+    ],
+  },
+  factTableUseCase: {
+    id: "UC_PUB_002",
+    name: "Create Fact Table Pipeline",
+    summary:
+      "Allows authorized users to create a Gold-layer transactional or event-based fact table pipeline from Silver-layer datasets using a predefined template, Standard SQL transformation logic, and explicit write-mode controls.",
+    actors: ["Tenant Administrator", "Data Engineer", "System Administrator"],
+    preconditions: [
+      "The user is authenticated and has permission to create pipelines.",
+      "The user understands the transformation logic, fact table structure, and write mode implications.",
+      "At least one dataset exists in the Silver layer.",
+    ],
+    postconditions: [
+      "The fact table pipeline is created and stored in Inactive status, ready for manual or scheduled execution.",
+      "Source-to-target Data Lineage between Silver and Gold datasets is established.",
+      "The pipeline creation event is recorded in the Audit Log and dataset relationships remain consistent.",
+    ],
+    writeModes: ["Overwrite", "Merge", "Append"],
+    mainFlow: [
+      "User navigates to Create Pipeline and the system displays the pipeline creation form.",
+      "User enters pipeline name, specifies the Gold-layer target dataset, enters the SQL transformation query, and selects 'Standard SQL transform' in the Variant field.",
+      "System dynamically adjusts the form: shows 'How to write' and 'Row identifier columns' while hiding SCD2 and Aggregation fields.",
+      "User selects the write mode (Overwrite, Merge, or Append), enters row identifier columns when using Merge, optionally configures partitioning/runtime properties, and clicks Next.",
+      "System displays the Review page; user reviews configuration and clicks Create Pipeline.",
+      "System validates required fields, write mode, row identifier presence (for Merge), and SQL syntax; stores the pipeline as Inactive, establishes Data Lineage, shows success confirmation, and logs the event in the Audit Log.",
+    ],
+    alternativeFlow:
+      "A1 — Missing Row Identifier (Merge Mode): When 'Update existing rows, insert new ones' (Merge) is selected without row identifier columns, the system displays an error message, highlights the row identifier field, and returns the user to step 9.",
+    exceptionFlow:
+      "E1 — Invalid SQL Syntax: When the SQL query contains syntax errors, the system displays a descriptive syntax error, highlights the incorrect query section, and returns the user to the SQL configuration step.",
+    userStories: [
+      {
+        id: "US-01",
+        title: "Core Fact Table Pipeline Creation",
+        story:
+          "As a Data Engineer, Tenant Administrator, or System Administrator, I want to create a Gold-layer fact table pipeline from Silver-layer datasets using the Standard SQL transform variant so that curated transactional or event-based datasets are prepared for downstream analytics.",
+        acceptanceCriteria: [
+          "Given an authenticated user with pipeline creation permission and at least one Silver-layer dataset, when 'Standard SQL transform' is selected, then the form shows 'How to write' (Overwrite, Merge, Append) and 'Row identifier columns' while hiding SCD2 and Aggregation fields.",
+          "When valid configuration is reviewed and submitted via Create Pipeline, then the system stores the pipeline with Inactive status, establishes source-to-target Data Lineage, displays a confirmation message, and records the event in the Audit Log.",
+        ],
+      },
+      {
+        id: "US-02",
+        title: "Merge Write-Mode Row Identifier Validation (A1)",
+        story:
+          "As a Data Engineer or Administrator selecting Merge ('Update existing rows, insert new ones'), I want the system to validate that row identifier columns are provided before saving so that merge operations do not fail or corrupt target records.",
+        acceptanceCriteria: [
+          "Given Merge write mode is selected, when the user submits Create Pipeline with empty row identifier columns, then the system blocks creation, displays a missing row identifier error, highlights the row identifier field, and returns the user to the configuration step.",
+        ],
+      },
+      {
+        id: "US-03",
+        title: "SQL Syntax Validation Before Persistence (E1)",
+        story:
+          "As a Data Engineer or Administrator entering SQL transformation logic, I want the system to validate SQL syntax prior to saving so that invalid queries are caught immediately.",
+        acceptanceCriteria: [
+          "Given a SQL transformation query with syntax errors, when the user submits Create Pipeline, then the system halts persistence, displays a descriptive SQL syntax error, highlights the invalid SQL section, and returns the user to the SQL configuration step.",
+        ],
       },
     ],
   },
@@ -398,36 +471,20 @@ export const lakehouseCaseStudy = {
           "Original overview use case model from the SRS/FRS mapping actors (Users, System Admin, Tenant Admin, Data Engineer, Data Analyst, Business Analyst) across core modules (labels in Vietnamese in the thesis diagram).",
       },
       {
-        id: "diag-uc-cdc",
-        title: "CDC Pipeline Decomposed Use Case Diagram",
-        figure: "Figure 3.70 (Source Documentation)",
-        src: "/image/lakehouse/use-case-cdc.png",
+        id: "diag-act-fact",
+        title: "Create Fact Table Pipeline — Activity Diagram (UC_PUB_002)",
+        figure: "Figure 3.83 (Create Fact Table Pipeline Doc)",
+        src: "/image/lakehouse/activity-create-fact-table.png",
         caption:
-          "Decomposed use case diagram showing View, Create, Delete, and Edit CDC Pipeline extensions.",
+          "Activity flow for UC_PUB_002 showing Gold-layer fact pipeline form adjustment, Merge row-identifier branching, SQL syntax validation, Inactive persistence, Data Lineage, and Audit Log recording.",
       },
       {
-        id: "diag-act-cdc",
-        title: "Create CDC Pipeline — Activity Diagram",
-        figure: "Figure 3.71 (Source Documentation)",
-        src: "/image/lakehouse/activity-create-cdc.jpg",
+        id: "diag-seq-fact",
+        title: "Create Fact Table Pipeline — Sequence Diagram (UC_PUB_002)",
+        figure: "Figure 3.84 (Create Fact Table Pipeline Doc)",
+        src: "/image/lakehouse/sequence-create-fact-table.png",
         caption:
-          "Swimlane activity flow detailing connection selection, table prerequisite validation, sync mode choice, and audit event logging.",
-      },
-      {
-        id: "diag-seq-cdc",
-        title: "Create CDC Pipeline — Sequence Diagram",
-        figure: "Figure 3.72 (Source Documentation)",
-        src: "/image/lakehouse/sequence-create-cdc.jpg",
-        caption:
-          "Component interaction across UI_PipelineManagement, Pipeline_Service, Pipeline_Repository, and Audit_Service including alt validation branches.",
-      },
-      {
-        id: "diag-seq-run",
-        title: "Trigger Pipeline Execution — Sequence Diagram",
-        figure: "Figure 3.93 (Source Documentation)",
-        src: "/image/lakehouse/sequence-run-pipeline.png",
-        caption:
-          "Asynchronous run queueing sequence validating pipeline and tenant status before creating a QUEUED run record and audit log entry.",
+          "System interaction across UI_Create_Pipeline, Pipeline_Service, Pipeline_Repository, and Audit_Service including client-side validation, SQL/zone verification, and alt error/success branches.",
       },
       {
         id: "diag-erd",
@@ -620,197 +677,6 @@ export const lakehouseCaseStudy = {
   reflection:
     "As a final-year Information Systems student aiming for a Junior Technical Business Analyst role, this project helped me practice turning an ambiguous data integration problem into concrete requirements, UML/ERD models, and testable workflows. Collaborating with teammates across backend, data pipelines, and UI also taught me how to listen to technical constraints—like CDC primary-key requirements or asynchronous provisioning failures—and reflect them clearly in the requirements documentation.",
 }
-
-export type ArtifactCategory =
-  | "All"
-  | "Architecture & BPMN"
-  | "Use Cases"
-  | "Activity & Sequence"
-  | "ERD / Data Model"
-  | "Requirements & Testing"
-  | "Implemented UI"
-
-export const artifactCategories: ArtifactCategory[] = [
-  "All",
-  "Architecture & BPMN",
-  "Use Cases",
-  "Activity & Sequence",
-  "ERD / Data Model",
-  "Requirements & Testing",
-  "Implemented UI",
-]
-
-export interface ArtifactItem {
-  id: string
-  title: string
-  category: Exclude<ArtifactCategory, "All">
-  sourceTag: string
-  purpose: string
-  highlights: string[]
-  imageSrc?: string
-  tableType?: "rbac" | "testing" | "rules"
-}
-
-export const artifacts: ArtifactItem[] = [
-  {
-    id: "lh-arch",
-    title: "Overall System Architecture & Data Flow",
-    category: "Architecture & BPMN",
-    sourceTag: "Figure 2.5 · Thesis Documentation",
-    purpose:
-      "Illustrates how heterogeneous RDBMS sources (MySQL, PostgreSQL, SQL Server) flow through SeaTunnel CDC, Spark, MinIO/Iceberg, Trino, and Apache Superset.",
-    highlights: [
-      "Separates ingestion, processing, open-table storage, and BI consumption layers",
-      "Highlights Bronze, Silver, and Gold Medallion stages",
-      "Deployed in a containerized Kubernetes environment",
-    ],
-    imageSrc: "/image/lakehouse/system-architecture.jpg",
-  },
-  {
-    id: "lh-bpmn",
-    title: "End-to-End Multi-Role BPMN Process",
-    category: "Architecture & BPMN",
-    sourceTag: "Figure 4.1 · Thesis Documentation",
-    purpose:
-      "Maps operational handoffs across all five personas: System Admin, Tenant Admin, Data Engineer, Data Analyst, and Business Analyst.",
-    highlights: [
-      "Shows tenant creation and role assignment before pipeline setup",
-      "Captures validation gateways for ingestion, transformation, and publication pipelines",
-      "Clarifies separation between Data Analyst dashboard creation and Business Analyst consumption",
-    ],
-    imageSrc: "/image/lakehouse/bpmn-main-process.png",
-  },
-  {
-    id: "lh-uc-overview",
-    title: "Overview Use Case Diagram",
-    category: "Use Cases",
-    sourceTag: "Figure 3.1 · Thesis Documentation",
-    purpose:
-      "Defines system boundaries and actor permissions across authentication, tenant management, pipelines, monitoring, and BI usage (labeled in Vietnamese in the thesis diagram).",
-    highlights: [
-      "Covers 5 primary personas plus base User inheritance",
-      "Includes <<Include>> authentication dependencies across protected features",
-    ],
-    imageSrc: "/image/lakehouse/use-case-overview.png",
-  },
-  {
-    id: "lh-uc-cdc",
-    title: "CDC Pipeline Decomposed Use Case Diagram",
-    category: "Use Cases",
-    sourceTag: "Figure 3.70 · Thesis Documentation",
-    purpose:
-      "Breaks down CDC pipeline management into View, Create, Edit, and Delete extension points.",
-    highlights: [
-      "Documents extension relationships for CDC lifecycle actions",
-      "Maps directly to UC_ING_001 and UC_ING_002 specifications",
-    ],
-    imageSrc: "/image/lakehouse/use-case-cdc.png",
-  },
-  {
-    id: "lh-act-cdc",
-    title: "Create CDC Pipeline — Activity Diagram",
-    category: "Activity & Sequence",
-    sourceTag: "Figure 3.71 · Thesis Documentation",
-    purpose:
-      "Models user-system interaction and validation decision points when configuring a new RDBMS CDC ingestion pipeline.",
-    highlights: [
-      "Validates connection accessibility and source table primary-key prerequisites",
-      "Shows inline error loops before final pipeline registration and audit logging",
-    ],
-    imageSrc: "/image/lakehouse/activity-create-cdc.jpg",
-  },
-  {
-    id: "lh-seq-cdc",
-    title: "Create CDC Pipeline — Sequence Diagram",
-    category: "Activity & Sequence",
-    sourceTag: "Figure 3.72 · Thesis Documentation",
-    purpose:
-      "Details message flow across UI_PipelineManagement, Pipeline_Service, Pipeline_Repository, and Audit_Service including alternative validation paths.",
-    highlights: [
-      "Explicit [Connection not accessible] and [Invalid configuration] alt blocks",
-      "Persists pipeline manifest and triggers Audit_Service logging on success",
-    ],
-    imageSrc: "/image/lakehouse/sequence-create-cdc.jpg",
-  },
-  {
-    id: "lh-seq-run",
-    title: "Trigger Pipeline Execution — Sequence Diagram",
-    category: "Activity & Sequence",
-    sourceTag: "Figure 3.93 · Thesis Documentation",
-    purpose:
-      "Shows synchronous run queueing validation before asynchronous execution submission and audit recording.",
-    highlights: [
-      "Validates pipeline and tenant active status prior to queueing",
-      "Creates QUEUED run record and logs execution trigger event",
-    ],
-    imageSrc: "/image/lakehouse/sequence-run-pipeline.png",
-  },
-  {
-    id: "lh-erd",
-    title: "Control Plane Entity-Relationship Diagram (ERD)",
-    category: "ERD / Data Model",
-    sourceTag: "Figure 3.112 · Thesis Documentation",
-    purpose:
-      "Models relational entities across Identity & RBAC, Connection & Metadata Discovery, Pipeline & Dataset, and Integration & System State.",
-    highlights: [
-      "Enforces tenant_id foreign keys across workspace resources",
-      "Includes encrypted secret versioning, CatalogSyncState, and DeleteSagaExecution",
-    ],
-    imageSrc: "/image/lakehouse/erd-database.png",
-  },
-  {
-    id: "lh-rbac-matrix",
-    title: "5-Persona RBAC & Business Rules Specification",
-    category: "Requirements & Testing",
-    sourceTag: "Tables 1.1, 2.1 & Use Case Specs",
-    purpose:
-      "Summarizes role scopes, access boundaries, and key documented business rules governing tenant safety, CDC prerequisites, and read-only BA access.",
-    highlights: [
-      "Distinguishes Global System Admin from Tenant-level roles",
-      "Captures hard validation rules from UC_TENANT_004, UC_ING_001, UC_TRN_001, and UC_DASHBOARD_001",
-    ],
-    tableType: "rules",
-  },
-  {
-    id: "lh-test-matrix",
-    title: "Functional & Cross-Tenant Isolation Test Matrix",
-    category: "Requirements & Testing",
-    sourceTag: "Section 5.2 · Thesis Documentation",
-    purpose:
-      "Documents happy-path and exception/security test cases covering tenant slug uniqueness, encrypted JDBC storage, CDC prerequisites, SQL validation, and Superset isolation.",
-    highlights: [
-      "14 structured test scenarios across 5 core platform features",
-      "Includes explicit cross-tenant query rejection verification",
-    ],
-    tableType: "testing",
-  },
-  {
-    id: "lh-ui-workspace",
-    title: "Implemented UI: Tenant Lakehouse Overview",
-    category: "Implemented UI",
-    sourceTag: "Figure 4.15 · Running Prototype",
-    purpose:
-      "Shows the implemented workspace overview for the Sakila demo tenant visualizing Sources → Bronze → Silver → Gold data flow.",
-    highlights: [
-      "Displays pipeline counts, recent runs, and Medallion layer mapping",
-      "Logged in as Sakila Business Analyst role",
-    ],
-    imageSrc: "/image/lakehouse/ui-lakehouse-workspace.png",
-  },
-  {
-    id: "lh-ui-dataproducts",
-    title: "Implemented UI: Curated Data Products Catalog",
-    category: "Implemented UI",
-    sourceTag: "Figure 4.14 · Running Prototype",
-    purpose:
-      "Allows analysts to inspect curated Silver and Gold datasets, check freshness status, and launch BI exploration.",
-    highlights: [
-      "Tracks Fresh / Stale / Failing dataset statuses",
-      "Displays fully qualified names such as gold.sakila.daily_revenue",
-    ],
-    imageSrc: "/image/lakehouse/ui-data-products.png",
-  },
-]
 
 export interface ExperienceItem {
   company: string

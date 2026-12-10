@@ -1,27 +1,7 @@
 import type { Metadata, Viewport } from "next"
-import { Source_Serif_4, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Analytics } from "@vercel/analytics/next"
-import { cn } from "@/lib/utils"
 import "./globals.css"
-
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-serif-display",
-})
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans-ui",
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono-code",
-})
 
 export const metadata: Metadata = {
   title: "Tran Thi Thanh Thao | Technical Business Analyst",
@@ -62,9 +42,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(sourceSerif.variable, plusJakarta.variable, jetbrainsMono.variable)}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;600;700&display=swap"
+        />
+      </head>
       <body className="min-h-screen bg-background text-foreground">
         <ThemeProvider
           attribute="class"

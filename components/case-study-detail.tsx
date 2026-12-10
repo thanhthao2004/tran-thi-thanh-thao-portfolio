@@ -229,9 +229,44 @@ export function CaseStudyDetail() {
 
               <div className="p-4 sm:p-5 bg-secondary/60 border-l-2 border-accent rounded-sm text-sm text-foreground/90 leading-relaxed">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-accent block mb-1">
-                  Survey Context — Milano Coffee
+                  Real-World Field Observation — Milano Coffee
                 </span>
                 {cs.problem.surveyContext}
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-5">
+                {cs.problem.visuals.map((vis) => (
+                  <div
+                    key={vis.src}
+                    className="bg-card border border-border rounded-sm overflow-hidden flex flex-col justify-between"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setZoomedImage(vis)}
+                      className="group relative bg-white border-b border-border p-3 text-left"
+                      aria-label={`Enlarge ${vis.title}`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={withBasePath(vis.src)}
+                        alt={vis.title}
+                        className="w-full h-56 object-contain"
+                      />
+                      <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono bg-background/95 border border-border rounded-sm text-foreground shadow-xs">
+                        <Maximize2 className="h-3 w-3 text-accent" />
+                        Zoom
+                      </span>
+                    </button>
+                    <div className="p-4">
+                      <h3 className="font-serif text-base font-semibold text-foreground">
+                        {vis.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
+                        {vis.caption}
+                      </p>
+                    </div>
+                  </div>
+                ))}
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
@@ -387,6 +422,132 @@ export function CaseStudyDetail() {
                     </li>
                   ))}
                 </ul>
+              </div>
+
+              {/* UC_PUB_002 — Create Fact Table Pipeline (User Stories, Acceptance Criteria & Spec) */}
+              <div className="p-5 sm:p-6 bg-card border-2 border-primary/35 rounded-sm space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-border">
+                  <div>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-accent block mb-1">
+                      Featured Use Case Specification · {cs.factTableUseCase.id}
+                    </span>
+                    <h3 className="font-serif text-xl font-semibold text-foreground">
+                      {cs.factTableUseCase.name}
+                    </h3>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {cs.factTableUseCase.writeModes.map((mode) => (
+                      <span
+                        key={mode}
+                        className="font-mono text-[11px] px-2 py-0.5 bg-secondary border border-border rounded-xs text-foreground"
+                      >
+                        Mode: {mode}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <p className="text-sm text-foreground/90 leading-relaxed">
+                  {cs.factTableUseCase.summary}
+                </p>
+
+                <div className="grid sm:grid-cols-3 gap-3 text-xs">
+                  <div className="p-3.5 bg-secondary/45 border border-border rounded-sm">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-accent mb-1.5">
+                      Primary Actors
+                    </p>
+                    <ul className="space-y-1 text-muted-foreground">
+                      {cs.factTableUseCase.actors.map((a) => (
+                        <li key={a}>— {a}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="p-3.5 bg-secondary/45 border border-border rounded-sm">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-accent mb-1.5">
+                      Preconditions
+                    </p>
+                    <ul className="space-y-1 text-muted-foreground">
+                      {cs.factTableUseCase.preconditions.map((p) => (
+                        <li key={p}>— {p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="p-3.5 bg-secondary/45 border border-border rounded-sm">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-accent mb-1.5">
+                      Postconditions
+                    </p>
+                    <ul className="space-y-1 text-muted-foreground">
+                      {cs.factTableUseCase.postconditions.map((p) => (
+                        <li key={p}>— {p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* User Stories & Acceptance Criteria */}
+                <div className="space-y-3">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                    User Stories &amp; Acceptance Criteria
+                  </p>
+                  <div className="space-y-3">
+                    {cs.factTableUseCase.userStories.map((us) => (
+                      <div
+                        key={us.id}
+                        className="p-4 bg-secondary/35 border border-border rounded-sm space-y-2"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-xs px-2 py-0.5 bg-primary text-primary-foreground rounded-xs">
+                            {us.id}
+                          </span>
+                          <h4 className="text-sm font-semibold text-foreground">{us.title}</h4>
+                        </div>
+                        <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed">
+                          {us.story}
+                        </p>
+                        <ul className="space-y-1 text-xs text-muted-foreground pt-1">
+                          {us.acceptanceCriteria.map((ac) => (
+                            <li key={ac} className="flex items-start gap-2">
+                              <Check className="h-3.5 w-3.5 text-accent shrink-0 mt-0.5" />
+                              <span>{ac}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Expandable Main Flow, Alternative Flow A1, Exception Flow E1 */}
+                <details className="border border-border rounded-sm bg-secondary/25">
+                  <summary className="px-4 py-3 text-xs font-mono uppercase tracking-wider text-accent cursor-pointer hover:bg-secondary/50 transition-colors">
+                    Expand Full Use Case Flows (Main Flow · Alternative Flow A1 · Exception Flow E1)
+                  </summary>
+                  <div className="px-4 pb-4 pt-2 border-t border-border space-y-3 text-xs sm:text-sm text-muted-foreground">
+                    <div>
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-foreground mb-1.5">
+                        Main Flow
+                      </p>
+                      <ol className="space-y-1.5">
+                        {cs.factTableUseCase.mainFlow.map((step, i) => (
+                          <li key={step} className="flex items-start gap-2">
+                            <span className="font-mono text-accent shrink-0">{i + 1}.</span>
+                            <span>{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                    <div className="p-3 bg-card border border-border rounded-sm">
+                      <p className="text-xs text-foreground/90 leading-relaxed">
+                        {cs.factTableUseCase.alternativeFlow}
+                      </p>
+                    </div>
+                    <div className="p-3 bg-card border border-border rounded-sm">
+                      <p className="text-xs text-foreground/90 leading-relaxed">
+                        {cs.factTableUseCase.exceptionFlow}
+                      </p>
+                    </div>
+                  </div>
+                </details>
               </div>
 
               {/* Business Rules */}
@@ -812,10 +973,10 @@ export function CaseStudyDetail() {
 
               <div className="pt-4 flex flex-wrap items-center justify-between gap-4">
                 <Link
-                  href="/#artifacts"
+                  href="/case-studies/home-credit-risk-intelligence"
                   className="text-xs font-mono text-accent hover:underline"
                 >
-                  Browse Thesis Artifacts Gallery →
+                  View Home Credit Analytics Case Study →
                 </Link>
                 <Link
                   href="/#contact"

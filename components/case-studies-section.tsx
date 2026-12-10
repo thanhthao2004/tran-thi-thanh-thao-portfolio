@@ -35,7 +35,7 @@ export function CaseStudiesSection() {
               </span>
             </div>
             <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
-              Independent Portfolio Project (Kaggle)
+              Independent Personal Project (Kaggle)
             </span>
           </div>
 
