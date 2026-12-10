@@ -78,8 +78,8 @@ export function Header() {
             <span className="font-serif text-lg font-semibold tracking-tight">
               {personalInfo.name}
             </span>
-            <span className="hidden sm:inline-block font-mono text-[11px] uppercase tracking-wider text-muted-foreground border-l border-border pl-2.5">
-              Technical BA
+            <span className="hidden sm:inline-block lg:hidden xl:inline-block font-mono text-[10px] uppercase tracking-wider text-muted-foreground border-l border-border pl-2.5">
+              Business Analyst | Business Data Analyst | Product Management
             </span>
           </Link>
 

@@ -57,20 +57,53 @@ export function ExperienceSection() {
 
               {/* Right Rail: Evidence-based Contributions */}
               <div className="lg:col-span-8 space-y-4">
-                <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
-                  {exp.summary}
+                <p className="text-sm sm:text-base text-foreground/90 leading-relaxed font-medium">
+                  {exp.subtitle || exp.summary}
                 </p>
-                <ul className="space-y-2.5">
-                  {exp.contributions.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-sm text-muted-foreground leading-relaxed"
-                    >
-                      <span className="font-mono text-accent mt-0.5 shrink-0">—</span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+
+                {exp.contributions.length > 0 && (
+                  <ul className="space-y-2.5">
+                    {exp.contributions.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-3 text-sm text-muted-foreground leading-relaxed"
+                      >
+                        <span className="font-mono text-accent mt-0.5 shrink-0">—</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {exp.subProjects && exp.subProjects.length > 0 && (
+                  <div className="space-y-4 pt-1">
+                    {exp.subProjects.map((sub) => (
+                      <div
+                        key={sub.name}
+                        className="p-4 sm:p-5 bg-secondary/35 border border-border rounded-sm space-y-2.5"
+                      >
+                        <div>
+                          <h4 className="font-serif text-base font-semibold text-foreground">
+                            {sub.name}
+                          </h4>
+                          <p className="font-mono text-[11px] text-accent mt-0.5">{sub.context}</p>
+                        </div>
+                        <ul className="space-y-2">
+                          {sub.highlights.map((hl) => (
+                            <li
+                              key={hl}
+                              className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed"
+                            >
+                              <span className="font-mono text-accent mt-0.5 shrink-0">—</span>
+                              <span>{hl}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 <div className="flex flex-wrap gap-2 pt-1">
                   {exp.tags.map((tag) => (
                     <span
@@ -86,10 +119,10 @@ export function ExperienceSection() {
           ))}
         </div>
 
-        {/* Compact Community & Industry Engagement */}
+        {/* Compact Community & Leadership Activities */}
         <div className="mt-12">
           <p className="font-mono text-xs uppercase tracking-wider text-accent mb-4">
-            Industry Representation &amp; Community Mentorship
+            Activities &amp; Community Leadership
           </p>
           <div className="grid md:grid-cols-2 gap-6">
             {activities.map((act) => (
@@ -110,27 +143,29 @@ export function ExperienceSection() {
                   <p className="text-sm text-muted-foreground leading-relaxed">{act.summary}</p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  {act.images.map((img) => (
-                    <button
-                      key={img.src}
-                      type="button"
-                      onClick={() => setPreviewImage(img)}
-                      className="group relative aspect-[16/10] rounded-sm overflow-hidden border border-border bg-secondary text-left"
-                      aria-label={`View photo: ${img.caption}`}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={withBasePath(img.src)}
-                        alt={img.caption}
-                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                      />
-                      <span className="absolute bottom-1.5 right-1.5 p-1 rounded-sm bg-background/90 border border-border text-foreground opacity-90">
-                        <Maximize2 className="h-3 w-3" />
-                      </span>
-                    </button>
-                  ))}
-                </div>
+                {act.images && act.images.length > 0 && (
+                  <div className="grid grid-cols-2 gap-3">
+                    {act.images.map((img) => (
+                      <button
+                        key={img.src}
+                        type="button"
+                        onClick={() => setPreviewImage(img)}
+                        className="group relative aspect-[16/10] rounded-sm overflow-hidden border border-border bg-secondary text-left"
+                        aria-label={`View photo: ${img.caption}`}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={withBasePath(img.src)}
+                          alt={img.caption}
+                          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                        />
+                        <span className="absolute bottom-1.5 right-1.5 p-1 rounded-sm bg-background/90 border border-border text-foreground opacity-90">
+                          <Maximize2 className="h-3 w-3" />
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>

@@ -4,26 +4,27 @@ import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Tran Thi Thanh Thao | Technical Business Analyst",
+  title: "Tran Thi Thanh Thao | Business Analyst | Business Data Analyst | Product Management",
   description:
-    "Portfolio of Tran Thi Thanh Thao — Technical Business Analyst with a foundation in Information Systems. Featuring an end-to-end thesis case study on a Multi-tenant Lakehouse Platform for CDC-based ingestion and analytics.",
+    "Business Analyst and Data Analytics professional with experience in enterprise software projects at TMA Solutions and NAB Innovation Centre Vietnam. Skilled in requirements analysis, product delivery, SQL and Power BI.",
   keywords: [
-    "Technical Business Analyst",
-    "Junior Business Analyst",
+    "Business Analyst",
+    "Business Data Analyst",
+    "Product Management",
     "Requirements Engineering",
-    "PRD",
+    "BRD",
     "SRS",
-    "Use Cases",
-    "BPMN",
-    "ERD",
+    "SQL",
+    "Power BI",
     "Multi-tenant Lakehouse",
-    "Ho Chi Minh City",
+    "Home Credit",
+    "HCM City",
   ],
   authors: [{ name: "Tran Thi Thanh Thao" }],
   openGraph: {
-    title: "Tran Thi Thanh Thao — Technical Business Analyst",
+    title: "Tran Thi Thanh Thao — Business Analyst | Business Data Analyst | Product Management",
     description:
-      "Technical Business Analyst portfolio featuring the Multi-tenant Lakehouse Platform thesis case study, system analysis diagrams, and BA deliverables.",
+      "Business Analyst and Data Analytics professional with experience at TMA Solutions and NAB Innovation Centre Vietnam, featuring Home Credit and Multi-tenant Lakehouse case studies.",
     type: "website",
   },
 }

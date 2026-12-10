@@ -1,4 +1,4 @@
-import { Mail, Linkedin, Github, Download, ArrowUpRight } from "lucide-react"
+import { Mail, Phone, Linkedin, Github, Download, ArrowUpRight } from "lucide-react"
 import { personalInfo } from "@/lib/portfolio-data"
 import { withBasePath } from "@/lib/site-config"
 import { CvViewerTrigger } from "@/components/cv-viewer-modal"
@@ -12,9 +12,9 @@ export function ContactSection() {
             <p className="editorial-eyebrow">09 / Contact</p>
             <h2 className="editorial-h2">Get in Touch</h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-lg">
-              Open to Technical Business Analyst roles and product-focused opportunities in Ho Chi
-              Minh City. Reach out via email or LinkedIn to request additional context or discuss a
-              position.
+              Open to Business Analyst, Business Data Analyst, and Product Management roles in HCM
+              City. Reach out via email, phone, or LinkedIn to request additional context or
+              discuss a position.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -50,6 +50,24 @@ export function ContactSection() {
             </a>
 
             <a
+              href={`tel:${personalInfo.phone.replace(/\s+/g, "")}`}
+              className="p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-secondary/60 transition-colors group"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <Phone className="h-4 w-4 text-accent shrink-0" />
+                <div className="min-w-0">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                    Phone
+                  </p>
+                  <p className="text-sm font-medium text-foreground truncate">
+                    {personalInfo.phone}
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground shrink-0" />
+            </a>
+
+            <a
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
@@ -62,7 +80,7 @@ export function ContactSection() {
                     LinkedIn
                   </p>
                   <p className="text-sm font-medium text-foreground truncate">
-                    linkedin.com/in/tran-thi-thanh-thao-98b4812a8
+                    linkedin.com/in/thao-tran-98b4812a8
                   </p>
                 </div>
               </div>

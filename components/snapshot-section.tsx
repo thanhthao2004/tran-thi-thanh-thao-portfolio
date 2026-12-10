@@ -49,9 +49,11 @@ export function SnapshotSection() {
               Positioning
             </span>
             <p className="text-foreground/90">
-              <strong className="font-semibold">Technical Business Analyst</strong> first — using
-              Data Analytics, Data Engineering, and Software Engineering foundations to write clearer
-              specs and collaborate effectively with technical teams.
+              <strong className="font-semibold">
+                Business Analyst | Business Data Analyst | Product Management
+              </strong>{" "}
+              — combining requirements engineering, Agile product delivery, SQL/Power BI analytics,
+              and hands-on enterprise software collaboration.
             </p>
           </div>
         </div>

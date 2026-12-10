@@ -35,7 +35,7 @@ export function CaseStudiesSection() {
               </span>
             </div>
             <span className="font-mono text-[11px] uppercase tracking-wider text-accent">
-              Independent Personal Project (Kaggle)
+              Individual Project · December 2026 – Present
             </span>
           </div>
 
@@ -43,7 +43,7 @@ export function CaseStudiesSection() {
             <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-border">
               <div className="space-y-5">
                 <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-foreground leading-snug">
-                  {homeCreditMeta.title}
+                  Home Credit — Credit Risk &amp; Business Intelligence
                 </h3>
 
                 <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
@@ -77,22 +77,29 @@ export function CaseStudiesSection() {
                   </div>
                 </div>
 
-                <ul className="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm text-muted-foreground">
+                <ul className="space-y-2.5 text-xs sm:text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                    <span>4-layer DuckDB warehouse (RAW → STAGING → CORE → MART)</span>
+                    <span>
+                      Built a DuckDB SQL warehouse processing 1.53M loan applications across RAW,
+                      STAGING and CORE layers with 10 CORE tables and 6 star-schema exports for Power
+                      BI.
+                    </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                    <span>Zero 1-to-many join fan-out &amp; 100% CORE-to-MART reconciliation</span>
+                    <span>
+                      Implemented data quality checks for row reconciliation, PK/FK integrity and
+                      join cardinality, ensuring reliable datasets for 5 Power BI dashboard pages.
+                    </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                    <span>Deep analysis of all 14 Power BI states &amp; 6 cross-dashboard syntheses</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                    <span>6 strategic recommendations, target BI architecture &amp; KPI governance</span>
+                    <span>
+                      Investigated 7 business hypotheses across portfolio performance, product
+                      analysis and applicant segmentation, identifying contrasting cross-sell default
+                      patterns and proposing 6 evidence-based recommendations.
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -153,11 +160,11 @@ export function CaseStudiesSection() {
           <div className="px-6 sm:px-8 py-4 border-b border-border bg-secondary/40 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="font-mono text-xs px-2.5 py-0.5 bg-primary text-primary-foreground rounded-sm">
-                {cs.label}
+                Team Project (3 members)
               </span>
               <span className="font-mono text-xs text-muted-foreground inline-flex items-center gap-1.5">
                 <Calendar className="h-3.5 w-3.5 text-accent" />
-                {cs.duration}
+                December 2025 – June 2026
               </span>
               <span className="font-mono text-xs text-muted-foreground inline-flex items-center gap-1.5">
                 <Users className="h-3.5 w-3.5 text-accent" />
@@ -180,22 +187,30 @@ export function CaseStudiesSection() {
                   {cs.summary}
                 </p>
 
-                <ul className="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm text-muted-foreground">
+                <ul className="space-y-2.5 text-xs sm:text-sm text-muted-foreground">
                   <li className="flex items-start gap-2">
                     <Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                    <span>PRD / SRS / FRS documentation &amp; 8 functional modules</span>
+                    <span>
+                      Assessed Milano Coffee&apos;s operational pain points and translated identified
+                      business needs into requirements for integrating 3 heterogeneous RDBMS sources
+                      and supporting multi-tenant data management.
+                    </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                    <span>Use Case, Activity, Sequence, BPMN &amp; ERD modeling</span>
+                    <span>
+                      Designed use cases, BPMN/UML diagrams, ERD and Role-Based Access Control
+                      (RBAC); contributed to platform implementation using SeaTunnel, Spark,
+                      Iceberg, Nessie, MinIO, Trino and Superset.
+                    </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                    <span>5-persona RBAC &amp; multi-tenant schema isolation rules</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Check className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                    <span>API checks, test scenarios &amp; shared team implementation</span>
+                    <span>
+                      Validated 90+ REST API endpoints using Postman and documented system
+                      architecture and deployment to support system verification and technical
+                      handover.
+                    </span>
                   </li>
                 </ul>
               </div>

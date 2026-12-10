@@ -23,12 +23,8 @@ export function Hero() {
               {personalInfo.name}
             </h1>
 
-            <p className="text-lg sm:text-xl text-foreground/90 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-foreground/90 leading-relaxed max-w-2xl border-l-2 border-accent/50 pl-4">
               {personalInfo.supportingStatement}
-            </p>
-
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl border-l-2 border-accent/50 pl-4">
-              {personalInfo.positioning}
             </p>
 
             {/* Institutional Anchor */}
@@ -100,7 +96,7 @@ export function Hero() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={withBasePath(personalInfo.avatar)}
-                  alt="Portrait of Tran Thi Thanh Thao, Technical Business Analyst"
+                  alt="Portrait of Tran Thi Thanh Thao"
                   className="w-full h-full object-cover object-top"
                 />
               </div>
@@ -111,7 +107,7 @@ export function Hero() {
                     Primary Focus
                   </dt>
                   <dd className="text-right font-medium text-foreground">
-                    Technical Business Analysis
+                    BA · Business Data · Product
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
@@ -119,7 +115,7 @@ export function Hero() {
                     Competencies
                   </dt>
                   <dd className="text-right text-foreground">
-                    Requirements · Data Systems · API &amp; UAT
+                    Requirements · Product Delivery · SQL &amp; Power BI
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
@@ -127,7 +123,7 @@ export function Hero() {
                     English
                   </dt>
                   <dd className="text-right text-foreground">
-                    TOEIC 765/990 (B2 equivalent)
+                    {personalInfo.english}
                   </dd>
                 </div>
               </dl>

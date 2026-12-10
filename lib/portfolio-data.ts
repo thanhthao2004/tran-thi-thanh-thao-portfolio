@@ -1,20 +1,21 @@
 export const personalInfo = {
   name: "Tran Thi Thanh Thao",
-  role: "Technical Business Analyst",
+  role: "Business Analyst | Business Data Analyst | Product Management",
   positioning:
-    "A Technical Business Analyst with a foundation in Information Systems, combining business analysis, product thinking, data knowledge, and software engineering understanding.",
+    "Business Analyst and Data Analytics professional with experience in enterprise software projects at TMA Solutions and NAB Innovation Centre Vietnam. Skilled in requirements analysis, product delivery, SQL and Power BI with hands-on experience building a credit risk warehouse processing 1.53M loan applications.",
   supportingStatement:
-    "I work at the intersection of business requirements and software systems — analyzing needs, structuring requirements, and helping teams turn ideas into deliverable solutions.",
+    "Business Analyst and Data Analytics professional with experience in enterprise software projects at TMA Solutions and NAB Innovation Centre Vietnam. Skilled in requirements analysis, product delivery, SQL and Power BI with hands-on experience building a credit risk warehouse processing 1.53M loan applications.",
   email: "thaotran.analyst@gmail.com",
   phone: "+84 812 794 270",
-  linkedin: "https://www.linkedin.com/in/tran-thi-thanh-thao-98b4812a8/",
+  linkedin: "https://www.linkedin.com/in/thao-tran-98b4812a8/",
   github: "https://github.com/thanhthao2004",
-  location: "Ho Chi Minh City, Vietnam",
+  portfolio: "https://thanhthao2004.github.io/tran-thi-thanh-thao-portfolio/",
+  location: "HCM City, Vietnam",
   university: "Industrial University of Ho Chi Minh City",
   degree: "Bachelor of Engineering in Information Systems",
   avatar: "/image/avatar.jpeg",
   cvPath: "/docs/TranThiThanhThao.pdf",
-  english: "TOEIC 765/990 (Listening & Reading, B2 equivalent)",
+  english: "TOEIC Listening & Reading 765/990 (B2 equivalent)",
 }
 
 export const navLinks = [
@@ -39,39 +40,39 @@ export interface SnapshotItem {
 export const professionalSnapshot: SnapshotItem[] = [
   {
     index: "01",
-    category: "Business Analysis",
-    title: "Technical Business Analyst Intern",
-    organization: "TMA Solutions",
-    period: "Jun 2026 – Sep 2026",
-    summary:
-      "Contributed to BRDs, User Stories, Acceptance Criteria, functional specifications, Figma wireframes, UAT tracking, Swagger UI API testing, and automation/AI Agent evaluation.",
-  },
-  {
-    index: "02",
-    category: "Engineering Training",
-    title: "Software Engineering Trainee – WeCamp",
+    category: "Product & BA Delivery",
+    title: "Software Engineering Trainee — WeCamp",
     organization: "NAB Innovation Centre Vietnam",
     period: "Oct 2026 – Present",
     summary:
-      "Structured software engineering training program building practical fluency in backend/frontend engineering, REST APIs, and collaborative delivery practices.",
+      "Team Leader, Product Owner & Business Analyst for a 7-member Scrum team — owning the Product Backlog, authoring BRD/SRS, BPMN, Use Cases, Figma wireframes, and supporting testing & Java/Spring Boot/SQL implementation.",
+  },
+  {
+    index: "02",
+    category: "Business Analysis",
+    title: "Technical Business Analyst Intern — Full-time",
+    organization: "TMA Solutions",
+    period: "Jun 2026 – Sep 2026",
+    summary:
+      "Contributed to Risk & Compliance (AI Hazard Scoring, 180 UAT cases), Healthcare Multi-Tenant SaaS (75-page BRD, 4 feature specs, Figma), AIPA AI Agent evaluation, and MTA Exhibition 2026 client engagement.",
   },
   {
     index: "03",
     category: "Data & Mentorship",
-    title: "Data Analytics Mentor (Part-time)",
+    title: "Data Analytics Mentor — Part-time",
     organization: "MindX Technology Center",
     period: "Sep 2025 – Present",
     summary:
-      "Mentor learners in SQL, Python, and Power BI — guiding project-based case studies from problem framing and data modeling to analytical presentation.",
+      "Mentored 30+ learners in SQL, data modeling, Excel, Power BI, Power Query and DAX, supporting a 100% project completion rate and translating datasets into structured business insights.",
   },
   {
     index: "04",
     category: "Academic Foundation",
     title: "B.E. in Information Systems",
     organization: "Industrial University of Ho Chi Minh City",
-    period: "GPA: 3.22/4.00",
+    period: "Aug 2022 – Dec 2026 · GPA 3.22/4.00",
     summary:
-      "Coursework in Requirements Engineering, Systems Analysis & Design, ERP, and Project Management. Best Presentation Award (Dec 2025).",
+      "Overall GPA 3.22/4.00 (Very Good). Best Presentation Award at the Faculty-Level Student Scientific Research Conference (December 2025).",
   },
 ]
 
@@ -678,61 +679,117 @@ export const lakehouseCaseStudy = {
     "As a final-year Information Systems student aiming for a Junior Technical Business Analyst role, this project helped me practice turning an ambiguous data integration problem into concrete requirements, UML/ERD models, and testable workflows. Collaborating with teammates across backend, data pipelines, and UI also taught me how to listen to technical constraints—like CDC primary-key requirements or asynchronous provisioning failures—and reflect them clearly in the requirements documentation.",
 }
 
+export interface ExperienceSubProject {
+  name: string
+  context: string
+  highlights: string[]
+}
+
 export interface ExperienceItem {
   company: string
   role: string
   type: string
   duration: string
   location: string
+  subtitle?: string
   summary: string
   contributions: string[]
+  subProjects?: ExperienceSubProject[]
   tags: string[]
 }
 
 export const experience: ExperienceItem[] = [
   {
     company: "NAB Innovation Centre Vietnam",
-    role: "Software Engineering Trainee – WeCamp Program",
-    type: "Structured Training Program",
+    role: "Software Engineering Trainee — WeCamp Program",
+    type: "WeCamp Program",
     duration: "October 2026 – Present",
-    location: "Ho Chi Minh City",
+    location: "HCM City, Vietnam",
+    subtitle: "7-member Scrum team | Core Roles: Team Leader, Product Owner & Business Analyst",
     summary:
-      "Structured software engineering training program focused on software design, engineering collaboration, and full-stack delivery practices.",
+      "7-member Scrum team | Core Roles: Team Leader, Product Owner & Business Analyst",
     contributions: [
-      "Building practical fluency in Java, Spring Boot, React, REST APIs, and modern engineering workflows.",
-      "Applying engineering literacy to bridge business requirement specifications with technical architecture, API contracts, and testability.",
+      "Owned the Product Backlog for a 7-member Scrum team, defined and prioritized user stories and coordinated sprint delivery against agreed requirements and acceptance criteria.",
+      "Translated requirements into BRD/SRS, User Stories, Acceptance Criteria, BPMN workflows and Use Case Diagrams, providing structured specifications for development; designed Figma wireframes.",
+      "Prepared test cases and performed functional, integration and API testing to support sprint validation; contributed to implementation using Java, Spring Boot and SQL.",
     ],
-    tags: ["WeCamp Program", "Software Engineering Fundamentals", "REST APIs", "Agile Delivery"],
+    tags: [
+      "Product Owner",
+      "Scrum",
+      "BRD/SRS",
+      "BPMN & Use Cases",
+      "Figma",
+      "Java / Spring Boot / SQL",
+    ],
   },
   {
     company: "TMA Solutions",
-    role: "Technical Business Analyst Intern",
-    type: "Internship",
+    role: "Technical Business Analyst Intern — Full-time",
+    type: "Internship · Full-time",
     duration: "June 2026 – September 2026",
-    location: "Ho Chi Minh City",
+    location: "HCM City, Vietnam",
     summary:
-      "Contributed to requirements documentation, functional specifications, wireframing, UAT tracking, API validation, and automation/AI evaluation across software engagements.",
-    contributions: [
-      "Contributed to Business Requirements Documents (BRDs), User Stories, Acceptance Criteria, business rules, and functional specifications within cross-functional agile teams.",
-      "Created UI/UX wireframes in Figma and drafted supporting user-facing product documentation, FAQs, and compliance policy materials.",
-      "Supported UAT execution, test case tracking, defect reporting, backend fix retesting, and REST API verification using Swagger UI.",
-      "Conducted competitor analysis, evaluated UiPath and open-source automation frameworks, performed AI Agent evaluation, and supported Business Development at the MTA Vietnam Exhibition (2026).",
+      "Contributed across enterprise Australian client Scrum projects, AI automation solution research, and client engagement.",
+    contributions: [],
+    subProjects: [
+      {
+        name: "Risk & Compliance Management Platform",
+        context: "8-member Scrum team | Australian Client Project",
+        highlights: [
+          "Analyzed client documentation for the AI Hazard Scoring module, translating hazard-related requirements and business rules into BRD specifications and validation criteria.",
+          "Executed 180 UAT test cases across 11 sessions, reported 15 defects (13 backend, 2 frontend) and retested 10 backend fixes to support functional validation.",
+          "Analyzed and consolidated 16 client UAT findings received through the support team into a structured finding register, supporting the BA Lead in issue clarification and systematic team follow-up.",
+        ],
+      },
+      {
+        name: "Healthcare Multi-Tenant SaaS",
+        context: "10-member Scrum team | Australian Client Project",
+        highlights: [
+          "Authored the questionnaire, patient dashboard and patient mobile sections of a 75-page BRD defining the transition from a single-tenant to a multi-tenant SaaS model; sections reviewed by the BA lead.",
+          "Created Figma wireframes, 4 feature specifications, User Stories and Acceptance Criteria for questionnaire tagging, result display, analysis configuration and patient news UI, supporting feature-level development.",
+          "Drafted 32 patient FAQ entries, a Privacy Policy and an 18-clause User Agreement; prepared Sprint Review minutes and demo materials to support user guidance and project communication.",
+        ],
+      },
+      {
+        name: "AIPA (Automation Invoice Platform Agent)",
+        context: "6-member team | Solution Research & Technical Evaluation",
+        highlights: [
+          "Tested browser automation using Browser Use by reproducing automation workflows and executing test scenarios, including edge cases, to evaluate its suitability for invoice automation.",
+          "Researched UiPath as a competing invoice automation service and identified features and advanced workflows it offers that AIPA lacked, giving the tech lead a basis to consider further technology research.",
+          "Designed a 6-layer AI Agent evaluation framework and assessed 3 UI Agent models using 18 execution traces, recording 50% task accuracy for VISTA-4B and 9.2s P50 latency in evaluated tests to support solution assessment.",
+        ],
+      },
+      {
+        name: "Client Engagement — MTA Exhibition 2026",
+        context:
+          "Exhibition Booth Representative | Saigon Exhibition and Convention Center (SECC), Ho Chi Minh City, Vietnam",
+        highlights: [
+          "Engaged with business owners and managers to identify business needs and operational pain points, presenting Smart Factory solutions and delivering live demonstrations to communicate solution capabilities.",
+        ],
+      },
     ],
-    tags: ["BRD & Functional Specs", "User Stories & AC", "UAT & Swagger UI", "Figma Wireframes", "AI Agent Evaluation"],
+    tags: [
+      "BRD & Feature Specs",
+      "User Stories & AC",
+      "UAT (180 Cases)",
+      "Figma Wireframes",
+      "AI Agent Evaluation",
+      "Client Engagement",
+    ],
   },
   {
     company: "MindX Technology Center",
-    role: "Data Analytics Mentor",
+    role: "Data Analytics Mentor — Part-time",
     type: "Part-time",
     duration: "September 2025 – Present",
-    location: "Ho Chi Minh City",
+    location: "HCM City, Vietnam",
     summary:
-      "Part-time mentor coaching learners in practical analytics workflows using SQL, Python, and Power BI.",
+      "Part-time Data Analytics Mentor coaching learners through SQL, data modeling, Excel, and Power BI business projects.",
     contributions: [
-      "Guide learners through project-based business case studies from requirement framing and data modeling to Power BI dashboard storytelling.",
-      "Review SQL queries, Python notebooks, and analytical presentations with structured, actionable feedback.",
+      "Mentored 30+ learners in SQL, data modeling, Excel, Power BI, Power Query and DAX, supporting a 100% project completion rate.",
+      "Guided learners through data exploration, validation, analysis and visualization, helping them translate datasets into structured business insights.",
     ],
-    tags: ["SQL", "Python", "Power BI", "Analytical Coaching"],
+    tags: ["SQL", "Data Modeling", "Excel", "Power BI", "Power Query", "DAX"],
   },
 ]
 
@@ -823,73 +880,42 @@ export const technicalToolkit: ToolkitCategory[] = [
   {
     title: "Business Analysis",
     description: "Structuring business needs, system scope, and verifiable specifications.",
-    items: [
-      "Requirements Elicitation & Analysis",
-      "BRD / PRD",
-      "User Stories",
-      "Acceptance Criteria",
-      "BPMN",
-      "Use Cases",
-      "Functional Specifications",
-      "RBAC",
-      "UAT",
-    ],
+    items: ["Requirements Elicitation & Analysis", "BRD/SRS", "BPMN", "UML"],
   },
   {
-    title: "Product & Testing",
-    description: "Validating product behavior across wireframes, APIs, and acceptance cycles.",
-    items: [
-      "Requirements Validation",
-      "Test Case Tracking",
-      "API Testing",
-      "Defect Reporting",
-      "Figma Wireframing",
-    ],
+    title: "Product & Agile Delivery",
+    description: "Managing backlogs, prioritizing value, and coordinating Agile sprints.",
+    items: ["Product Backlog Management", "Backlog Prioritization", "Scrum", "SDLC"],
   },
   {
-    title: "Data & Analytics",
-    description: "Supporting analytical reasoning, querying, and BI reporting.",
-    items: ["SQL", "Excel", "Power BI", "Power Query", "DAX", "Data Modeling"],
+    title: "Data Analytics & BI",
+    description: "Querying, modeling, and visualizing data for business decision-making.",
+    items: ["SQL", "Python", "Excel", "DuckDB", "Power BI", "Power Query", "DAX", "Data Modeling"],
   },
   {
-    title: "Technical Foundation",
-    description: "Engineering literacy to collaborate effectively with development teams.",
-    items: [
-      "REST APIs",
-      "HTTP",
-      "Agile/Scrum",
-      "Java",
-      "Python",
-      "React",
-      "Spring Boot",
-      "Data Engineering",
-      "AI Agent Evaluation",
-    ],
+    title: "AI Collaboration",
+    description: "Evaluating AI agents, designing prompts, and verifying outputs responsibly.",
+    items: ["AI Agent Evaluation", "Prompt Design", "AI Output Verification", "Responsible AI Use"],
+  },
+  {
+    title: "Testing & Quality",
+    description: "Validating functional behavior, API contracts, and acceptance criteria.",
+    items: ["UAT", "Functional and Non-functional Testing", "API Testing", "Test Case Design"],
   },
   {
     title: "Tools",
-    description: "Daily workspace for documentation, modeling, tracking, and testing.",
-    items: [
-      "Jira",
-      "Confluence",
-      "Swagger UI",
-      "Postman",
-      "Draw.io",
-      "Miro",
-      "Figma",
-      "GitHub",
-      "ChatGPT",
-      "NotebookLM",
-    ],
+    description: "Daily workspace for documentation, modeling, API testing, and visual communication.",
+    items: ["Swagger UI", "Postman", "Figma", "Miro", "Draw.io", "Git", "PowerPoint", "Canva"],
   },
 ]
 
 export const education = {
   university: "Industrial University of Ho Chi Minh City",
   degree: "Bachelor of Engineering in Information Systems",
-  gpa: "3.22/4.00",
+  period: "August 2022 – December 2026",
+  gpa: "3.22/4.00 (Very Good)",
   expectedGraduation: "December 2026",
-  english: "TOEIC 765/990 (Listening & Reading, B2 equivalent)",
+  english: "TOEIC Listening & Reading 765/990 (B2 equivalent)",
   coursework: [
     "Requirements Engineering",
     "Systems Analysis & Design",
@@ -898,13 +924,19 @@ export const education = {
   ],
 }
 
+export const languages = {
+  english: "TOEIC Listening & Reading 765/990 (B2 equivalent)",
+  speaking:
+    "Spoke English in the NAB WeCamp program, presented solutions to foreign visitors at MTA Exhibition and hosted English club sessions.",
+  writing: "Wrote BRD sections and feature specifications in English at TMA Solutions.",
+}
+
 export const awards = [
   {
     title: "Best Presentation Award",
-    venue: "Faculty-level Student Scientific Research Conference",
+    venue: "Faculty-Level Student Scientific Research Conference",
     date: "December 2025",
-    project:
-      "Data Analytics Framework for Optimizing Web3 Campaign Strategies: Integrating Contract Risk, Gas Economics and User Behavior",
+    project: "Data Analytics Framework for Optimizing Web3 Campaign Strategies",
     image: "/image/Minhchung_GiaitrinhbayXuatsac.jpeg",
     link: "https://github.com/thanhthao2004/Data-Analytics-Framework-for-Optimizing-Web3-Campaign-Strategies",
   },
@@ -912,86 +944,68 @@ export const awards = [
 
 export const certifications = [
   {
+    title: "AI Fluency: Framework and Foundations",
+    issuer: "Anthropic",
+    year: "December 2026",
+    category: "AI Collaboration",
+    link: "https://academy.claude.com/verify/2f81b6567cc1d00074be71ef318a4a55",
+    featured: true,
+  },
+  {
     title: "Google Agile Essentials",
     issuer: "Google",
-    year: "Dec 2025",
+    year: "December 2025",
     category: "Agile & Delivery",
     link: "https://coursera.org/share/2b098dc03152404e910370bda814cdb9",
     featured: true,
   },
   {
-    title: "Foundations of Data Science",
-    issuer: "Google",
-    year: "Dec 2025",
-    category: "Data",
-    link: "https://coursera.org/share/9347eba21aa4b3e52e2c4af457e0f7fc",
-    featured: false,
-  },
-  {
-    title: "Assessment for Data Analysis and Visualization Foundation",
-    issuer: "Google",
-    year: "Jan 2025",
-    category: "Analytics",
-    link: "https://coursera.org/share/b9b64e5e487af8ca61bd1253a79c41bd",
-    featured: false,
-  },
-  {
-    title: "Machine Learning with Python",
+    title: "Python for Data Science, AI & Development",
     issuer: "IBM",
-    year: "Jan 2025",
-    category: "Python / ML",
-    link: "https://coursera.org/share/04593a3828c7ac9477935f44ad68576c",
+    year: "February 2025",
+    category: "Python & AI",
+    link: "https://coursera.org/share/916722cd11c10b6d429cbc1b8e729c74",
     featured: false,
   },
   {
     title: "Data Visualization & Dashboards with Excel and Cognos",
     issuer: "IBM",
-    year: "Jan 2025",
+    year: "January 2025",
     category: "BI & Excel",
     link: "https://coursera.org/share/0076287cb4a22c7d3a4eaf10aa235b99",
     featured: false,
   },
   {
-    title: "Python for Data Science, AI & Development",
-    issuer: "IBM",
-    year: "Dec 2024",
-    category: "Python",
-    link: "https://coursera.org/share/916722cd11c10b6d429cbc1b8e729c74",
-    featured: false,
-  },
-  {
-    title: "Data Analytics & Databases on AWS",
-    issuer: "Amazon Web Services",
-    year: "Dec 2024",
-    category: "Cloud & Data",
-    link: "https://coursera.org/share/092cd0aa58e1c9809f568b545f429190",
-    featured: false,
-  },
-  {
     title: "Advanced Relational Database and SQL",
     issuer: "Coursera Project Network",
-    year: "Dec 2024",
+    year: "December 2024",
     category: "SQL",
     link: "https://coursera.org/share/5e4d011f5acfe26b8ac6c8479620edee",
     featured: false,
   },
 ]
 
-export const activities = [
+export interface ActivityItem {
+  organization: string
+  role: string
+  duration: string
+  summary: string
+  images?: { src: string; caption: string }[]
+}
+
+export const activities: ActivityItem[] = [
   {
-    organization: "MTA Vietnam Exhibition (representing TMA Solutions)",
-    role: "Business Analysis & BD Support Representative",
-    duration: "2026",
+    organization: "WoW English Club",
+    role: "Session Host & Event Organizer",
+    duration: "June 2025 – Present",
     summary:
-      "Supported Business Development at MTA Vietnam Exhibition by presenting software outsourcing solutions in English to manufacturing industry professionals and executive attendees.",
-    images: [{ src: "/image/MTA_exhibit.jpg", caption: "MTA Vietnam Exhibition 2026" }],
+      "Hosted English sessions and organized monthly community events, supporting recurring club activities.",
   },
   {
-    organization: "AI Club — IUH",
-    role: "Python Mentor · 6th Python Training",
-    duration: "2025",
-    summary:
-      "Mentored students in Python fundamentals through the AI Club's 6th Python Training course, strengthening technical communication and structured coaching skills.",
+    organization: "AI Club — Data Innovation IUH Lab",
+    role: "Member & Python Mentor",
+    duration: "March 2023 – Present",
+    summary: "Mentored junior students in Python, debugging and data analysis.",
     images: [
       {
         src: "/image/certi-teachPython.jpeg",

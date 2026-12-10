@@ -1,8 +1,8 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { ExternalLink, Maximize2, X, Award, GraduationCap } from "lucide-react"
-import { education, awards, certifications } from "@/lib/portfolio-data"
+import { ExternalLink, Maximize2, X, Award, GraduationCap, Languages } from "lucide-react"
+import { education, languages, awards, certifications } from "@/lib/portfolio-data"
 import { withBasePath } from "@/lib/site-config"
 
 export function EducationSection() {
@@ -55,8 +55,26 @@ export function EducationSection() {
               </div>
 
               <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-                <span>Expected Graduation: {education.expectedGraduation}</span>
-                <span>English: {education.english}</span>
+                <span>Duration: {education.period}</span>
+                <span>{education.english}</span>
+              </div>
+
+              <div className="pt-3 border-t border-border space-y-2">
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-accent">
+                  <Languages className="h-3.5 w-3.5" />
+                  Languages
+                </div>
+                <div className="space-y-1.5 text-xs text-muted-foreground leading-relaxed">
+                  <p>
+                    <strong className="text-foreground">English:</strong> {languages.english}
+                  </p>
+                  <p>
+                    <strong className="text-foreground">Speaking:</strong> {languages.speaking}
+                  </p>
+                  <p>
+                    <strong className="text-foreground">Writing:</strong> {languages.writing}
+                  </p>
+                </div>
               </div>
 
               <div className="pt-3 border-t border-border">
@@ -151,7 +169,7 @@ export function EducationSection() {
                       </p>
                       {cert.featured && (
                         <span className="font-mono text-[10px] px-1.5 py-0.5 bg-primary text-primary-foreground rounded-sm shrink-0">
-                          Key BA
+                          Key
                         </span>
                       )}
                     </div>
