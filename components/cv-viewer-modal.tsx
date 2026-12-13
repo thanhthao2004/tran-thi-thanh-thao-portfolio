@@ -13,8 +13,13 @@ interface CvViewerTriggerProps {
 
 export function CvViewerTrigger({ variant = "default", className = "" }: CvViewerTriggerProps) {
   const [open, setOpen] = useState(false)
+  const [mounted, setMounted] = useState(false)
   const pdfUrl = withBasePath(personalInfo.cvPath)
   const embedUrl = `${pdfUrl}#toolbar=1&navpanes=0`
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -46,13 +51,13 @@ export function CvViewerTrigger({ variant = "default", className = "" }: CvViewe
       </button>
 
       {open &&
-        typeof document !== "undefined" &&
+        mounted &&
         createPortal(
           <div
             role="dialog"
             aria-modal="true"
             aria-label="Curriculum Vitae PDF Preview"
-            className="fixed inset-0 z-50 bg-foreground/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
+            className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overscroll-contain"
             onClick={() => setOpen(false)}
           >
           <div
