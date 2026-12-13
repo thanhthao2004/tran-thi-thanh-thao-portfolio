@@ -76,10 +76,7 @@ export function Header() {
             className="flex items-baseline gap-2.5 text-foreground hover:text-accent transition-colors shrink-0"
           >
             <span className="font-serif text-lg font-semibold tracking-tight">
-              {personalInfo.name}
-            </span>
-            <span className="hidden sm:inline-block lg:hidden xl:inline-block font-mono text-[10px] uppercase tracking-wider text-muted-foreground border-l border-border pl-2.5">
-              Business Analyst | Business Data Analyst | Product Management
+              Thao&apos;s Portfolio
             </span>
           </Link>
 
