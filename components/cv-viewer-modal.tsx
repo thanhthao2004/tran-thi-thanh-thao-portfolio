@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { createPortal } from "react-dom"
 import { Download, ExternalLink, FileText, X } from "lucide-react"
 import { personalInfo } from "@/lib/portfolio-data"
 import { withBasePath } from "@/lib/site-config"
@@ -17,11 +18,16 @@ export function CvViewerTrigger({ variant = "default", className = "" }: CvViewe
 
   useEffect(() => {
     if (!open) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = "hidden"
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false)
     }
     window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener("keydown", onKeyDown)
+    }
   }, [open])
 
   return (
@@ -39,14 +45,16 @@ export function CvViewerTrigger({ variant = "default", className = "" }: CvViewe
         View CV
       </button>
 
-      {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Curriculum Vitae PDF Preview"
-          className="fixed inset-0 z-50 bg-foreground/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
-          onClick={() => setOpen(false)}
-        >
+      {open &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Curriculum Vitae PDF Preview"
+            className="fixed inset-0 z-50 bg-foreground/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
+            onClick={() => setOpen(false)}
+          >
           <div
             className="bg-card border border-border rounded-sm w-full max-w-5xl h-[90vh] flex flex-col overflow-hidden shadow-xl"
             onClick={(e) => e.stopPropagation()}
@@ -120,8 +128,9 @@ export function CvViewerTrigger({ variant = "default", className = "" }: CvViewe
               </a>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </>
   )
 }
