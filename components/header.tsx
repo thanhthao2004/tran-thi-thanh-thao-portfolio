@@ -60,14 +60,15 @@ export function Header() {
   }, [])
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-40 w-full transition-colors duration-200 no-print",
-        isScrolled
-          ? "bg-background/95 backdrop-blur-sm border-b border-border"
-          : "bg-background/85 backdrop-blur-sm border-b border-transparent"
-      )}
-    >
+    <>
+      <header
+        className={cn(
+          "fixed top-0 left-0 right-0 z-40 w-full transition-colors duration-200 no-print",
+          isScrolled
+            ? "bg-background/95 backdrop-blur-sm border-b border-border shadow-xs"
+            : "bg-background/90 backdrop-blur-sm border-b border-border/50"
+        )}
+      >
       <div className="editorial-container">
         <div className="flex h-16 items-center justify-between gap-4">
           {/* Identity */}
@@ -168,5 +169,7 @@ export function Header() {
         )}
       </div>
     </header>
+    <div className="h-16 no-print" aria-hidden="true" />
+    </>
   )
 }
