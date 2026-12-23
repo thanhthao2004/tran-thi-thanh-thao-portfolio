@@ -1000,6 +1000,12 @@ export const activities: ActivityItem[] = [
     duration: "June 2025 – Present",
     summary:
       "Hosted English sessions and organized monthly community events, supporting recurring club activities.",
+    images: [
+      {
+        src: "/image/wow-english-club.jpg",
+        caption: "WoW English Club — Session Host & Event Organizer",
+      },
+    ],
   },
   {
     organization: "AI Club — Data Innovation IUH Lab",
