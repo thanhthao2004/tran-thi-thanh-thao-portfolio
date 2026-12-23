@@ -52,7 +52,7 @@ export const professionalSnapshot: SnapshotItem[] = [
     category: "Business Analysis",
     title: "Technical Business Analyst Intern — Full-time",
     organization: "TMA Solutions",
-    period: "Jun 2026 – Sep 2026",
+    period: "Jun 2026 – Nov 2026",
     summary:
       "Contributed to Risk & Compliance (AI Hazard Scoring, 180 UAT cases), Healthcare Multi-Tenant SaaS (75-page BRD, 4 feature specs, Figma), AIPA AI Agent evaluation, and MTA Exhibition 2026 client engagement.",
   },
