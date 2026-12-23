@@ -27,7 +27,11 @@ export function Header() {
   }, [])
 
   useEffect(() => {
-    if (!isHome) return
+    if (!isHome) {
+      setActiveSection("")
+      return
+    }
+
     const ids = navLinks.map((l) => l.href.replace("#", ""))
     const sections = ids
       .map((id) => document.getElementById(id))
@@ -35,20 +39,31 @@ export function Header() {
 
     if (sections.length === 0) return
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        if (visible.length > 0) {
-          setActiveSection(`#${visible[0].target.id}`)
-        }
-      },
-      { rootMargin: "-25% 0px -60% 0px", threshold: 0.05 }
-    )
+    const updateActiveSection = () => {
+      const scrollBottom = window.innerHeight + window.scrollY
+      const docHeight = document.documentElement.scrollHeight
+      if (scrollBottom >= docHeight - 24) {
+        setActiveSection(`#${sections[sections.length - 1].id}`)
+        return
+      }
 
-    sections.forEach((sec) => observer.observe(sec))
-    return () => observer.disconnect()
+      const triggerY = 120
+      let current = ""
+      for (const sec of sections) {
+        if (sec.getBoundingClientRect().top <= triggerY) {
+          current = `#${sec.id}`
+        }
+      }
+      setActiveSection(current)
+    }
+
+    updateActiveSection()
+    window.addEventListener("scroll", updateActiveSection, { passive: true })
+    window.addEventListener("hashchange", updateActiveSection)
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection)
+      window.removeEventListener("hashchange", updateActiveSection)
+    }
   }, [isHome])
 
   useEffect(() => {

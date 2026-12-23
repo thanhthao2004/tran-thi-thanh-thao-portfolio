@@ -23,7 +23,7 @@ export const navLinks = [
   { href: "#case-study", label: "Case Study" },
   { href: "#experience", label: "Experience" },
   { href: "#approach", label: "Approach" },
-  { href: "#toolkit", label: "Toolkit" },
+  { href: "#skills", label: "Skills" },
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ]

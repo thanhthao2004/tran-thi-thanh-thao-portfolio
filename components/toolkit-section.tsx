@@ -2,11 +2,11 @@ import { technicalToolkit } from "@/lib/portfolio-data"
 
 export function ToolkitSection() {
   return (
-    <section id="toolkit" className="editorial-section scroll-mt-16">
+    <section id="skills" className="editorial-section scroll-mt-16">
       <div className="editorial-container">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="editorial-eyebrow mb-2">07 / Technical Toolkit</p>
+            <p className="editorial-eyebrow mb-2">07 / Skills</p>
             <h2 className="editorial-h2">Competencies &amp; Working Tools</h2>
           </div>
           <p className="text-sm text-muted-foreground max-w-md">
