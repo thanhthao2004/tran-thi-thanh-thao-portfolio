@@ -178,30 +178,30 @@ export function ExperienceSection() {
           role="dialog"
           aria-modal="true"
           aria-label={previewImage.caption}
-          className="fixed inset-0 z-50 bg-foreground/70 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4"
           onClick={() => setPreviewImage(null)}
         >
           <div
-            className="bg-card border border-border rounded-sm max-w-3xl w-full overflow-hidden shadow-xl"
+            className="bg-card border border-border rounded-sm max-w-[95vw] xl:max-w-7xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-4 py-3 border-b border-border flex items-center justify-between gap-4">
+            <div className="px-4 py-3 border-b border-border flex items-center justify-between gap-4 shrink-0">
               <p className="text-sm font-medium text-foreground">{previewImage.caption}</p>
               <button
                 type="button"
                 onClick={() => setPreviewImage(null)}
                 aria-label="Close photo preview"
-                className="p-1.5 rounded-sm border border-border hover:bg-secondary"
+                className="p-1.5 rounded-sm border border-border hover:bg-secondary shrink-0"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="bg-secondary/30 p-3 flex items-center justify-center max-h-[75vh]">
+            <div className="bg-secondary/30 p-2 sm:p-4 flex items-center justify-center overflow-auto flex-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={withBasePath(previewImage.src)}
                 alt={previewImage.caption}
-                className="max-h-[70vh] w-auto object-contain rounded-sm"
+                className="max-h-[82vh] w-full object-contain rounded-sm"
               />
             </div>
           </div>
