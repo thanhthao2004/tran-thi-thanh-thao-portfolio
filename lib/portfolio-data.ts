@@ -726,7 +726,7 @@ export const experience: ExperienceItem[] = [
     company: "TMA Solutions",
     role: "Technical Business Analyst Intern — Full-time",
     type: "Internship · Full-time",
-    duration: "June 2026 – September 2026",
+    duration: "June 2026 – November 2026",
     location: "HCM City, Vietnam",
     summary:
       "Contributed across enterprise Australian client Scrum projects, AI automation solution research, and client engagement.",
