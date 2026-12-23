@@ -1005,6 +1005,11 @@ export const activities: ActivityItem[] = [
         src: "/image/wow-english-club.jpg",
         caption: "WoW English Club — Session Host & Event Organizer",
       },
+      {
+        src: "/image/wow-english-club-miro.jpg",
+        caption:
+          "Interactive Miro session board ('The Surprising Habits of Original Thinkers') with vocabulary, TED talk listening prompts, and a Vuja de discussion game.",
+      },
     ],
   },
   {
