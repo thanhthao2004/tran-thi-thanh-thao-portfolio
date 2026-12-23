@@ -99,6 +99,29 @@ export function ExperienceSection() {
                             </li>
                           ))}
                         </ul>
+                        {sub.images && sub.images.length > 0 && (
+                          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+                            {sub.images.map((img) => (
+                              <button
+                                key={img.src}
+                                type="button"
+                                onClick={() => setPreviewImage(img)}
+                                className="group relative aspect-[16/10] rounded-sm overflow-hidden border border-border bg-secondary text-left"
+                                aria-label={`View photo: ${img.caption}`}
+                              >
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  src={withBasePath(img.src)}
+                                  alt={img.caption}
+                                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                                />
+                                <span className="absolute bottom-1.5 right-1.5 p-1 rounded-sm bg-background/90 border border-border text-foreground opacity-90">
+                                  <Maximize2 className="h-3 w-3" />
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>

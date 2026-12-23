@@ -683,6 +683,7 @@ export interface ExperienceSubProject {
   name: string
   context: string
   highlights: string[]
+  images?: { src: string; caption: string }[]
 }
 
 export interface ExperienceItem {
@@ -765,6 +766,13 @@ export const experience: ExperienceItem[] = [
           "Exhibition Booth Representative | Saigon Exhibition and Convention Center (SECC), Ho Chi Minh City, Vietnam",
         highlights: [
           "Engaged with business owners and managers to identify business needs and operational pain points, presenting Smart Factory solutions and delivering live demonstrations to communicate solution capabilities.",
+        ],
+        images: [
+          {
+            src: "/image/MTA_exhibit.jpg",
+            caption:
+              "MTA Vietnam Exhibition 2026 — Presenting TMA Smart Manufacturing Solutions at SECC",
+          },
         ],
       },
     ],
