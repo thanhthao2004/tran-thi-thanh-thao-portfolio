@@ -2,9 +2,25 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { ArrowLeft, Check, Maximize2, X, Users, Calendar, Layers } from "lucide-react"
+import {
+  ArrowLeft,
+  Check,
+  Maximize2,
+  X,
+  Users,
+  Calendar,
+  Layers,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react"
 import { lakehouseCaseStudy } from "@/lib/portfolio-data"
 import { withBasePath } from "@/lib/site-config"
+
+interface ZoomGalleryState {
+  items: { title: string; src: string; caption: string }[]
+  index: number
+  sectionLabel: string
+}
 
 const tocItems = [
   { id: "overview", num: "01", title: "Project Overview" },
@@ -21,20 +37,61 @@ const tocItems = [
 
 export function CaseStudyDetail() {
   const cs = lakehouseCaseStudy
-  const [zoomedImage, setZoomedImage] = useState<{
-    title: string
-    src: string
-    caption: string
-  } | null>(null)
+  const [zoomGallery, setZoomGallery] = useState<ZoomGalleryState | null>(null)
+
+  const zoomedImage = zoomGallery ? zoomGallery.items[zoomGallery.index] : null
+
+  const handlePrevZoom = () => {
+    setZoomGallery((prev) =>
+      prev
+        ? {
+            ...prev,
+            index: (prev.index - 1 + prev.items.length) % prev.items.length,
+          }
+        : null
+    )
+  }
+
+  const handleNextZoom = () => {
+    setZoomGallery((prev) =>
+      prev
+        ? {
+            ...prev,
+            index: (prev.index + 1) % prev.items.length,
+          }
+        : null
+    )
+  }
 
   useEffect(() => {
-    if (!zoomedImage) return
+    if (!zoomGallery) return
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setZoomedImage(null)
+      if (e.key === "Escape") setZoomGallery(null)
+      if (zoomGallery.items.length > 1) {
+        if (e.key === "ArrowLeft") {
+          setZoomGallery((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  index: (prev.index - 1 + prev.items.length) % prev.items.length,
+                }
+              : null
+          )
+        } else if (e.key === "ArrowRight") {
+          setZoomGallery((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  index: (prev.index + 1) % prev.items.length,
+                }
+              : null
+          )
+        }
+      }
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [zoomedImage])
+  }, [zoomGallery])
 
   return (
     <article className="py-10 sm:py-14">
@@ -235,14 +292,20 @@ export function CaseStudyDetail() {
               </div>
 
               <div className="grid md:grid-cols-2 gap-5">
-                {cs.problem.visuals.map((vis) => (
+                {cs.problem.visuals.map((vis, idx) => (
                   <div
                     key={vis.src}
                     className="bg-card border border-border rounded-sm overflow-hidden flex flex-col justify-between"
                   >
                     <button
                       type="button"
-                      onClick={() => setZoomedImage(vis)}
+                      onClick={() =>
+                        setZoomGallery({
+                          items: cs.problem.visuals,
+                          index: idx,
+                          sectionLabel: "02 / The Problem",
+                        })
+                      }
                       className="group relative bg-white border-b border-border p-3 text-left"
                       aria-label={`Enlarge ${vis.title}`}
                     >
@@ -651,7 +714,7 @@ export function CaseStudyDetail() {
                   Original Diagrams from Documentation (Click Any Diagram to Enlarge)
                 </p>
                 <div className="grid md:grid-cols-2 gap-5">
-                  {cs.systemDesign.diagrams.map((diag) => (
+                  {cs.systemDesign.diagrams.map((diag, idx) => (
                     <div
                       key={diag.id}
                       className="bg-card border border-border rounded-sm overflow-hidden flex flex-col justify-between"
@@ -659,10 +722,14 @@ export function CaseStudyDetail() {
                       <button
                         type="button"
                         onClick={() =>
-                          setZoomedImage({
-                            title: diag.title,
-                            src: diag.src,
-                            caption: `${diag.figure} — ${diag.caption}`,
+                          setZoomGallery({
+                            items: cs.systemDesign.diagrams.map((d) => ({
+                              title: d.title,
+                              src: d.src,
+                              caption: `${d.figure} — ${d.caption}`,
+                            })),
+                            index: idx,
+                            sectionLabel: "05 / System Analysis & Design",
                           })
                         }
                         className="group relative bg-background border-b border-border p-3 text-left"
@@ -915,14 +982,20 @@ export function CaseStudyDetail() {
                   Selected Screenshots of the Implemented Prototype (Click to Enlarge)
                 </p>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  {cs.outcome.uiScreenshots.map((shot) => (
+                  {cs.outcome.uiScreenshots.map((shot, idx) => (
                     <div
                       key={shot.title}
                       className="bg-card border border-border rounded-sm overflow-hidden"
                     >
                       <button
                         type="button"
-                        onClick={() => setZoomedImage(shot)}
+                        onClick={() =>
+                          setZoomGallery({
+                            items: cs.outcome.uiScreenshots,
+                            index: idx,
+                            sectionLabel: "09 / Outcome & Learning — Prototype UI",
+                          })
+                        }
                         className="group relative w-full text-left border-b border-border bg-background"
                         aria-label={`Enlarge ${shot.title}`}
                       >
@@ -991,40 +1064,71 @@ export function CaseStudyDetail() {
       </div>
 
       {/* Lightbox Modal for Diagrams & Screenshots */}
-      {zoomedImage && (
+      {zoomGallery && zoomedImage && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={zoomedImage.title}
-          className="fixed inset-0 z-50 bg-foreground/70 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setZoomedImage(null)}
+          className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4"
+          onClick={() => setZoomGallery(null)}
         >
           <div
-            className="bg-card border border-border rounded-sm max-w-5xl w-full overflow-hidden shadow-xl"
+            className="bg-card border border-border rounded-sm max-w-[95vw] xl:max-w-7xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-4 py-3 border-b border-border flex items-center justify-between gap-4">
-              <div>
+            <div className="px-4 py-3 border-b border-border flex items-center justify-between gap-4 shrink-0">
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
+                  {zoomGallery.sectionLabel}
+                </p>
                 <p className="text-sm font-semibold text-foreground">{zoomedImage.title}</p>
                 <p className="text-xs text-muted-foreground">{zoomedImage.caption}</p>
               </div>
               <button
                 type="button"
-                onClick={() => setZoomedImage(null)}
+                onClick={() => setZoomGallery(null)}
                 aria-label="Close diagram preview"
                 className="p-1.5 rounded-sm border border-border hover:bg-secondary shrink-0"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="bg-background p-3 flex items-center justify-center max-h-[80vh]">
+            <div className="bg-background p-3 flex items-center justify-center overflow-auto flex-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={withBasePath(zoomedImage.src)}
                 alt={zoomedImage.title}
-                className="max-h-[75vh] w-auto object-contain"
+                className="max-h-[74vh] w-full object-contain"
               />
             </div>
+            {zoomGallery.items.length > 1 && (
+              <div className="px-4 py-3 border-t border-border bg-secondary/40 flex items-center justify-between gap-3 shrink-0">
+                <span className="font-mono text-xs text-muted-foreground">
+                  Use arrow keys or buttons to navigate
+                </span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handlePrevZoom}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-mono border border-border rounded-sm bg-card hover:bg-secondary"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                    Prev
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNextZoom}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-mono border border-border rounded-sm bg-card hover:bg-secondary"
+                  >
+                    Next
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {zoomGallery.index + 1} / {zoomGallery.items.length}
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
