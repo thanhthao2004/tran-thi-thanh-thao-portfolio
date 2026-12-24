@@ -1,21 +1,72 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { X, Maximize2 } from "lucide-react"
+import { X, Maximize2, ChevronLeft, ChevronRight } from "lucide-react"
 import { experience, activities } from "@/lib/portfolio-data"
 import { withBasePath } from "@/lib/site-config"
 
+interface PreviewGalleryState {
+  images: { src: string; caption: string }[]
+  index: number
+  parentTitle: string
+}
+
 export function ExperienceSection() {
-  const [previewImage, setPreviewImage] = useState<{ src: string; caption: string } | null>(null)
+  const [previewGallery, setPreviewGallery] = useState<PreviewGalleryState | null>(null)
+
+  const currentImage = previewGallery ? previewGallery.images[previewGallery.index] : null
+
+  const handlePrev = () => {
+    setPreviewGallery((prev) =>
+      prev
+        ? {
+            ...prev,
+            index: (prev.index - 1 + prev.images.length) % prev.images.length,
+          }
+        : null
+    )
+  }
+
+  const handleNext = () => {
+    setPreviewGallery((prev) =>
+      prev
+        ? {
+            ...prev,
+            index: (prev.index + 1) % prev.images.length,
+          }
+        : null
+    )
+  }
 
   useEffect(() => {
-    if (!previewImage) return
+    if (!previewGallery) return
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setPreviewImage(null)
+      if (e.key === "Escape") setPreviewGallery(null)
+      if (previewGallery.images.length > 1) {
+        if (e.key === "ArrowLeft") {
+          setPreviewGallery((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  index: (prev.index - 1 + prev.images.length) % prev.images.length,
+                }
+              : null
+          )
+        } else if (e.key === "ArrowRight") {
+          setPreviewGallery((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  index: (prev.index + 1) % prev.images.length,
+                }
+              : null
+          )
+        }
+      }
     }
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
-  }, [previewImage])
+  }, [previewGallery])
 
   return (
     <section id="experience" className="editorial-section scroll-mt-16">
@@ -101,11 +152,17 @@ export function ExperienceSection() {
                         </ul>
                         {sub.images && sub.images.length > 0 && (
                           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-                            {sub.images.map((img) => (
+                            {sub.images.map((img, idx) => (
                               <button
                                 key={img.src}
                                 type="button"
-                                onClick={() => setPreviewImage(img)}
+                                onClick={() =>
+                                  setPreviewGallery({
+                                    images: sub.images!,
+                                    index: idx,
+                                    parentTitle: sub.name,
+                                  })
+                                }
                                 className="group relative aspect-[16/10] rounded-sm overflow-hidden border border-border bg-secondary text-left"
                                 aria-label={`View photo: ${img.caption}`}
                               >
@@ -168,11 +225,17 @@ export function ExperienceSection() {
 
                 {act.images && act.images.length > 0 && (
                   <div className="grid grid-cols-2 gap-3">
-                    {act.images.map((img) => (
+                    {act.images.map((img, idx) => (
                       <button
                         key={img.src}
                         type="button"
-                        onClick={() => setPreviewImage(img)}
+                        onClick={() =>
+                          setPreviewGallery({
+                            images: act.images!,
+                            index: idx,
+                            parentTitle: `${act.organization} — ${act.role}`,
+                          })
+                        }
                         className="group relative aspect-[16/10] rounded-sm overflow-hidden border border-border bg-secondary text-left"
                         aria-label={`View photo: ${img.caption}`}
                       >
@@ -196,23 +259,28 @@ export function ExperienceSection() {
       </div>
 
       {/* Photo Preview Modal */}
-      {previewImage && (
+      {previewGallery && currentImage && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={previewImage.caption}
+          aria-label={currentImage.caption}
           className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4"
-          onClick={() => setPreviewImage(null)}
+          onClick={() => setPreviewGallery(null)}
         >
           <div
             className="bg-card border border-border rounded-sm max-w-[95vw] xl:max-w-7xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-4 py-3 border-b border-border flex items-center justify-between gap-4 shrink-0">
-              <p className="text-sm font-medium text-foreground">{previewImage.caption}</p>
+              <div className="min-w-0">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent truncate">
+                  {previewGallery.parentTitle}
+                </p>
+                <p className="text-sm font-medium text-foreground">{currentImage.caption}</p>
+              </div>
               <button
                 type="button"
-                onClick={() => setPreviewImage(null)}
+                onClick={() => setPreviewGallery(null)}
                 aria-label="Close photo preview"
                 className="p-1.5 rounded-sm border border-border hover:bg-secondary shrink-0"
               >
@@ -222,11 +290,39 @@ export function ExperienceSection() {
             <div className="bg-secondary/30 p-2 sm:p-4 flex items-center justify-center overflow-auto flex-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={withBasePath(previewImage.src)}
-                alt={previewImage.caption}
-                className="max-h-[82vh] w-full object-contain rounded-sm"
+                src={withBasePath(currentImage.src)}
+                alt={currentImage.caption}
+                className="max-h-[76vh] w-full object-contain rounded-sm"
               />
             </div>
+            {previewGallery.images.length > 1 && (
+              <div className="px-4 py-3 border-t border-border bg-secondary/40 flex items-center justify-between gap-3 shrink-0">
+                <span className="font-mono text-xs text-muted-foreground">
+                  Use arrow keys or buttons to navigate
+                </span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-mono border border-border rounded-sm bg-card hover:bg-secondary"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                    Prev
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-mono border border-border rounded-sm bg-card hover:bg-secondary"
+                  >
+                    Next
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {previewGallery.index + 1} / {previewGallery.images.length}
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
